@@ -28,7 +28,7 @@ def literal(value, base):
     return Path(os.path.abspath(base / Path(value).expanduser()))
 
 
-def load(root=ROOT, config=None):
+def load(root=ROOT, config=None, *, include_site=False):
     file = Path(config) if config is not None else root / "workspace.local.json"
     data = {"format": 1}
     if config is not None or os.path.lexists(file):
@@ -43,16 +43,19 @@ def load(root=ROOT, config=None):
     require(isinstance(drafts, dict) and set(drafts) <= set(WORK), "unknown working copy role")
     configured = {"platform": (root, DEFAULTS["platform"])}
     for role, spec in repos.items():
+        if role == "website" and not include_site:
+            continue
         require(isinstance(spec, dict) and "path" in spec and set(spec) <= {"path", "origin"},
                 "each repository needs a path and optional owner/repository origin")
         origin = spec.get("origin", DEFAULTS.get(role))
-        require(origin is None or (isinstance(origin, str) and re.fullmatch(IDENTITY, origin)
+        require(("origin" not in spec and role == "private") or
+                (isinstance(origin, str) and re.fullmatch(IDENTITY, origin)
                                     and not origin.endswith(("/.", "/..", ".git"))),
                 "origin must be an owner/repository pair without credentials")
         path = literal(spec["path"], root)
         require(role != "platform" or path == root, "Platform must be this checkout")
         configured[role] = path, origin
-    return configured, {k: literal(v, root) for k, v in drafts.items()}
+    return configured, {k: literal(v, root) for k, v in drafts.items() if include_site or k != "web"}
 
 
 def identity(url):
@@ -166,6 +169,12 @@ def doctor(root=ROOT, config=None, share=False):
     ok = True
     print("Public Mac target", PIN["mac"]["version"], "build", PIN["mac"]["build"], PIN["mac"]["revision"])
     for role in ("platform", *OPERATIONS):
+        if role == "website":
+            try:
+                inspect_site(root, config, share)
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+                print("website unavailable or malformed (advisory)")
+            continue
         if role not in repos:
             print(role, "omitted —", OPERATIONS[role])
             continue
@@ -177,7 +186,7 @@ def doctor(root=ROOT, config=None, share=False):
             report, success = ", ".join(invalid[role]), False
         else:
             report, success = inspect(path, role, origin, share)
-        advisory = role in ("website", "private")
+        advisory = role == "private"
         print(role, report + (" (advisory)" if advisory else ""))
         ok &= success or advisory
     for role, path in drafts.items():
@@ -193,6 +202,28 @@ def doctor(root=ROOT, config=None, share=False):
         else:
             print(name, "local scratch directory")
     return ok
+
+
+def inspect_site(root, config, share):
+    """Diagnose the optional site without letting it invalidate console roots."""
+    repos, drafts = load(root, config, include_site=True)
+    invalid = problems(root, repos, drafts)
+    if "website" in invalid:
+        print("website", ", ".join(invalid["website"]), "(advisory)")
+    elif "website" in repos:
+        path, origin = repos["website"]
+        print("website", inspect(path, "website", origin, share)[0], "(advisory)")
+    else:
+        print("website omitted —", OPERATIONS["website"])
+    if "web" in drafts:
+        path = drafts["web"]
+        if "work/web" in invalid:
+            detail = ", ".join(invalid["work/web"])
+        elif (path / ".git").exists():
+            detail = inspect(path, "work/web", DEFAULTS["website"], share)[0]
+        else:
+            detail = "local scratch directory" if path.is_dir() else "optional scratch space absent"
+        print("work/web", detail, "(advisory)")
 
 
 def reference(role, root=ROOT, config=None):

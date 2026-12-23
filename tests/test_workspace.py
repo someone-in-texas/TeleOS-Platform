@@ -128,10 +128,36 @@ class WorkspaceTests(unittest.TestCase):
         for data in ('{}', '[]', '{"format":true}', '{"format":1,"format":1}',
                      '{"format":1,"repositories":{"unknown":{}}}',
                      '{"format":1,"repositories":{"mac":{"path":"", "origin":42}}}',
+                     '{"format":1,"repositories":{"universal":{"path":".","origin":null}}}',
                      '{"format":1,"workingCopies":{"elsewhere":"."}}'):
             self.config.write_text(data)
             with self.assertRaises(Problem):
                 w.load(self.platform)
+
+    def test_website_mistakes_cannot_invalidate_a_console_checkout(self):
+        path = self.temp / "other"
+        init(path, w.DEFAULTS["mac"])
+        original = w.git
+        def pinned(root, *args, **kwargs):
+            if root == path and args == ("rev-parse", "--verify", w.PIN["mac"]["revision"] + "^{commit}"):
+                return w.PIN["mac"]["revision"]
+            return original(root, *args, **kwargs)
+        sites = [None, {"path": "../other"}, {"path": []}, {"path": ".", "origin": None}]
+        loop = self.temp / "cycle"
+        try:
+            loop.symlink_to(loop, target_is_directory=True)
+            sites.append({"path": "../cycle"})
+        except OSError:
+            pass
+        with patch.object(w, "git", pinned):
+            for spec in sites:
+                self.write(mac={"path": "../other"}, website=spec)
+                self.assertIn("(advisory)", self.check())
+                self.assertEqual(w.reference("mac", self.platform), path)
+            self.config.write_text(json.dumps({"format": 1, "repositories": {"mac": {"path": "../other"}},
+                                               "workingCopies": {"web": None}}))
+            self.assertIn("(advisory)", self.check())
+            self.assertEqual(w.reference("mac", self.platform), path)
 
     def test_scratch_is_ignored_and_drafts_are_preserved(self):
         with redirect_stdout(StringIO()):
