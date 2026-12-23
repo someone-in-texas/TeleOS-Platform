@@ -1,0 +1,9 @@
+# Working on TeleOS Platform
+
+This repository coordinates compatibility. TeleOS for Mac is the behavioral authority during parity. Read the checked-in pin, contracts and relevant inventory rows before changing them. Separate current behavior, gaps, and proposals. Keep the same unmodified cartridges, shops, controller profiles and game APIs usable on both hosts. Adapt devices and OS services in the host. Never migrate an existing installation as a side effect.
+
+- Confirm the Git root, origin (fetch and push), branch, status and exact staged paths. Respect forks. A path, example, local config, or issue link grants no authority to modify a sibling, run a build there, publish or deploy. Read each project's own instructions. Never change contributor settings or infer permission from a flag.
+- Read only committed public bytes for reference work. Never use a personal checkout as a baseline or a resource source. Keep libraries, saves, receipts, logs, preferences, captures, credentials, local paths, ignored plans, generated output and nested repositories out of history. Review the whole outgoing history before publication.
+- For each feature review both hosts, four native Windows/Linux CPU targets, unofficial Mac development, backwards compatibility, defaults and notices, documentation, website implications, tests and versions. Keep the website advisory independent of every gate. Use synthetic data. Record actual hardware and execution mode. Source inspection is not a runtime pass.
+- Run the documented checks and review generated diffs before a focused commit. Preserve unrelated work. No automatic pin advancement, pushes, releases, workflow changes in other projects or deployment.
+- When present, maintain the two private lists in ignored local planning storage. Preserve IDs, decisions and user entries. Never require those notes in a build, test or contribution. Keep future product ideas out of tracked history and generated reports.

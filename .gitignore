@@ -1,0 +1,16 @@
+# Machine-specific paths, work areas, exports and local reports
+/workspace.local.json
+/.local/
+/*.local.json
+/bundles/*.local.json
+/out/
+/dist/
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+/TeleOS-Platform-Foundation-Codex-Prompt.md

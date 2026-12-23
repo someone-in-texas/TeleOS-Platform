@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "repositories": {
+    "mac": { "path": "../TeleOS-for-Mac" },
+    "universal": { "path": "../TeleOS-Universal" },
+    "website": { "path": "../TeleOS-Website" },
+    "gallery": { "path": "../TeleOS-Game-Gallery" }
+  },
+  "workingCopies": {
+    "platform": ".local/work/platform",
+    "universal": ".local/work/universal",
+    "web": ".local/work/web",
+    "gallery": ".local/work/gallery"
+  }
+}

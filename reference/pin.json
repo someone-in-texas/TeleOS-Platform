@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "verified": "2026-12-23",
+  "mac": {
+    "url": "https://github.com/someone-in-texas/TeleOS-for-Mac",
+    "ownerId": 225304264,
+    "repositoryId": 1502522050,
+    "branch": "main",
+    "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+    "version": "2.1.0",
+    "build": 20,
+    "release": {
+      "tag": "v2.1.0",
+      "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+      "published": "2026-12-22T22:04:58Z"
+    }
+  },
+  "gallery": {
+    "url": "https://github.com/someone-in-texas/TeleOS-Game-Gallery",
+    "ownerId": 225304264,
+    "repositoryId": 1504715970,
+    "branch": "main",
+    "revision": "b787ae33de420c4ab0c47ee071278cb2bbbc7076",
+    "version": "1.2.0",
+    "catalogSha256": "b318853b366a370960ce736dd330f2c5038328df0bacd34b69f634efacecc857"
+  },
+  "cometRun": {
+    "version": "4.0.1",
+    "lastChange": "5f253fad8247e1e7976df034aa6bd5f7a7b97493",
+    "tree": "3ae0d89cd96d642a41c9d0e33c611f6953beb17a"
+  }
+}
