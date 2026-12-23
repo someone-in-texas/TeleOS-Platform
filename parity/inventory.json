@@ -676,7 +676,7 @@
             "Sources/TeleOS/BatteryChecks.swift"
           ],
           "method": "Inject internal, desktop, charging, AC and unknown readings",
-          "acceptance": "Read at startup and wake. Hide unknown or absent internal battery. Distinguish charging from connected AC. Show amber at 15%, red below. Alert once on low entry until external power or desktop resets it.",
+          "acceptance": "Read at startup and wake. Hide unknown or absent internal battery. Distinguish charging from connected AC. Show amber at 15%, red below. Warn at each new low below 15% actually shown. Ignore repeated, higher and unknown readings until external power or desktop resets the threshold.",
           "status": {
             "mac": "inspected",
             "windows-x64": "blocked",
