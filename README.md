@@ -1,0 +1,16 @@
+# TeleOS Platform
+
+Common development tools and compatibility reference for TeleOS. [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) is the official Mac experience and the behavioral reference during parity. The [pin](reference/pin.json) records the reviewed public revision and its release separately.
+
+## Start here
+
+Use Git and Python 3.9+ with the standard library. Run commands at the repository root. On Windows substitute `py -3` for `python3`.
+
+```sh
+python3 teleos.py --help
+python3 teleos.py doctor
+python3 teleos.py doctor --share
+python3 -m unittest discover
+```
+
+These operations work offline. For local integration copy [workspace.example.json](workspace.example.json) to `workspace.local.json`, remove entries you do not use and adjust paths. The [workspace guide](docs/workspace.md) explains identity checks, optional working copies and isolation.
