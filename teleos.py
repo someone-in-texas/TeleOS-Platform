@@ -29,11 +29,22 @@ def main():
     coordination = commands.add_parser("release", help="report recorded releases and compatibility gaps")
     coordination.add_argument("--file", default=release.DEFAULT, help="alternate coordination record")
     coordination.add_argument("--coordinated", action="store_true", help="require approved native parity evidence")
+    site = commands.add_parser("site", help="advisory comparison with published releases")
+    site.add_argument("--live", action="store_true", help="also read public teleos.games Markdown over HTTPS")
+    site.add_argument("--config", help="optional workspace file for the local comparison")
+    site.add_argument("--follow-up", metavar="UTC", help="planned reconciliation in YYYY-MM-DDThh:mm:ssZ")
     staging = commands.add_parser("bundle", help="validate, inspect or stage reviewed resources")
     bundle.options(staging, "official")
     probe = commands.add_parser("compat", help="run the diagnostic in a synthetic Node environment")
     probe.add_argument("--reference", action="store_true", help="exercise the pinned public bridge too")
     args = parser.parse_args()
+    if args.command == "site":
+        try:
+            from tools import advisory
+            advisory.report(args.live, args.follow_up, args.config)
+        except Exception:
+            print("Site advice unavailable. Check separately.")
+        return 0
     if args.command == "release":
         release.report(args.file, args.coordinated)
     if args.command == "compat":

@@ -12,6 +12,7 @@ python3 teleos.py parity --id WEB-01
 python3 teleos.py doctor
 python3 teleos.py doctor --share
 python3 teleos.py release
+python3 teleos.py site
 python3 teleos.py bundle stage --profile fork
 python3 -m unittest discover -s tests
 ```
@@ -22,4 +23,4 @@ See the [compatibility dashboard](parity/README.md), [source snapshots](referenc
 
 [Bundle guide](docs/bundles.md) covers fresh output names, forks, local overrides and the official Mac selection. The [compatibility suite](docs/compatibility-suite.md) adds an optional Node.js diagnostic.
 
-See [release coordination](release/README.md) for the recorded releases, target evidence and public readiness review.
+See [release coordination](release/README.md) for the recorded releases, target evidence and public readiness review. The separate [website report](docs/website.md) is always advisory.
