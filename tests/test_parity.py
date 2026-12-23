@@ -43,13 +43,29 @@ class InventoryTests(unittest.TestCase):
                 parity.validate_result(result)
         for target in parity.TARGETS:
             result = deepcopy(example)
+            family = target.split("-")[0]
             result.update(target=target, execution="native",
+                          os={"linux": "Linux 6.12 Debian", "windows": "Windows 11"}.get(family, example["os"]),
                           arch="x64" if target.endswith("x64") else "arm64")
             result["observations"][0]["status"] = "manual"
             self.assertEqual(parity.validate_result(result), 1)
             result["observations"].append(result["observations"][0])
             with self.assertRaises(Problem):
                 parity.validate_result(result)
+
+    def test_wrong_native_machine_reference_and_malformed_reports(self):
+        example = read_json(ROOT / "parity/example-result.json")
+        example["execution"] = "native"
+        for edit in ({"target": "linux-arm64"}, {"target": "windows-x64", "os": "Windows 11"},
+                     {"revision": "f" * 40}, {"revision": 5}, {"date": "20260214"}, {"format": True},
+                     {"os": "macOS"}, {"observations": [False]}, {"observations": ["unreadable"]}):
+            with self.subTest(edit=edit), self.assertRaises(Problem):
+                parity.validate_result({**example, **edit})
+        for edit in ({"id": "NO-99"}, {"id": []}, {"status": []}, {"method": 1}):
+            report = deepcopy(example)
+            report["observations"][0].update(edit)
+            with self.subTest(edit=edit), self.assertRaises(Problem):
+                parity.validate_result(report)
 
     def test_internal_link_and_heading_checks(self):
         with patch.object(baseline, "blob", return_value=b"## Known\n"):

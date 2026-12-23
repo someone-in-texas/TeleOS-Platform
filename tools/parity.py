@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
+from contract.safety import read_json as read_regular_json
 from .baseline import MAC, blob
 from .core import PIN, ROOT, Problem, read_json, require
 
@@ -17,47 +18,63 @@ CLASSES = {"identical", "equivalent", "hardware", "decision"}
 
 
 def text(value):
-    return isinstance(value, str) and value.strip() and "\n" not in value
+    return isinstance(value, str) and bool(value.strip()) and not re.search(r"[\x00-\x1f\x7f]", value)
 
 
 def items(data=None):
     data = data if data is not None else read_json(INVENTORY)
-    require(data["format"] == 1 and data["revision"] == MAC["revision"] and data["targets"] == TARGETS,
-            "inventory format, pin or targets differ")
-    seen = set()
+    require(isinstance(data, dict) and type(data.get("format")) is int and data["format"] == 1
+            and data.get("revision") == MAC["revision"] and data.get("targets") == TARGETS
+            and isinstance(data.get("groups"), list), "inventory format, pin or targets differ")
+    seen, rows = set(), []
     for group in data["groups"]:
-        require(text(group["name"]) and text(group["blocker"]) and group["items"], "incomplete group")
+        require(isinstance(group, dict) and text(group.get("name")) and text(group.get("blocker"))
+                and isinstance(group.get("items"), list) and group["items"], "incomplete group")
         for item in group["items"]:
+            require(isinstance(item, dict) and text(item.get("id")), "missing requirement ID")
             code = item["id"]
             require(re.fullmatch(r"[A-Z]+-[0-9]{2,3}", code) and code not in seen,
-                    "duplicate or malformed ID " + code)
+                    "duplicate or malformed requirement ID")
             seen.add(code)
-            require(item["class"] in CLASSES and text(item["method"]) and text(item["acceptance"]),
-                    "missing method or criterion in " + code)
+            require(text(item.get("class")) and item["class"] in CLASSES and text(item.get("method"))
+                    and text(item.get("acceptance")), "missing method or criterion in " + code)
             for key in ("evidence", "checks"):
-                require(isinstance(item[key], list) and item[key], "missing " + key + " in " + code)
+                require(isinstance(item.get(key), list) and item[key], "missing " + key + " in " + code)
                 for location in item[key]:
+                    require(text(location), "invalid reference in " + code)
                     path = location.split("#")[0]
-                    require(text(location) and not path.startswith("/") and "\\" not in path
+                    require(not path.startswith("/") and "\\" not in path
                             and all(part not in (".", "..", "") for part in path.split("/")),
                             "invalid reference in " + code)
-            require(set(item["status"]) == set(TARGETS) and set(item["status"].values()) <= STATES.keys(),
+            require(isinstance(item.get("status"), dict) and set(item["status"]) == set(TARGETS)
+                    and all(text(s) and s in STATES for s in item["status"].values()),
                     "bad target status in " + code)
-            for target, status in item["status"].items():
-                if status in ("manual", "automated", "failed"):
-                    check_claim(item, target, status)
-            yield item
+            results = item.get("results", {})
+            require(isinstance(results, dict) and set(results) <= set(TARGETS), "invalid result targets")
+            rows.append(item)
     require(seen, "empty inventory")
+    for item in rows:
+        for target, state in item["status"].items():
+            if state in ("manual", "automated", "failed") or target in item.get("results", {}):
+                check_claim(item, target, state, seen)
+        yield item
 
 
-def check_claim(item, target, state):
-    path = item.get("results", {}).get(target, "")
-    require(re.fullmatch(r"[a-z0-9-]+\.json", path), "observed status requires a result file")
-    data = read_json(ROOT / "parity/results" / path)
-    validate_result(data, {item["id"]}, single=False)
-    require(data["target"] == target and data["execution"] == "native" and
+def evidence_file(name, allowed, directory=ROOT / "parity/results"):
+    require(text(name) and re.fullmatch(r"[a-z0-9-]+\.json", name),
+            "observed status requires a result file")
+    require(directory.resolve() == directory, "use an unlinked results directory")
+    data = read_regular_json(directory / name)
+    validate_result(data, allowed)
+    return data
+
+
+def check_claim(item, target, state, allowed):
+    data = evidence_file(item.get("results", {}).get(target), allowed)
+    require(data["target"] == target and
+            (state not in ("manual", "automated", "failed") or data["execution"] == "native") and
             any(o["id"] == item["id"] and o["status"] == state for o in data["observations"]),
-            "result must match native claim")
+            "result must match the claim")
 
 
 def check_evidence(repo):
@@ -72,30 +89,38 @@ def check_evidence(repo):
     print("Verified", len(files), "committed source and check paths, including named symbols.")
 
 
-def validate_result(data, allowed=None, single=True):
+def validate_result(data, allowed=None):
     allowed = allowed if allowed is not None else {item["id"] for item in items()}
     keys = {"format", "baseline", "target", "revision", "os", "arch", "execution", "date", "observations"}
-    require(isinstance(data, dict) and set(data) == keys and data["format"] == 1,
+    require(isinstance(data, dict) and set(data) == keys and type(data["format"]) is int and data["format"] == 1,
             "invalid result fields or format")
-    require(data["baseline"] == MAC["revision"] and re.fullmatch("[a-f0-9]{40}", data["revision"]),
+    require(data["baseline"] == MAC["revision"] and text(data["revision"])
+            and re.fullmatch("[a-f0-9]{40}", data["revision"]),
             "result baseline or tested revision mismatch")
     require(data["target"] in TARGETS and data["arch"] in ("arm64", "x64") and text(data["os"]),
             "unknown result platform")
-    if data["target"] != "mac":
+    if data["target"] == "mac":
+        require(data["revision"] == MAC["revision"], "the reference must use the reviewed Mac revision")
+    else:
         require(data["target"].endswith("-" + data["arch"]), "result architecture mismatch")
+    if data["execution"] == "native":
+        family = "macos" if data["target"] == "mac" else data["target"].split("-")[0]
+        require(data["os"].lower().split()[0] == family, "record the actual native OS family and version")
+        require(len(data["os"].split()) >= 2, "missing OS version")
     require(data["execution"] in ("native", "emulated", "browser", "static", "cross-build"),
             "unknown execution type")
     try:
-        datetime.date.fromisoformat(data["date"])
+        require(datetime.date.fromisoformat(data["date"]).isoformat() == data["date"], "use YYYY-MM-DD")
     except (ValueError, TypeError) as error:
         raise Problem("invalid result date") from error
     seen = set()
     require(isinstance(data["observations"], list) and data["observations"], "empty observations")
     for obs in data["observations"]:
-        require(set(obs) == {"id", "status", "method", "observed"} and
-                text(obs["method"]) and text(obs["observed"]) and obs["status"] in STATES,
+        require(isinstance(obs, dict) and set(obs) == {"id", "status", "method", "observed"} and
+                text(obs["id"]) and text(obs["method"]) and text(obs["observed"]) and
+                text(obs["status"]) and obs["status"] in STATES,
                 "incomplete observation")
-        require(obs["id"] not in seen and (obs["id"] in allowed or not single), "duplicate or unknown ID")
+        require(obs["id"] not in seen and obs["id"] in allowed, "duplicate or unknown ID")
         seen.add(obs["id"])
         require(data["execution"] == "native" or obs["status"] not in ("manual", "automated"),
                 "only native execution can confirm a target")
