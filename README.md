@@ -27,4 +27,4 @@ See the [compatibility dashboard](parity/README.md), [source snapshots](referenc
 
 See [release coordination](release/README.md) for the recorded releases, target evidence and public readiness review. The separate [website report](docs/website.md) is always advisory.
 
-The [next implementation prompt](docs/next/01-universal-parity.md) sequences the Universal parity work and defines the evidence needed for each slice.
+See [foundation verification](docs/foundation-verification.md) for the tested environment and open hardware checks. The [next implementation prompt](docs/next/01-universal-parity.md) sequences the Universal parity work and defines the evidence needed for each slice.
