@@ -135,7 +135,9 @@ def analyze(docs, released, live=False):
         metadata = page("src/discovery.mjs")
     present("Release history", "Mac release index", MAC + "/releases)" in notes,
             "review the release history link")
-    tags = re.findall(re.escape(MAC) + r"/releases/tag/(v?[0-9]{1,9}[.][0-9]{1,9}[.][0-9]{1,9})\b", notes)
+    tags = re.findall(re.escape(MAC) +
+                      r"/releases/tag/(v?[0-9]{1,9}(?:[.][0-9]{1,9}){2}(?:-build[.][0-9]{1,20})?)"
+                      r"""(?=[)\s>?#"']|$)""", notes)
     compare("Direct release link", mac["tag"], mac["tag"] if mac["tag"] in tags else next(iter(tags), None),
             "review a direct link to the current tag and preserve historical links")
     present("Mac platform coverage", "Mac guidance", "macOS" in metadata and "Mac" in metadata,

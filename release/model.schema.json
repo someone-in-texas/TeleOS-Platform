@@ -32,7 +32,7 @@
     "review": {"enum": ["pending", "changes-requested", "approved"]}
   },
   "$defs": {
-    "sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "sha": {"type": "string", "pattern": "^(?!0{40}$)[a-f0-9]{40}$"},
     "version": {"type": "string", "maxLength": 32, "pattern": "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$"},
     "build": {"type": "integer", "minimum": 1},
     "capabilities": {

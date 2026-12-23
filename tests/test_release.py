@@ -44,6 +44,7 @@ class CoordinationTests(unittest.TestCase):
             lambda r: r["published"]["mac"].update(revision="a" * 40),
             lambda r: r["implementations"]["universal"].update(state="published"),
             lambda r: r["implementations"]["universal"].update(build=0),
+            lambda r: r["implementations"]["universal"].update(revision="0" * 40),
             lambda r: r["implementations"]["universal"]["targets"].pop("windows-arm64"),
             lambda r: r["implementations"]["universal"]["targets"]["linux-arm64"].update(support="development"),
             lambda r: r["implementations"]["universal"]["targets"]["macos-x64"].update(support="primary"),

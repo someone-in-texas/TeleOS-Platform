@@ -53,6 +53,15 @@ class SiteTests(unittest.TestCase):
         self.assertIn("v2.0.0", checks["Direct release link"])
         self.assertIn("current", checks["Installation prompt in /install/index.md"])
 
+    def test_match_the_complete_published_tag(self):
+        for expected, linked, matches in (("v2.1.0", "v2.1.0-rc.2", False),
+                                          ("v2.1.0", "v2.1.0-build.21", False),
+                                          ("v2.1.0-build.21", "v2.1.0-build.21", True)):
+            self.released["mac"]["tag"] = expected
+            docs = {"content/open-source.md": f"[link]({site.MAC}/releases/tag/{linked})"}
+            checks = {row[0]: row for row in site.analyze(docs, self.released)}
+            self.assertEqual(checks["Direct release link"][-1] == "current", matches)
+
     def test_network_is_opt_in_limited_and_never_follows_redirects(self):
         with patch.object(site, "HTTPSConnection") as conn:
             result = conn.return_value.getresponse.return_value

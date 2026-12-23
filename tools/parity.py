@@ -1,10 +1,12 @@
 """Inventory, source evidence, generated dashboard and portable observations."""
 import datetime
+import os
 from pathlib import Path
 import re
+import tempfile
 from urllib.parse import quote
 
-from contract.safety import read_json as read_regular_json
+from contract.safety import read_json as read_regular_json, real_directory, regular_file
 from .baseline import MAC, blob
 from .core import PIN, ROOT, Problem, read_json, require
 
@@ -102,7 +104,7 @@ def validate_result(data, allowed=None):
     require(isinstance(data, dict) and set(data) == keys and type(data["format"]) is int and data["format"] == 1,
             "invalid result fields or format")
     require(data["baseline"] == MAC["revision"] and text(data["revision"])
-            and re.fullmatch("[a-f0-9]{40}", data["revision"]),
+            and re.fullmatch("[a-f0-9]{40}", data["revision"]) and data["revision"] != "0" * 40,
             "result baseline or tested revision mismatch")
     require(data["target"] in TARGETS and data["arch"] in ("arm64", "x64") and text(data["os"]),
             "unknown result platform")
@@ -177,10 +179,25 @@ def dashboard(data=None):
     return "\n".join(lines) + "\n"
 
 
+def write_dashboard(destination, content):
+    real_directory(destination.parent)
+    if os.path.lexists(destination):
+        regular_file(destination)
+    handle = tempfile.NamedTemporaryFile(dir=destination.parent, prefix=".dashboard-", delete=False)
+    path = Path(handle.name)
+    try:
+        with handle:
+            handle.write(content)
+        path.chmod(0o644)
+        path.replace(destination)
+    finally:
+        path.unlink(missing_ok=True)
+
+
 def report(args):
     rendered = dashboard()
     if args.write:
-        DASHBOARD.write_bytes(rendered.encode())
+        write_dashboard(DASHBOARD, rendered.encode())
     else:
         require(DASHBOARD.read_bytes() == rendered.encode(),
                 "stale dashboard, run python3 teleos.py parity --write and review the diff")
