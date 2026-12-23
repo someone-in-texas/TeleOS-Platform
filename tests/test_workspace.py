@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from tools import workspace as w
-from tools.core import Problem, ROOT
+from tools.core import Problem, ROOT, scratch
 
 
 def init(path, origin, branch="main"):
@@ -24,8 +24,7 @@ def init(path, origin, branch="main"):
 
 class WorkspaceTests(unittest.TestCase):
     def setUp(self):
-        base = ROOT / ".local/tmp"
-        base.mkdir(parents=True, exist_ok=True)
+        base = scratch()
         temp = tempfile.TemporaryDirectory(dir=base)
         self.addCleanup(temp.cleanup)
         self.temp = Path(temp.name).resolve()
@@ -110,7 +109,10 @@ class WorkspaceTests(unittest.TestCase):
         (self.platform / ".local").symlink_to(real, target_is_directory=True)
         with self.assertRaises(Problem):
             w.prepare(self.platform)
+        with self.assertRaises(Problem):
+            scratch(self.platform)
         self.assertFalse((real / "work").exists())
+        self.assertFalse((real / "tmp").exists())
 
     def test_missing_pin_and_wrong_origin(self):
         path = self.temp / "other"

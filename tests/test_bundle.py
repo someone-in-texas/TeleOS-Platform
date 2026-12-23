@@ -11,13 +11,12 @@ from unittest.mock import patch
 
 from contract import bundle
 from contract.safety import Invalid, read_json, sha
-from tools.core import ROOT
+from tools.core import ROOT, scratch
 
 
 class BundleTests(unittest.TestCase):
     def setUp(self):
-        base = ROOT / ".local/tmp"
-        base.mkdir(parents=True, exist_ok=True)
+        base = scratch()
         temp = tempfile.TemporaryDirectory(dir=base, prefix="bundle test ")
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name).resolve()
@@ -182,10 +181,34 @@ class BundleTests(unittest.TestCase):
         self.profile["resources"][0]["files"]["site/bench.js"] = sha(code.read_bytes())
         self.assertEqual(self.stage().files["Cartridges/Signal Bench/site/bench.js"], code.read_bytes())
 
+    def test_pinned_web_dist_inside_package_is_allowed(self):
+        game = self.source / "Bench"
+        (game / "site").rename(game / "dist")
+        xml = game / "cartridge.xml"
+        xml.write_bytes(xml.read_bytes().replace(b'root="site"', b'root="dist"'))
+        item = self.profile["resources"][0]
+        item["files"] = {k.replace("site/", "dist/"): v for k, v in item["files"].items()}
+        item["files"]["cartridge.xml"] = sha(xml.read_bytes())
+        self.assertIn("Cartridges/Signal Bench/dist/index.html", self.stage().files)
+        with self.assertRaises(Invalid):
+            bundle.roots(["custom=" + str(game / "dist")])
+
     def test_explicit_root_inside_other_checkout_is_never_a_source(self):
         (self.source / ".git").mkdir()
         with self.assertRaises(Invalid):
             bundle.roots(["custom=" + str(self.source / "Bench")])
+
+    def test_wide_roots_cannot_reach_nested_checkouts_or_drafts(self):
+        for folder in (self.work / "checkout", self.work / ".local/work", self.work / ".local/refs",
+                       self.work / ".local/planning"):
+            folder.mkdir(parents=True)
+            if folder.name == "checkout":
+                (folder / ".git").write_text("gitdir: /unavailable")
+            shutil.copytree(self.source / "Bench", folder / "Bench")
+            (folder / "NOTICE").write_bytes((self.source / "NOTICE").read_bytes())
+            for path in ("Bench", "NOTICE"):
+                with self.subTest(folder=folder.name, path=path), self.assertRaises(Invalid):
+                    bundle.selected(folder.parent, folder.name + "/" + path)
 
     def test_official_defaults_are_explicit(self):
         profile = bundle.profile("official")

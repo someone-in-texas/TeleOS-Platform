@@ -5,7 +5,7 @@ import tempfile
 from contract import bundle
 from contract.safety import safe
 from .baseline import MAC, blob
-from .core import ROOT, digest, git, read_json, require
+from .core import ROOT, digest, git, read_json, require, scratch
 from .workspace import reference
 
 # This reviewed script copies whole game and profile trees, then lists the
@@ -50,10 +50,7 @@ def run(args):
     if not any(r["root"] == "mac" for r in document["resources"] + document["notices"]):
         return bundle.run(args, document, inputs, ROOT)
     repo = reference("mac")
-    base = ROOT / ".local/tmp"
-    require(base.resolve() == base, "temporary directory must be local")
-    base.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=base) as temp:
+    with tempfile.TemporaryDirectory(dir=scratch()) as temp:
         inputs["mac"] = Path(temp)
         export(repo, inputs["mac"])
         return bundle.run(args, document, inputs, ROOT)

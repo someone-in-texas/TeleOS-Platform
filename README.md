@@ -12,7 +12,7 @@ python3 teleos.py parity --id WEB-01
 python3 teleos.py doctor
 python3 teleos.py doctor --share
 python3 teleos.py bundle stage --profile fork
-python3 -m unittest discover
+python3 -m unittest discover -s tests
 ```
 
 These operations work offline. For local integration copy [workspace.example.json](workspace.example.json) to `workspace.local.json`, remove entries you do not use and adjust paths. The [workspace guide](docs/workspace.md) explains identity checks, optional working copies and isolation.

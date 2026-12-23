@@ -77,3 +77,23 @@ class ManifestTests(unittest.TestCase):
             (b"example.test-pad", b"example.bench"), (b"example.test-pad", b"missing.package"),
             (b"<folder>Pad", b"<folder>../Pad"), (b"1.0.0", b"latest"),
         ])
+
+    def test_exact_folder_identity_plain_paths_and_shop_icon_budget(self):
+        data = files(FIXTURES)
+        shop = m.MANIFEST["shop"]
+        for bad in (b"~Pad", b"P%61d", b"Pad#"):
+            modified = {**data, shop: data[shop].replace(b">Pad<", b">" + bad + b"<"),
+                        bad.decode() + "/Controller.xml": data["Pad/Controller.xml"]}
+            with self.subTest(bad=bad), self.assertRaises(Invalid):
+                m.validate("shop", modified)
+        both = {**data, "Bench/Controller.xml": data["Pad/Controller.xml"]}
+        with self.assertRaises(Invalid):
+            m.validate("shop", both)
+        both[shop] = both[shop].replace(b">Pad<", b">Bench<")
+        with self.assertRaises(Invalid):
+            m.validate("shop", both)
+        data["Bench/cartridge.xml"] = data["Bench/cartridge.xml"].replace(
+            b"<players", b'<icon src="art.png"/><players')
+        data["Bench/art.png"] = b"\x89PNG\r\n\x1a\n" + bytes(4 * 1024**2)
+        with self.assertRaises(Invalid):
+            m.validate("shop", data)

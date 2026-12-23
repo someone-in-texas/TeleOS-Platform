@@ -57,6 +57,16 @@ def git(root, *args, **kwargs):
     return result.decode("utf-8", errors="replace").strip() if result is not None else None
 
 
+def scratch(root=ROOT):
+    """Create test scratch only after rejecting existing linked ancestors."""
+    base = root / ".local/tmp"
+    for folder in (base.parent, base):
+        require(not folder.is_symlink() and folder.resolve() == folder, "scratch path must be local")
+        folder.mkdir(exist_ok=True)
+        require(folder.is_dir() and not os.path.lexists(folder / ".git"), "unexpected scratch repository")
+    return base
+
+
 def exact_root(root):
     top = git(root, "rev-parse", "--show-toplevel", optional=True)
     return bool(top) and Path(top).samefile(root)
