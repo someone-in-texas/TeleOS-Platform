@@ -13,6 +13,8 @@ from tools.core import Problem
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    checks = commands.add_parser("verify", help="run offline Platform checks and scoped tests")
+    checks.add_argument("--integration", action="store_true", help="also verify Mac, Gallery and Universal commits")
     doctor = commands.add_parser("doctor", help="inspect repositories without fetching")
     doctor.add_argument("--config")
     doctor.add_argument("--share", action="store_true", help="omit local branch, revision and version values")
@@ -38,6 +40,9 @@ def main():
     probe = commands.add_parser("compat", help="run the diagnostic in a synthetic Node environment")
     probe.add_argument("--reference", action="store_true", help="exercise the pinned public bridge too")
     args = parser.parse_args()
+    if args.command == "verify":
+        from tools import verify
+        verify.run(args.integration)
     if args.command == "site":
         try:
             from tools import advisory

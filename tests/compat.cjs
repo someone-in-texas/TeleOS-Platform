@@ -36,7 +36,10 @@ if (reference) {
     maxRumbleTime: 5000, switchRumbleMagnitudes: [], managed: true }
   execute(data.toString().replace('__TELEOS_OPTIONS__', JSON.stringify(options)))
 }
-execute(readFileSync(join(__dirname, '../contract/fixtures/Bench/site/bench.js'), 'utf8'))
+const diagnostic = readFileSync(join(__dirname, '../contract/fixtures/Bench/site/bench.js'))
+assert.equal(createHash('sha256').update(diagnostic).digest('hex'),
+  '9ef58f579931113998e9095c215089cb9eb35e08e02dc1b39ca8b1ac1a6c07e8')
+execute(diagnostic.toString())
 assert.equal(elements.result.textContent, reference ? 'Bridge checks passed' : 'Local page only · host checks skipped')
 elements.pulse.dispatchEvent(new Event('click'))
 assert.equal(elements.event.value, 'Pulse 1')

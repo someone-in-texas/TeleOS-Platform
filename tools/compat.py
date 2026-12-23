@@ -1,7 +1,8 @@
 """Run only the reviewed fixture harness, independent of resource staging."""
 import subprocess
 
-from contract import manifests
+from contract import bundle, manifests
+from contract.safety import regular_file
 from .baseline import blob
 from .core import ROOT
 from .workspace import reference
@@ -9,7 +10,12 @@ from .workspace import reference
 
 def check(use_reference=False):
     fixture = ROOT / "contract/fixtures"
-    data = {p.relative_to(fixture).as_posix(): p.read_bytes() for p in fixture.rglob("*") if p.is_file()}
+    document = bundle.profile("fork")
+    plan = bundle.plan(document, bundle.roots([]))
+    data = {"TeleOS-Shop.xml": regular_file(bundle.selected(fixture, "TeleOS-Shop.xml"))}
+    for item in document["resources"]:
+        for name in item["files"]:
+            data[item["source"] + "/" + name] = plan.files[item["destination"] + "/" + name]
     manifests.validate("shop", data)
     command = ["node", "tests/compat.cjs"]
     source = b""
