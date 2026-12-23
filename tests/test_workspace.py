@@ -9,13 +9,13 @@ import unittest
 from unittest.mock import patch
 
 from tools import workspace as w
-from tools.core import Problem, ROOT, scratch
+from tools.core import Problem, ROOT, git_environment, scratch
 
 
 def init(path, origin, branch="main"):
     path.mkdir(parents=True, exist_ok=True)
     def git(*args):
-        return subprocess.run(["git", "-C", str(path), *args], check=True,
+        return subprocess.run(["git", "-C", str(path), *args], check=True, env=git_environment(isolated=True),
                               stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     git("init", "-b", branch)
     git("remote", "add", "origin", "git@github.com:" + origin + ".git")
@@ -180,3 +180,16 @@ class WorkspaceTests(unittest.TestCase):
         with self.assertRaises(Problem):
             w.prepare(self.platform)
         self.assertFalse((self.platform / ".local/work").exists())
+
+    def test_git_fixture_writes_and_optional_clone_ignore_hook_environment(self):
+        injected = {k: "outside" for k in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE",
+                                          "GIT_OBJECT_DIRECTORY", "GIT_CONFIG_COUNT", "GIT_TEMPLATE_DIR")}
+        with patch.dict(os.environ, injected), patch.object(subprocess, "run") as run:
+            init(self.temp / "fixture", "example/project")("add", "file")
+            with patch.object(w, "exact_root", return_value=True), patch.object(w, "ignored", return_value=True), \
+                    patch.object(w, "origin_matches", return_value=True), redirect_stdout(StringIO()):
+                w.prepare(self.platform, gallery=True)
+            self.assertEqual(len(run.call_args_list), 4)
+            for call in run.call_args_list:
+                self.assertFalse(injected.keys() & call.kwargs["env"].keys())
+                self.assertEqual(call.kwargs["env"]["GIT_CONFIG_GLOBAL"], os.devnull)

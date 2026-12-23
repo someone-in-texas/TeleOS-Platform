@@ -36,14 +36,20 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def git_bytes(root, *args, optional=False):
-    # Inherited repository selection can silently redirect a command run from a hook.
-    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+def git_environment(*, isolated=False):
+    """Discard inherited repository and index selection, including in a hook."""
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith("GIT_")}
     env.update(GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1",
                GIT_NO_REPLACE_OBJECTS="1")
+    if isolated:
+        env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+    return env
+
+
+def git_bytes(root, *args, optional=False):
     result = subprocess.run(
         ["git", "--no-optional-locks", "-c", "core.fsmonitor=false",
-         "-C", str(root), *args], env=env, stdin=subprocess.DEVNULL,
+         "-C", str(root), *args], env=git_environment(), stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=30)
     if result.returncode:
         if optional:

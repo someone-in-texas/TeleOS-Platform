@@ -7,7 +7,7 @@ import re
 import subprocess
 from xml.etree import ElementTree
 
-from .core import (PIN, ROOT, Problem, exact_root, git, git_bytes, inside,
+from .core import (PIN, ROOT, Problem, exact_root, git, git_bytes, git_environment, inside,
                    read_json, require)
 
 DEFAULTS = {k: "someone-in-texas/TeleOS-" + repo for k, repo in {
@@ -259,7 +259,9 @@ def prepare(root=ROOT, gallery=False):
         if path == dest:
             if gallery and not path.exists():
                 subprocess.run(["git", "clone", "--no-recurse-submodules", "--",
-                                PIN["gallery"]["url"] + ".git", str(path)], check=True)
+                                PIN["gallery"]["url"] + ".git", str(path)], check=True,
+                               env=git_environment(isolated=True), cwd=base, stdin=subprocess.DEVNULL,
+                               timeout=180)
                 require(exact_root(path) and origin_matches(path, DEFAULTS["gallery"]),
                         "verify the new Gallery origin")
             continue
