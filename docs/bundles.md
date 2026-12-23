@@ -1,0 +1,44 @@
+# Build a resource set
+
+Platform owns [profile schema 1](../contract/profile.schema.json) and [the staging tool](../contract/bundle.py). These commands use Python and Git only. No game, profile, catalog script or package installer runs while staging. No network access is required.
+
+## Try a fork offline
+
+From a clean checkout run these examples once per output name.
+
+```sh
+python3 teleos.py bundle validate --profile fork
+python3 teleos.py bundle list --profile fork
+python3 teleos.py bundle stage --profile fork --out sample
+python3 teleos.py bundle list --profile minimal --compare out/sample/manifest.json
+python3 teleos.py bundle stage --profile minimal --out pad-only
+```
+
+The [fork](../contract/profiles/fork.json) ships the original offline Signal Bench game and Test Pad controller. The [minimal profile](../contract/profiles/minimal.json) removes the game and substitutes Keys. Their fixture shop is for validation only. Each stage adds Legal/LICENSE and Legal/NOTICE plus a deterministic manifest.json with no clock, absolute paths or workstation metadata. Compare shows added, removed and changed files with old and new SHA-256. Validate and list write no bundle output.
+
+For the official profile, configure the [verified public Mac checkout](workspace.md) first.
+
+```sh
+python3 teleos.py bundle validate
+python3 teleos.py bundle list
+python3 teleos.py bundle stage
+```
+
+Platform reads only the pinned public commit into a temporary export. [Production selection](../tools/bundles.py) checks the build script digest and compares the exact path set to the [reviewed profile](../contract/profiles/official.json). The set is 52 Comet Run 4.0.1 files, the Switch Pro and Wireless HORIPAD XML profiles, and 14 Gallery files including its own NOTICE. The other four catalog games are listings. Orbit Arcade is Checks-only, Examples are optional and neither ships. Mac host resources (Info.plist, Bridge.js, PNGs, icon and audio), generated checkout links and private libraries are outside the configurable set. Universal owns its runtime independently.
+
+## Define a selection
+
+Copy a profile to a new ignored `*.local.json` at the project root. The default is the official selection. An explicit `--profile FILE` selects one complete replacement, including an ignored local override. There is no implicit merge, local auto-discovery or default inheritance. Keep only desired items, append new items or replace an item and remove unused notices. For example, to add Keys to the fork append the one resource from the minimal example. An intentionally empty pair of arrays ships no optional content.
+
+Each resource declares a stable ID, package kind, version (or `unversioned` for a cartridge without a version), named root, relative source folder, immediate destination under Cartridges, Controllers or Shops, referenced notices and **every** allowed relative filename with SHA-256. Each notice has a license or notice file source and distinct Legal destination with a digest. Review exact bytes and rights before recording digests. Use `python3 -c "import hashlib, pathlib, sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())" FILE` on an individual reviewed file. Keep trackable fork profiles independent of private paths.
+
+- `fixtures` is built in. Platform reserves `mac` for the controlled export. Use `--root custom=".local/inputs/Reviewed Files"` for a resource labeled `custom`, or give another explicit clean export outside working checkouts. Never use a personal library or draft. Root options bind locations only. A profile cannot choose an absolute input or output path.
+- Treat package folders as closed sets. Include only approved files and no empty extra directories, Git metadata, links, private state, caches, credentials, build output or unknown file types. Components must be portable and unambiguous after case folding and normalization. The builder reads regular files once, checks paths, pins, XML, ID, version, notice references, controller collisions and simple secret indicators before writing. Human review is still necessary. Build under a trusted local account with no simultaneous editors of the inputs or output parent.
+- The release validator admits a conservative subset of schema 1. It supports web cartridges with optional file-based icons and simple developer logs, standard or input-only HID XML, the exact reviewed native profiles and Gallery, and small local fixture catalogs. More complex shop listings, embedded icons, source-mapped logs or unreviewed remote shops need explicit validator work and tests. Build limits include 128 MiB per file, 512 MiB per package and 768 MiB of resources. Staging alone cannot establish media decodability, safety, rights or playability.
+- Without `--out`, the folder name is profile ID plus a manifest digest prefix. To repeat, give a fresh label beneath ignored `out/`. Existing trees are refused. Publication to the new name occurs after verification in a temporary sibling. Failed stages leave previous output and source files alone. The manifest covers every file except itself. Treat generated trees as disposable.
+
+## Distribution
+
+Keep the [source license](../LICENSE), [Mac media notice](../reference/mac/2.1.0/NOTICE) and [Gallery terms](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/b787ae33de420c4ab0c47ee071278cb2bbbc7076/NOTICE) with covered material. Check the [commercial guidance](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/fc3e814f16f52e65c06a2c87944fab8f150630aa/COMMERCIAL-USE.md). Music, images and marks have separate conditions. Check the specific permission for bundled Gallery previews before distribution. Do not redistribute a game from its listing, imply official endorsement or turn media into a standalone library. No generated game assets belong in these repositories.
+
+Universal consumes a checksum-locked snapshot of the contract, profiles and tiny fixtures. Compare all files and update the lock after each reviewed change. No shared install or network dependency is needed for the example. In a future coordinated change both hosts could pin identical versioned Comet Run and profile trees after verifying license, identity, update provenance, checksums and offline fallback. Preserve all current paths, IDs, origins and discovery behavior in existing installations.

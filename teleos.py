@@ -5,7 +5,8 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from tools import baseline, parity, workspace
+from contract import bundle
+from tools import baseline, bundles, compat, parity, workspace
 from tools.core import Problem
 
 
@@ -25,7 +26,15 @@ def main():
     audit.add_argument("--against", metavar="SHA", help="show affected tests at a public Mac revision")
     results = commands.add_parser("results", help="validate an evidence report")
     results.add_argument("file")
+    staging = commands.add_parser("bundle", help="validate, inspect or stage reviewed resources")
+    bundle.options(staging, "official")
+    probe = commands.add_parser("compat", help="run the diagnostic in a synthetic Node environment")
+    probe.add_argument("--reference", action="store_true", help="exercise the pinned public bridge too")
     args = parser.parse_args()
+    if args.command == "compat":
+        compat.check(args.reference)
+    if args.command == "bundle":
+        bundles.run(args)
     if args.command == "parity":
         parity.report(args)
     if args.command == "reference":
@@ -42,7 +51,7 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except Problem as error:
+    except (Problem, bundle.Invalid) as error:
         sys.exit(str(error))
     except (OSError, subprocess.SubprocessError, RuntimeError):
         sys.exit("Cannot complete this operation. Check permissions, paths and Git availability.")
