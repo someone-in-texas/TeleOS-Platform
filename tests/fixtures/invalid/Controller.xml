@@ -1,0 +1,7 @@
+<controller schema="1" id="example.bad" name="Bad" version="1" driver="hid" layout="standard">
+  <device vendorID="1" productID="2" product="Bad" transport="USB" usage="gamepad"/>
+  <report id="1" bytes="2">
+    <button name="south" byte="1" bit="0"/>
+    <button name="east" byte="1" bit="0"/>
+  </report>
+</controller>

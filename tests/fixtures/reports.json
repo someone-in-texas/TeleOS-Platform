@@ -1,0 +1,7 @@
+[
+  {"hex":"01000880","buttons":[],"leftX":0,"capture":false,"home":false},
+  {"hex":"010501ff","buttons":[0,12,15],"leftX":1,"capture":true,"home":false},
+  {"hex":"01020600","buttons":[14],"leftX":-1,"capture":false,"home":true},
+  {"hex":"02000080","reject":true},
+  {"hex":"0100","reject":true}
+]

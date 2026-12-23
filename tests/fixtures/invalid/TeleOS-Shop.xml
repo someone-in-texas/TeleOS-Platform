@@ -1,0 +1,5 @@
+<shop format="1">
+  <id>example.bad</id><name>Bad</name><publisher>Example</publisher>
+  <version>1.0</version><description>Invalid folder.</description>
+  <collection name="Tests"><cartridge id="example.bad"><folder>../Bad</folder></cartridge></collection>
+</shop>

@@ -1,0 +1,4 @@
+<cartridge schema="1" id="example.bench">
+  <title>Bad entry</title>
+  <runtime type="web" root="site" entry="../outside.html"/>
+</cartridge>
