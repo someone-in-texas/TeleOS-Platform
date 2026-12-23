@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TeleOS coordination record 1",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "baseline", "product", "published", "implementations", "review"],
+  "properties": {
+    "format": {"const": 1},
+    "baseline": {"$ref": "#/$defs/sha"},
+    "product": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "contracts", "capabilities"],
+      "properties": {
+        "version": {"$ref": "#/$defs/version"},
+        "contracts": {"$ref": "#/$defs/contracts"},
+        "capabilities": {"$ref": "#/$defs/capabilities", "minItems": 1}
+      }
+    },
+    "published": {
+      "type": "object", "additionalProperties": false, "required": ["mac"],
+      "properties": {
+        "mac": {"$ref": "#/$defs/publication"},
+        "universal": {"$ref": "#/$defs/publication"}
+      }
+    },
+    "implementations": {
+      "type": "object", "additionalProperties": false, "required": ["mac", "universal"],
+      "properties": {
+        "mac": {"$ref": "#/$defs/host"},
+        "universal": {"$ref": "#/$defs/host"}
+      }
+    },
+    "review": {"enum": ["pending", "changes-requested", "approved"]}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "version": {"type": "string", "maxLength": 32, "pattern": "^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$"},
+    "build": {"type": "integer", "minimum": 1},
+    "capabilities": {
+      "type": "array", "maxItems": 128, "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"}
+    },
+    "contracts": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "cartridge": {"const": 1}, "bridge": {"const": 1}, "controller": {"const": 1},
+        "shop": {"const": 1}, "bundle": {"const": 1}
+      }
+    },
+    "publication": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "build", "revision", "tag", "published"],
+      "properties": {
+        "version": {"$ref": "#/$defs/version"},
+        "build": {"$ref": "#/$defs/build"},
+        "revision": {"$ref": "#/$defs/sha"},
+        "tag": {"type": "string", "maxLength": 64, "pattern": "^v?[0-9][0-9.]*(-build[.][0-9]+)?$"},
+        "published": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+      }
+    },
+    "host": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "build", "revision", "state", "capabilities", "contracts", "targets"],
+      "properties": {
+        "version": {"$ref": "#/$defs/version"},
+        "build": {"$ref": "#/$defs/build"},
+        "revision": {"$ref": "#/$defs/sha"},
+        "state": {"enum": ["development", "candidate", "published"]},
+        "capabilities": {"$ref": "#/$defs/capabilities"},
+        "contracts": {"$ref": "#/$defs/contracts"},
+        "targets": {"type": "object", "additionalProperties": {"$ref": "#/$defs/target"}}
+      }
+    },
+    "target": {
+      "type": "object", "additionalProperties": false, "required": ["support", "evidence"],
+      "properties": {
+        "support": {"enum": ["official", "primary", "development"]},
+        "evidence": {"enum": ["source", "untested", "blocked", "payload", "probe", "native"]}
+      }
+    }
+  }
+}

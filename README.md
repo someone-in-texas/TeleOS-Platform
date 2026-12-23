@@ -11,6 +11,7 @@ python3 teleos.py parity
 python3 teleos.py parity --id WEB-01
 python3 teleos.py doctor
 python3 teleos.py doctor --share
+python3 teleos.py release
 python3 teleos.py bundle stage --profile fork
 python3 -m unittest discover -s tests
 ```
@@ -19,5 +20,6 @@ These operations work offline. For local integration copy [workspace.example.jso
 
 See the [compatibility dashboard](parity/README.md), [source snapshots](reference/README.md), [gaps](reference/gaps.md) and [test evidence rules](docs/parity.md). With official public references configured, run `python3 teleos.py reference --gallery` to verify committed bytes and evidence paths.
 
-
 [Bundle guide](docs/bundles.md) covers fresh output names, forks, local overrides and the official Mac selection. The [compatibility suite](docs/compatibility-suite.md) adds an optional Node.js diagnostic.
+
+See [release coordination](release/README.md) for the recorded releases, target evidence and public readiness review.

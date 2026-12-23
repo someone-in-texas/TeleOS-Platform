@@ -10,6 +10,7 @@ from .core import PIN, ROOT, Problem, read_json, require
 
 INVENTORY = ROOT / "parity/inventory.json"
 DASHBOARD = ROOT / "parity/README.md"
+RESULTS = ROOT / "parity/results"
 TARGETS = ["mac", "windows-x64", "windows-arm64", "linux-x64", "linux-arm64",
            "macos-x64", "macos-arm64"]
 STATES = {"inspected": "S", "untested": "–", "blocked": "B", "automated": "A",
@@ -21,7 +22,7 @@ def text(value):
     return isinstance(value, str) and bool(value.strip()) and not re.search(r"[\x00-\x1f\x7f]", value)
 
 
-def items(data=None):
+def items(data=None, *, evidence=None):
     data = data if data is not None else read_json(INVENTORY)
     require(isinstance(data, dict) and type(data.get("format")) is int and data["format"] == 1
             and data.get("revision") == MAC["revision"] and data.get("targets") == TARGETS
@@ -53,28 +54,34 @@ def items(data=None):
             require(isinstance(results, dict) and set(results) <= set(TARGETS), "invalid result targets")
             rows.append(item)
     require(seen, "empty inventory")
+    reports = {}
     for item in rows:
         for target, state in item["status"].items():
             if state in ("manual", "automated", "failed") or target in item.get("results", {}):
-                check_claim(item, target, state, seen)
+                revision = check_claim(item, target, state, seen, reports)
+                if evidence is not None and state in ("manual", "automated"):
+                    evidence[target, item["id"]] = revision
         yield item
 
 
-def evidence_file(name, allowed, directory=ROOT / "parity/results"):
+def evidence_file(name, allowed, reports):
     require(text(name) and re.fullmatch(r"[a-z0-9-]+\.json", name),
             "observed status requires a result file")
-    require(directory.resolve() == directory, "use an unlinked results directory")
-    data = read_regular_json(directory / name)
-    validate_result(data, allowed)
-    return data
+    if name not in reports:
+        require(RESULTS.resolve() == RESULTS, "use an unlinked results directory")
+        data = read_regular_json(RESULTS / name)
+        validate_result(data, allowed)
+        reports[name] = data
+    return reports[name]
 
 
-def check_claim(item, target, state, allowed):
-    data = evidence_file(item.get("results", {}).get(target), allowed)
+def check_claim(item, target, state, allowed, reports):
+    data = evidence_file(item.get("results", {}).get(target), allowed, reports)
     require(data["target"] == target and
             (state not in ("manual", "automated", "failed") or data["execution"] == "native") and
             any(o["id"] == item["id"] and o["status"] == state for o in data["observations"]),
             "result must match the claim")
+    return data["revision"]
 
 
 def check_evidence(repo):

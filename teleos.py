@@ -6,7 +6,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from contract import bundle
-from tools import baseline, bundles, compat, parity, workspace
+from tools import baseline, bundles, compat, parity, release, workspace
 from tools.core import Problem
 
 
@@ -26,11 +26,16 @@ def main():
     audit.add_argument("--against", metavar="SHA", help="show affected tests at a public Mac revision")
     results = commands.add_parser("results", help="validate an evidence report")
     results.add_argument("file")
+    coordination = commands.add_parser("release", help="report recorded releases and compatibility gaps")
+    coordination.add_argument("--file", default=release.DEFAULT, help="alternate coordination record")
+    coordination.add_argument("--coordinated", action="store_true", help="require approved native parity evidence")
     staging = commands.add_parser("bundle", help="validate, inspect or stage reviewed resources")
     bundle.options(staging, "official")
     probe = commands.add_parser("compat", help="run the diagnostic in a synthetic Node environment")
     probe.add_argument("--reference", action="store_true", help="exercise the pinned public bridge too")
     args = parser.parse_args()
+    if args.command == "release":
+        release.report(args.file, args.coordinated)
     if args.command == "compat":
         compat.check(args.reference)
     if args.command == "bundle":
