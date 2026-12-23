@@ -64,6 +64,8 @@ class ManifestTests(unittest.TestCase):
             (b'bit="2"', b'bit="8"'), (b"<hat ", b'<hat first="2" '),
             (b"0xf00d", b"0x0000"), (b'format="u8"', b'format="u8" center="255"'),
             (b'<match vendor=', b'<match category="overlap" vendor='),
+            (b'product="Example', b'product="Ex&#x200f;ample'),
+            (b'vendor="Example', b'vendor="Ex&#x09;ample'),
         ])
         self.reject_changes("controller", "Keys", [
             (b'east="south"', b'east="east"'), (b'south="east"', b'south="capture"'),
@@ -72,11 +74,28 @@ class ManifestTests(unittest.TestCase):
 
     def test_invalid_shops(self):
         self.reject_changes("shop", ".", [
+            (b'version="1.0"', b'version="1.1"'),
+            (b'encoding="UTF-8"', b'encoding="latin1"'),
+            (b'<?xml ', b'<?xml ' + b' ' * 257),
+            (b'<shop ', b'<shop xmlns = "" '),
+            (b'Pad</folder>', b' Pad </folder>'),
+            (b'Signal Shop', b'Signal&#x200f; Shop'),
+            (b'Signal Shop', b'Signal&#x2028; Shop'),
             (b'format="1"', b'format="2"'), (b"example.signal-shop", b"org.teleos.game-gallery"),
             (b"Play together", b"FEATURED"), (b"<folder>Pad", b"<folder>Bench"),
             (b"example.test-pad", b"example.bench"), (b"example.test-pad", b"missing.package"),
             (b"<folder>Pad", b"<folder>../Pad"), (b"1.0.0", b"latest"),
         ])
+
+    def test_repository_source_names(self):
+        for pair in (b"a-/b", b"a--b/c", b"a/b.", b"a/b.git.GIT/", b"a/.b", b"a//b",
+                     b"a" * 40 + b"/b", b"a/" + b"b" * 101, b"a/b?tag=1"):
+            self.reject_changes("cartridge", "Bench", [
+                (b"<title>", b"<repository>https://github.com/" + pair + b"</repository><title>")])
+        data = files(FIXTURES / "Bench")
+        data["cartridge.xml"] = data["cartridge.xml"].replace(
+            b"<title>", b"<repository>https://github.com/owner-name/a_b.git/</repository><title>")
+        self.assertEqual(m.validate("cartridge", data)[0], "example.bench")
 
     def test_exact_folder_identity_plain_paths_and_shop_icon_budget(self):
         data = files(FIXTURES)
