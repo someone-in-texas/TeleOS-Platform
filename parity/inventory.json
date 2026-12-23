@@ -1,0 +1,2702 @@
+{
+  "format": 1,
+  "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "targets": [
+    "mac",
+    "windows-x64",
+    "windows-arm64",
+    "linux-x64",
+    "linux-arm64",
+    "macos-x64",
+    "macos-arm64"
+  ],
+  "groups": [
+    {
+      "name": "Home and navigation",
+      "blocker": "Compare two isolated hosts with the same synthetic library, display sizes and accessibility settings.",
+      "items": [
+        {
+          "id": "HOME-01",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/HomeScreen.swift#GameCover",
+            "Sources/TeleOS/Home/Console.swift#HomeTool"
+          ],
+          "checks": [
+            "Sources/TeleOS/ConsoleChecks.swift",
+            "Sources/TeleOS/ModeChecks.swift"
+          ],
+          "method": "Visual snapshots at 850×510, 900×980, 1580×590 and UHD",
+          "acceptance": "Fit the 1440×810 reference with uniform minimum-axis scaling. Preserve 264-unit covers, 37-unit gaps, 1.04 cyan focus, Twilight backdrop, mark, placeholders, unplayed amber pulse, blue unread dot and suspended badge.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-02",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/HomeScreen.swift",
+            "Sources/TeleOS/Home/Console.swift#shortcuts"
+          ],
+          "checks": [
+            "Sources/TeleOS/NavigationChecks.swift",
+            "Sources/TeleOS/LibraryChecks.swift"
+          ],
+          "method": "Keyboard, pointer and pad traversal",
+          "acceptance": "End the shelf with Add Game. Keep Controllers, Gallery, Play Stats, Discover, Settings and Full Screen or Windowed in order. Down twice reaches All Games and count. Up or Back restores the last eligible shortcut. Stop at edges.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-03",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/HomeScreen.swift",
+            "Sources/TeleOS/Home/Console.swift#toast"
+          ],
+          "checks": [
+            "Sources/TeleOS/BatteryChecks.swift",
+            "Sources/TeleOS/PowerChecks.swift",
+            "Sources/TeleOS/NavigationChecks.swift"
+          ],
+          "method": "Inspect header through state changes",
+          "acceptance": "Reflect pending updates, mute, four seats, available host power, minute clock and Power. Replace transient messages cleanly after 2.7 seconds. Match action legends to keyboard or current layout.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-04",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Starlight.swift",
+            "Sources/TeleOS/Home/HomeScreen.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ConsoleChecks.swift",
+            "docs/TESTING.md"
+          ],
+          "method": "Toggle OS and app motion independently",
+          "acceptance": "Animate stars, light, focus and arrivals in normal mode. Either motion reduction setting suppresses decorative movement, pulse and shimmer without hiding status.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-05",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Home/HomeScreen.swift",
+            "Sources/TeleOS/Home/PanelScreen.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "docs/TESTING.md"
+          ],
+          "method": "Reader, high contrast and scaled text walkthrough",
+          "acceptance": "Announce selected title, suspended, new and updated state, button meaning and live changes. Panels own focus and accessibility while open. Background cards cannot steal input. Check long titles, placeholders and missing logs.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-06",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Console.swift#hoverCard",
+            "Sources/TeleOS/ConsoleWindow.swift#scrollSelection"
+          ],
+          "checks": [
+            "Sources/TeleOS/NavigationChecks.swift"
+          ],
+          "method": "Replay pointer and wheel traces",
+          "acceptance": "Require actual movement and 180 ms dwell for hover. Ignore inertial wheel input. Use the dominant axis and a 50-unit precise threshold. A resting pointer cannot steal controller focus.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-07",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#NavigationPriority",
+            "Sources/CartridgeKit/Gamepad.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/NavigationChecks.swift",
+            "Sources/TeleOS/PlayerChecks.swift"
+          ],
+          "method": "Timed mixed-input trace with two seats",
+          "acceptance": "Protect desktop motion for 400 ms and clicks or keys for 900 ms. Give P1 two seconds of priority except when absent or promoting a seat. Drop repeats on ownership changes.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-08",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#dismissPanel",
+            "Sources/TeleOS/Home/Console.swift#Panel"
+          ],
+          "checks": [
+            "Sources/TeleOS/NavigationChecks.swift",
+            "Sources/TeleOS/ModeChecks.swift"
+          ],
+          "method": "Open each nested panel then cancel, select and reopen",
+          "acceptance": "Skip disabled and desktop-only actions with pads. Restore the contextual parent row for library items, calendar, profile issues, players, updates and close-from-shop. Dismiss problems with Done. Prevent a held selection from carrying over.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-09",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/LibraryMenu.swift",
+            "Sources/CartridgeKit/LibraryOrder.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/LibraryChecks.swift",
+            "Tests/CartridgeKitTests/CartridgeTests.swift"
+          ],
+          "method": "Sort ties, empty library and unknown dates",
+          "acceptance": "Cycle Home, alphabetical, first and last played, play time, days played, last update and players. Unknown dates sort last. Keep ties stable, reset the list row only and preserve Home order.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-10",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/LibraryMenu.swift",
+            "Sources/TeleOS/Home/Navigation.swift#libraryGame"
+          ],
+          "checks": [
+            "Sources/TeleOS/LibraryChecks.swift"
+          ],
+          "method": "Open library row, refresh and inspect invalid fixtures",
+          "acceptance": "Offer Play or Resume, Go To, Log or disabled No log and Stats. Include Add Game and Refresh. Report up to four library issues. Preserve selection across a refresh where possible.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-11",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#details",
+            "Sources/TeleOS/Home/HomeScreen.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/CartridgeChecks.swift",
+            "Sources/TeleOS/LibraryChecks.swift"
+          ],
+          "method": "Compare details panel with context menus",
+          "acceptance": "Show summary and controls, Play or Resume and Close immediately after Resume for the suspended target, optional Log, Stats, Mark as Unread when read and windowed reveal. Remove only nonrunning external references, preserving all files and saves.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-12",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#closeGame",
+            "Sources/TeleOS/Home/Console.swift#play"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "Sources/TeleOS/CartridgeChecks.swift"
+          ],
+          "method": "Switch games from shelf, details and Discover",
+          "acceptance": "Warn about unsaved progress. Focus Cancel before Close Game or Close & Play. Cancel keeps the original session. Wait for closure before launching the replacement.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOME-13",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#addGame",
+            "Sources/TeleOS/Home/Console.swift#chooseLocalCartridge",
+            "Sources/TeleOS/Updates/GitHubActions.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShopEntryChecks.swift",
+            "Sources/TeleOS/LibraryChecks.swift"
+          ],
+          "method": "Try pad and desktop Add Game plus invalid file",
+          "acceptance": "Controller goes directly to Discover. Desktop offers Discover or Add Manually, then Choose Local or GitHub. Restrict file picker and review to a normal window. Recheck the choice after a mode change.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Settings, menus and sound",
+      "blocker": "Compare actual desktop menu routing, focus, audio devices and saved preferences.",
+      "items": [
+        {
+          "id": "MENU-01",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#settings",
+            "Sources/TeleOS/Home/Console.swift#music"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "Sources/TeleOS/ShortcutChecks.swift"
+          ],
+          "method": "Launch with fresh preferences then restart",
+          "acceptance": "Home music defaults to 2 of 5. Arrows clamp, selection cycles through Off and header mute restores volume. Sounds, menu haptics and TV scaling default on. Start full screen and Reduce motion default off. Persist changes independently.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "MENU-02",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#teleOSLog",
+            "Sources/TeleOS/Home/PanelScreen.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "Sources/TeleOS/NavigationChecks.swift"
+          ],
+          "method": "Walk Settings, Help and release log",
+          "acceptance": "After toggles show Keyboard & Mouse, Manage Shops, Updates, Controls & AirPlay and TeleOS Developer Log in order. Include active build and historical entries. Provide equivalent host help. Return to Settings.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "MENU-03",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Application.swift#validateMenuItem",
+            "Sources/TeleOS/Application.swift#applicationDockMenu"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShortcutChecks.swift",
+            "Sources/TeleOS/ModeChecks.swift"
+          ],
+          "method": "Compare app, game, edit, window, help and OS launcher menus",
+          "acceptance": "Expose About, Settings, Hide, Quit, Add, contextual Refresh, Home, Controllers, Discover, Capture, Gallery, Log, Stats, Close Game, editing, full screen, minimize, close and help. Match enablement. Launcher Home, conditional Resume and six recents use recent play order.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "MENU-04",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/ConsoleWindow.swift#routeKey",
+            "Sources/TeleOS/Application.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShortcutChecks.swift",
+            "Sources/TeleOS/NavigationChecks.swift"
+          ],
+          "method": "Exercise every key in each focus context",
+          "acceptance": "Route arrows, Return, keypad Enter, Space, Escape, Delete, Tab, Home, I and brackets. Match P power, G library, V gallery, S stats, L log, C controllers, photo H, calendar T and shop M. Leave gameplay Escape in the game.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "MENU-05",
+          "class": "decision",
+          "evidence": [
+            "Sources/CartridgeKit/KeyboardShortcuts.swift#ShortcutAction",
+            "Sources/TeleOS/KeyboardShortcut+AppKit.swift",
+            "Sources/TeleOS/Home/ShortcutSettings.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/KeyboardShortcutTests.swift",
+            "Sources/TeleOS/ShortcutChecks.swift"
+          ],
+          "method": "Map each host modifier and audit conflicts",
+          "acceptance": "Mac defaults are ⌘H Home, ⇧⌘H Hide, ⌘K Controllers, ⌘B Discover, ⌘, Settings and ⌃⌘F Full Screen. Preserve always-Home ⌘Return, ⌘O Add, ⌘R Refresh, ⇧⌘S Capture, ⇧⌘G Gallery, ⌘L Log, ⌘Y Stats and ⇧⌘W Close via documented host equivalents.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "MENU-06",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/KeyboardShortcuts.swift",
+            "Sources/TeleOS/Home/ShortcutSettings.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/KeyboardShortcutTests.swift",
+            "Sources/TeleOS/ShortcutChecks.swift"
+          ],
+          "method": "Record, collide, clear, reset and restart",
+          "acceptance": "Require a valid printable command chord. Reject reserved or duplicate bindings. Escape cancels, Delete explicitly clears, missing keys inherit. Support individual and full reset, atomic swaps and refreshed menu and floating Home hints.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "MENU-07",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Runtime/WebTextFocus.swift",
+            "Sources/TeleOS/ConsoleWindow.swift#acceptsCommands"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShortcutChecks.swift"
+          ],
+          "method": "Edit text, remove focused field and open sheets",
+          "acceptance": "Send only editing state from isolated main document. Guard shortcuts while editing, recording, reviewing, in a sheet or changing display. Consume paired releases and repeats. Recover on field removal.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "MENU-08",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/MenuAudio.swift"
+          ],
+          "checks": [
+            "Tests/MenuAudioChecks.swift"
+          ],
+          "method": "Mix rapid Home, shop, game, mute and blur transitions",
+          "acceptance": "Loop NightWindow with move, select, back, home, launch and capture cues. Compare shop music by content. Coalesce rapid destination changes with fades. Silence on game entry, mute and focus loss. Respect the independent sound switch.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "MENU-09",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/Home/MenuHaptics.swift",
+            "Sources/TeleOS/Controllers/ControllerHub.swift#pulse"
+          ],
+          "checks": [
+            "Sources/TeleOS/RumbleChecks.swift"
+          ],
+          "method": "Instrument motors on navigating and idle pads",
+          "acceptance": "Only the acting connection receives menu feedback, at least 75 ms apart. Tick, cover, select and back last 13, 18, 24 and 21 ms before Pro scaling. Stay silent on blocked edges. Disabling menu feedback leaves game rumble independent.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Display, power and interruptions",
+      "blocker": "Requires native window managers, display transitions and real battery or device checks.",
+      "items": [
+        {
+          "id": "HOST-01",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/ConsoleWindow.swift#resizeContent",
+            "Sources/TeleOS/Runtime/GameSession.swift#resize"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "Sources/TeleOS/CartridgeChecks.swift"
+          ],
+          "method": "Resize, move between DPI settings and mirror",
+          "acceptance": "Start at 16:9, respect 850×510 minimum, game window inset and top-edge Home affordance. With TV scaling use min(width, height × 16/9) divided by viewportWidth clamped to 1–4. Disabled scale is 1.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOST-02",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Home/Console.swift#displayMode",
+            "Sources/TeleOS/ConsoleWindow.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift"
+          ],
+          "method": "Enter, abort and leave full screen during active and suspended play",
+          "acceptance": "Stop scans and pending approvals, reset pointer and row, dismiss power, deny file, reveal, paired-device and Bluetooth operations during transition and immersion. Recover after failed transitions. Send display state to suspended games too.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOST-03",
+          "class": "hardware",
+          "evidence": [
+            "README.md#On a TV",
+            "Sources/TeleOS/ConsoleWindow.swift"
+          ],
+          "checks": [
+            "docs/TESTING.md"
+          ],
+          "method": "Mirror and extend to TV, disconnect, sleep and wake",
+          "acceptance": "Keep controls visible and correct resolution after scale or display changes. Check routed sound, lag, refresh pacing and return to the remaining screen. Keep desktop-only actions out of pad traversal.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "HOST-04",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Application.swift#applicationWillResignActive",
+            "Sources/TeleOS/ConsoleWindow.swift#windowDidMiniaturize"
+          ],
+          "checks": [
+            "Sources/TeleOS/ConsoleChecks.swift",
+            "Sources/TeleOS/ModeChecks.swift"
+          ],
+          "method": "Switch focus, minimize, lock or sleep during launch and play",
+          "acceptance": "Suspend on inactivity, including when backgrounded before load completion. Never silently resume on wake. Warn before discarding a live session and wait for close events, pending photo writes and shop state on quit.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOST-05",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Console.swift#confirmPowerOff",
+            "Sources/TeleOS/Home/Navigation.swift#power"
+          ],
+          "checks": [
+            "Sources/TeleOS/PowerChecks.swift"
+          ],
+          "method": "Attempt power with pad, sheet, panel or full screen",
+          "acceptance": "Power is for bare windowed Home using keyboard or pointer. Default to Cancel. A confirmed shutdown closes the game and console, never the computer.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "HOST-06",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/Controllers/ControllerHub.swift#powerDown",
+            "Sources/TeleOS/Home/Console.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/PowerChecks.swift"
+          ],
+          "method": "Simulate success, timeout and a missing sleep command on hardware",
+          "acceptance": "Request sleep only for supported pads. Try matched Classic fallback after four seconds. Bound waiting to six seconds. Show completion or manual instructions before quitting. Never unpair.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "HOST-07",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/MacHostPowerProvider.swift",
+            "Sources/CartridgeKit/HostPower.swift#HostPowerWarnings"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/HostPowerTests.swift",
+            "Sources/TeleOS/BatteryChecks.swift"
+          ],
+          "method": "Inject internal, desktop, charging, AC and unknown readings",
+          "acceptance": "Read at startup and wake. Hide unknown or absent internal battery. Distinguish charging from connected AC. Show amber at 15%, red below. Alert once on low entry until external power or desktop resets it.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "HOST-08",
+          "class": "hardware",
+          "evidence": [
+            "Sources/CartridgeKit/PadBattery.swift",
+            "Sources/TeleOS/ConsoleWindow.swift#updateBatteryHint",
+            "Sources/TeleOS/Controllers/ControllerHub.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/BatteryChecks.swift",
+            "Tests/CartridgeKitTests/SwitchPadTests.swift"
+          ],
+          "method": "Discharge two pads with a low host, swap, then charge",
+          "acceptance": "Use live bars or 10-second polling and warn at one discharging bar or 10%. Queue pad before host, suppress repeats across swaps, recheck stale alerts, clear on charge. Four-second hints are accessible and click-through.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Controller profiles, native input and seats",
+      "blocker": "Needs synthetic reports and native USB, Bluetooth and OS fallback comparisons with multiple devices.",
+      "items": [
+        {
+          "id": "PAD-01",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ControllerCatalog.swift",
+            "Sources/CartridgeKit/ControllerProfile.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ControllerProfileTests.swift"
+          ],
+          "method": "Scan bundled, personal, duplicate and linked folders",
+          "acceptance": "Read immediate visible real folders with Controller.xml in stable order. Bundled profiles win, then personal. Prefer vendor before category in a group. Reject duplicate IDs, device tuples even across usages and ambiguous matches. Show skipped issues.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-02",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ControllerProfile.swift",
+            "Sources/TeleOS/Controllers/ControllerTypes.swift#chooseLocalController"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ControllerProfileTests.swift",
+            "Sources/TeleOS/LibraryChecks.swift"
+          ],
+          "method": "Import a directory, file, invalid XML and GitHub mapping",
+          "acceptance": "Offer Controller Types, count, profile detail, errors, Refresh and Import. In a normal window recheck after picker or review and stage only validated XML into a new folder. Preserve existing profiles. Reject links, DTDs, reserved IDs, native driver requests and data above 64 KiB.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-03",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ControllerProfile.swift#Mapping",
+            "Sources/CartridgeKit/Gamepad.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ControllerProfileTests.swift",
+            "Tests/CartridgeKitTests/InputTests.swift"
+          ],
+          "method": "Map axes, remap buttons, disable one control and attempt reuse",
+          "acceptance": "Allow signed axis permutations and none. Count implicit defaults when checking source conflicts. Separate layout labels from physical positions. Keep Home and Capture reserved. Personal profiles never grant output.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-04",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ControllerReport.swift#decode",
+            "Sources/CartridgeKit/ControllerProfile.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ControllerProfileTests.swift"
+          ],
+          "method": "Replay numbered and unnumbered packets, wrong ID, length and overlapping fields",
+          "acceptance": "Require a matching fixed 1–512 byte report. Reserve the leading byte for nonzero IDs. Reject overlapping masks or duplicate targets. Decode hats, signed and unsigned axes and both endian orders. Clamp sticks, apply 0.11 dead zone and scale triggers to 0–1.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-05",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/Controllers/HIDMonitor.swift#MappedPadLink",
+            "Sources/TeleOS/Controllers/ControllerHub.swift#reconcile"
+          ],
+          "checks": [
+            "Sources/TeleOS/PlayerChecks.swift",
+            "docs/TESTING.md"
+          ],
+          "method": "Hotplug a known HID pad, OS alias, lookalike and unsupported device",
+          "acceptance": "Use exact vendor, product, name, transport and usage for custom HID. Avoid empty match filters. Require extended OS pads, normalize Y and fallback layout. Reconcile matching OS and direct counts after 350 ms. Remove late duplicates without moving unrelated seats.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "PAD-06",
+          "class": "hardware",
+          "evidence": [
+            "Sources/CartridgeKit/SwitchPad.swift#verified",
+            "Sources/TeleOS/Controllers/SwitchPadLink.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/SwitchPadTests.swift"
+          ],
+          "method": "Compare real and simulated Pro, HORIPAD and altered descriptors",
+          "acceptance": "Gate direct output on the complete 170-byte descriptor and Bluetooth identity. Decode 12-byte 0x3f and 49-byte 0x30 frames, 0x21 replies, bounded factory and per-stick user calibration. Keep serials and addresses in the host.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "PAD-07",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Gamepad.swift#InputGate",
+            "Sources/TeleOS/Home/Navigation.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/InputTests.swift",
+            "Sources/TeleOS/NavigationChecks.swift"
+          ],
+          "method": "Trace a held wake button, Menu plus View, Share and a noisy stick",
+          "acceptance": "Wait for neutral after wake and transitions. Home or Menu plus View wins. Capture fires once per press. Standard actions use south, east, west, north and Switch uses east, south, north, west. Shoulders page. Stick thresholds 0.46/0.31 and repeat 340/115 ms.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-08",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Gamepad.swift#PlayerSlots",
+            "Sources/TeleOS/Controllers/ControllerHub.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/InputTests.swift",
+            "Sources/TeleOS/PlayerChecks.swift"
+          ],
+          "method": "Connect five controllers, disconnect the middle and reconnect",
+          "acceptance": "Use four sparse seats. Never compact surviving players. Admit a waiting fifth in arrival order. Prefer a free remembered seat on reconnect by hardware key. Revoke stale connection state, hints and motor ownership.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-09",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#changeOrder",
+            "Sources/TeleOS/Controllers/PlayerHint.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/PlayerChecks.swift",
+            "Sources/TeleOS/NavigationChecks.swift"
+          ],
+          "method": "Move, swap, keep, cancel and promote from a suspended session",
+          "acceptance": "Change Order only at Home. X promotes the acting player. An excluded seat needs a new press or stick crossing 0.55 for a four-second hint with seven-second cooldown. Home from the hint focuses that seat. Preserve the game.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-10",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Navigation.swift#controllers",
+            "Sources/TeleOS/Controllers/PadTester.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "Sources/TeleOS/PlayerChecks.swift"
+          ],
+          "method": "Open Controllers and player details, disconnect under test",
+          "acceptance": "Offer Change Order, four numbered players or Join, Find/Stop, Paired, Types, Import, restore lights and Bluetooth. Show supported identity and sleep actions. Test Buttons & Sticks exposes spoken values and layout labels. Hold Back 1.1 seconds to exit. Recover from disconnect.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-11",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/Controllers/ControllerHub.swift#discover",
+            "Sources/TeleOS/Controllers/PairedControllers.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "docs/TESTING.md"
+          ],
+          "method": "Pair, deny permission, retry, disconnect, idle and refresh list",
+          "acceptance": "Cap discovery at 25 seconds and stop on immersion. Show paired Classic joystick/gamepad class devices and seat labels. Connect or disconnect, refresh stale state, offer system settings. Never unpair or change radio. Verify reconnect after 16 minutes idle.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "PAD-12",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/Controllers/SwitchPadLink.swift#checkLight",
+            "Sources/TeleOS/Controllers/ControllerHub.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/SwitchPadTests.swift",
+            "Sources/TeleOS/PowerChecks.swift"
+          ],
+          "method": "Read back LEDs through seat changes, stale replies, disconnect and sleep",
+          "acceptance": "Restore lights by default where supported with steady masks 1, 3, 7, 15. Verify Pro readback for current seat only. Prioritize sleep over lights and require disconnect rather than ACK alone.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "PAD-13",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#padFor",
+            "Sources/TeleOS/Runtime/GameSession.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/PlayerChecks.swift",
+            "Sources/TeleOS/CartridgeChecks.swift"
+          ],
+          "method": "Inspect four slots before and after connection and single-seat changes",
+          "acceptance": "navigator.getGamepads returns fresh four-slot arrays, null holes, immutable snapshots, 17 standard buttons with Home neutral at 16, 4 axes and switchLayout. Preserve unaffected timestamps. Expose connection edges exactly once and suppress duplicate browser events.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-14",
+          "class": "hardware",
+          "evidence": [
+            "Resources/Bridge.js#rawHoripad",
+            "Sources/TeleOS/Runtime/GameSession.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/CartridgeChecks.swift",
+            "Tests/CartridgeKitTests/SwitchPadTests.swift"
+          ],
+          "method": "Compare verified wireless HORIPAD and a similar name under both policies",
+          "acceptance": "Only verified hardware with horipad-native opts into 16 buttons, 5 axes, neutral first hat at 9/7, buttons 12–15 neutral and empty mapping. Keep this layout suspended. Other devices stay standard.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "PAD-15",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#pollGamepads",
+            "Sources/TeleOS/Runtime/GameSession.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/PlayerChecks.swift"
+          ],
+          "method": "Inject a tap between rendered frames, wait beyond 80 ms and disconnect",
+          "acceptance": "After the first TeleOS poll buffer rising standard taps for at most 80 ms. Coalesce by button and consume once with live stick values. Keep navigator polling instantaneous. Clear on suspend, disconnect or exclusion.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-16",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#setPlayerCount",
+            "Sources/TeleOS/Runtime/GameSession.swift#setPlayerCount"
+          ],
+          "checks": [
+            "Sources/TeleOS/PlayerChecks.swift",
+            "Tests/CartridgeKitTests/InputTests.swift"
+          ],
+          "method": "Vary min, max, player count and gameplay mode with sparse seats",
+          "acceptance": "Start with manifest maximum or one. Accept integers 1 through max including unchanged. Reject invalid requests. Hide excluded seats immediately, disconnect, stop vibration and await fresh neutral input on expansion. Home and Capture remain available. Reset on new document.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PAD-17",
+          "class": "hardware",
+          "evidence": [
+            "Resources/Bridge.js#vibrationFor",
+            "Sources/CartridgeKit/Rumble.swift",
+            "Sources/TeleOS/Controllers/ControllerRumble.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/RumbleChecks.swift",
+            "Tests/CartridgeKitTests/SwitchPadTests.swift"
+          ],
+          "method": "Inspect capabilities and play boundary-strength effects",
+          "acceptance": "Return null on unsupported, hidden or suspended devices. Expose dual-rumble only, 0–1 intensity and at most 5000 ms each delay and duration. Verified Pro has 100 levels including zero at 160/320 Hz. OS engines promise no step table. HORIPAD lacks direct rumble.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "PAD-18",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/Runtime/GameSession.swift#Receiver",
+            "Sources/TeleOS/Controllers/ControllerRumble.swift",
+            "Resources/Bridge.js#playEffect"
+          ],
+          "checks": [
+            "Sources/TeleOS/RumbleChecks.swift"
+          ],
+          "method": "Replace delayed effects, reset, switch seats, blur, disconnect and quit",
+          "acceptance": "Validate owned main frame and fresh per-connection handle. Stop obsolete effects and pending timers, including on Home and reduced player counts. An old handle cannot drive a replacement. Check complete, preempted and pulse results.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cartridge identity, files and runtime",
+      "blocker": "Needs an isolated host, browser fixtures, native media and persistent storage tests.",
+      "items": [
+        {
+          "id": "CART-01",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Resources.swift#library",
+            "Sources/CartridgeKit/Cartridge.swift#discover"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/CartridgeTests.swift",
+            "Sources/TeleOS/LibraryChecks.swift"
+          ],
+          "method": "Scan nested, duplicate, hidden and invalid test roots",
+          "acceptance": "Follow linked personal, bundled, unlinked portable, additional games and remembered externals in source order. Exclude shops. A direct manifest wins, otherwise inspect sorted visible immediate children. Deduplicate real paths and keep the first valid ID with issues for collisions.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "CART-02",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Cartridge.swift#validIdentifier",
+            "CARTRIDGE-SPEC.md"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/CartridgeTests.swift"
+          ],
+          "method": "Load valid and malformed manifests with extreme sizes",
+          "acceptance": "Require schema 1, bounded 8 MiB UTF-8 without NUL, DTD or entity declarations. ID is at most 120 ASCII characters in labels up to 63, starts each with lower-case letter and never ends in a hyphen. Require title, supported web runtime and valid file declarations.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "CART-03",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Cartridge.swift#runtime",
+            "CARTRIDGE-SPEC.md"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/CartridgeTests.swift",
+            "Tests/CartridgeKitTests/MinimumTeleOSVersionTests.swift"
+          ],
+          "method": "Omit defaults, alter players, viewport, network, log and minimum version",
+          "acceptance": "Default root and entry to dot and index.html, players to one, allow ordered limits 1–4, viewport 640–3840, offline or HTTPS, managed or cooperative suspension. Keep log HTML distinct from entry. Allow local review of a future minimum and enforce it on offers.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "CART-04",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Cartridge.swift#LocalFile",
+            "Sources/CartridgeKit/Asset.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/CartridgeTests.swift"
+          ],
+          "method": "Request traversal, escaping links, wrong authority and replaced roots",
+          "acceptance": "Confine files below the selected runtime root. Reject empty, dot, dot-dot, NUL, backslash and case-folded Git components, root swaps and escaping links. Match owned teleos scheme and ID with no credentials or port.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "CART-05",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Asset.swift#byteRange",
+            "Sources/TeleOS/Runtime/CartridgeScheme.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/CartridgeTests.swift",
+            "Sources/TeleOS/ConsoleChecks.swift"
+          ],
+          "method": "Fetch relative and absolute URLs, media seeks, HEAD and malformed requests",
+          "acceptance": "Resolve slash to entry. Ignore query, decode once, serve GET and HEAD with MIME, no-store and nosniff. Preserve MP4, VTT, MJS, WASM and GLB. Return single suffix, bounded or open ranges as 206, malformed or multi-range as 416 with total size. HEAD body is empty.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "CART-06",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/CartridgeKit/Asset.swift#Content-Security-Policy",
+            "Sources/TeleOS/Runtime/GameSession.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/CartridgeTests.swift",
+            "Sources/TeleOS/CartridgeChecks.swift"
+          ],
+          "method": "Try other game origins, frames, popups, forms and network requests",
+          "acceptance": "Keep navigation to owned main documents. Block arbitrary file, native, device and new-window access. Serve local HTML with CSP for self, local scheme, data, blob, inline content and WASM. Deny frames, forms and plugins. Permit HTTPS and WSS only by opt-in.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "CART-07",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Home/Console.swift#play",
+            "Resources/Bridge.js#script-error"
+          ],
+          "checks": [
+            "Sources/TeleOS/CartridgeChecks.swift",
+            "Sources/TeleOS/ConsoleChecks.swift"
+          ],
+          "method": "Delay startup, break entry or script, press Home and retry",
+          "acceptance": "Revalidate identity and files. Handle startup script errors, missing entry and 30-second timeout. Home aborts loading. Avoid recording a first play when suspended before appearance. Same ID resumes without a reload.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "CART-08",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/GameUpdates.swift#isUnread",
+            "Sources/TeleOS/Home/Console.swift#scannedFiles"
+          ],
+          "checks": [
+            "Sources/TeleOS/CartridgeChecks.swift",
+            "Tests/CartridgeKitTests/CartridgeTests.swift"
+          ],
+          "method": "Change title, date, version and entry while suspended",
+          "acceptance": "Distinguish never played, unread update and software offer. Use version, date and entry SHA-256 up to 2 MiB. Watch known manifest and entry times. Refresh for new folders. Resuming the older document must preserve a newer unread indicator.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-01",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#window, 'TeleOS'",
+            "Sources/TeleOS/Runtime/GameSession.swift#Receiver"
+          ],
+          "checks": [
+            "Sources/TeleOS/CartridgeChecks.swift",
+            "Sources/TeleOS/PlayerChecks.swift"
+          ],
+          "method": "Run an unchanged diagnostic at document start",
+          "acceptance": "Expose frozen TeleOS version 1, stable id, pollGamepads, maxPlayers, playerCount, setPlayerCount, getRumbleCapabilities, suspended, fullscreen, home and showControllers in the main game only. Validate requests and never expose paths or raw host operations.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-02",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#addAction",
+            "Sources/CartridgeKit/Cartridge.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/CartridgeChecks.swift"
+          ],
+          "method": "Insert, hide and replace an optional controller panel",
+          "acceptance": "Mount a single Manage controllers in TeleOS button for the declared selector. Route to Controllers, preserve unrelated game UI and tolerate a bad selector without granting access.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-03",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#suspend",
+            "Sources/TeleOS/Runtime/GameSession.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ConsoleChecks.swift#checkPause"
+          ],
+          "method": "Measure events, timers, animations and media across a 550 ms pause",
+          "acceptance": "Keep one live document. Neutralize input and suspend media. Emit blur then teleos:suspend once. Managed function timers preserve deadlines, animation frames and running document animations pause, performance.now excludes the gap. Resume with fresh input, focus then teleos:resume.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-04",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#options.managed",
+            "CARTRIDGE-SPEC.md"
+          ],
+          "checks": [
+            "Sources/TeleOS/ConsoleChecks.swift",
+            "docs/TESTING.md"
+          ],
+          "method": "Compare cooperative and managed schedulers and cancellation behavior",
+          "acceptance": "Cooperative scheduling remains game-owned. Preserve lifecycle notifications. Test canceled frames and intervals. Do not promise to stop workers, wall time, network or promises through managed timer hooks.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-05",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#teleos:close",
+            "Sources/TeleOS/Runtime/GameSession.swift#close"
+          ],
+          "checks": [
+            "Sources/TeleOS/ConsoleChecks.swift",
+            "Sources/TeleOS/CampaignChecks.swift"
+          ],
+          "method": "Close responsive and stalled games while saving disposable data",
+          "acceptance": "Send teleos:close before nonpersisted pagehide for synchronous saves. Complete closure once after reply or 1.5-second fallback. A new launch does not restore a suspended document.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-06",
+          "class": "identical",
+          "evidence": [
+            "Resources/Bridge.js#applyMode",
+            "Sources/TeleOS/Runtime/GameSession.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "Sources/TeleOS/CartridgeChecks.swift"
+          ],
+          "method": "Toggle mode and insert or mutate file actions before and during immersion",
+          "acceptance": "Report fullscreen, root attribute and teleos:fullscreenchange. Disable file inputs and marked controls, make download links inert, track declared selectors and restore only host-changed properties. Enforce restrictions in native handlers too.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-07",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Runtime/GameSession.swift#runOpenPanelWith",
+            "CARTRIDGE-SPEC.md"
+          ],
+          "checks": [
+            "Sources/TeleOS/ModeChecks.swift",
+            "docs/TESTING.md"
+          ],
+          "method": "Import and export a game-owned fixture, cancel, retry and switch mode",
+          "acceptance": "Native file selection and local or blob save sheet only while windowed, unsuspended and without a competing sheet. Protect existing data. No access to unrelated paths, history or captures.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-08",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Runtime/GameSession.swift#storeID",
+            "CARTRIDGE-SPEC.md"
+          ],
+          "checks": [
+            "Sources/TeleOS/CampaignChecks.swift",
+            "scripts/check.sh"
+          ],
+          "method": "Persist fixture records across relaunch, move and rename",
+          "acceptance": "Isolate persistent game data by stable ID. The Mac store UUID uses the first 16 SHA-256 bytes of teleos.cartridge. plus ID with UUID bits set. Preserve data for the same ID, isolate other IDs, ordinary browser storage and log sessions.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "WEB-09",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/Runtime/GameSession.swift",
+            "Sources/CartridgeKit/Asset.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/GalleryChecks.swift#checkWebGL",
+            "Sources/TeleOS/ConsoleChecks.swift"
+          ],
+          "method": "Render a WebGL 2 green pixel, Canvas, modules and WASM with local media",
+          "acceptance": "Check pixel, shader, audio unlock, video seek, frame pacing, DPI and resize. Report missing WebGL separately. A skipped GPU or silent codec check earns no pass.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        },
+        {
+          "id": "LOG-01",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Runtime/LogReader.swift",
+            "Sources/CartridgeKit/LogSource.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ConsoleChecks.swift#checkLog",
+            "Tests/CartridgeKitTests/CartridgeTests.swift"
+          ],
+          "method": "Open a log during suspension, follow links, scroll, reload and return",
+          "acceptance": "Use an ephemeral reader without the bridge. Own main navigation, zoom 1–3× by width and scroll 55%. Shoulders cycle enabled controls, selection toggles media, X reloads. Back closes dialog, history then reader. Restore row and unchanged play time.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "LOG-02",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/LogSource.swift",
+            "Sources/TeleOS/Runtime/LogReader.swift#reload"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/CartridgeTests.swift",
+            "Sources/TeleOS/ConsoleChecks.swift"
+          ],
+          "method": "Swap source and compiled files, ambiguous wildcard, local start and other links",
+          "acceptance": "Resolve source HTML and mounts under the manifest and imports under runtime. Require one visible wildcard match or fall back to compiled log. Keep local new-window links inside. Only activated slash or entry links play or resume with fragment.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Play Stats, screenshots and Gallery",
+      "blocker": "Requires a controlled clock, disposable library and compositor capture on each host.",
+      "items": [
+        {
+          "id": "STAT-01",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Stats/PlayStats.swift",
+            "Sources/CartridgeKit/PlayHistory.swift#PlayClock"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/PlayHistoryTests.swift",
+            "Sources/TeleOS/ConsoleChecks.swift"
+          ],
+          "method": "Control the monotonic clock across menu, session, sheet, pause and crash",
+          "acceptance": "Count foreground loaded time including game menus, exclude Home, inactive windows, loading, log, native sheets and suspension. Checkpoint about every 20 seconds and at transitions without double counting. No retroactive time from saves.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "STAT-02",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/PlayHistory.swift",
+            "Sources/TeleOS/Stats/PlayStats.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/PlayHistoryTests.swift",
+            "Sources/TeleOS/LibraryChecks.swift"
+          ],
+          "method": "Cross local midnight, DST, timezone changes and repeated peaks",
+          "acceptance": "Split time by local day, keep stored day after timezone change, prefer most recent tied peak. Retain first, last, total, days and peak across title change or removal.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "STAT-03",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Stats/StatsScreen.swift",
+            "Sources/TeleOS/Stats/PlayStats.swift",
+            "Sources/TeleOS/Home/LibraryMenu.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ConsoleChecks.swift",
+            "Sources/TeleOS/LibraryChecks.swift"
+          ],
+          "method": "Exercise empty and populated calendar via keyboard and pad",
+          "acceptance": "Show a locale-aware 42-cell grid with adjacent months. Open today by day if played, otherwise month. Move by day, week and month. Cycle day, month and all-time, filter including removed games, jump to Today. Game Stats links to peak calendar when available.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PHOTO-01",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Gallery/Capture.swift#canCapture",
+            "Sources/TeleOS/Gallery/Capture.swift#takeScreenshot"
+          ],
+          "checks": [
+            "Sources/TeleOS/GalleryChecks.swift",
+            "Sources/TeleOS/NavigationChecks.swift"
+          ],
+          "method": "Capture live, Home, panel and log content with overlay windows",
+          "acceptance": "Capture only own content. Use playing session ID, title and version even after disk change. Attribute Home, panels, suspended view and log with toolbar to TeleOS. Exclude window chrome, receipts and hints. Never expose browsing or capture to a game.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PHOTO-02",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Gallery/Capture.swift",
+            "Sources/TeleOS/Gallery/Gallery.swift#capture"
+          ],
+          "checks": [
+            "Sources/TeleOS/GalleryChecks.swift",
+            "Sources/TeleOS/ShopEntryChecks.swift"
+          ],
+          "method": "Attempt rapid capture, modal review and a failed write",
+          "acceptance": "Block sheets, review, install, Discover and its 300 ms exit grace, transitions, minimization and shutdown. Limit pending work to three. Play shutter only after write. Announce click-through success for 1.6 seconds and errors for three.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PHOTO-03",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Photo.swift",
+            "Sources/CartridgeKit/PhotoStore.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/PhotoTests.swift",
+            "Sources/TeleOS/GalleryChecks.swift"
+          ],
+          "method": "Check valid PNG, bad comment, duplicate ID, link and oversized files",
+          "acceptance": "Use direct MyPhotos PNG with TeleOS Photo 1 comment, UUID, millisecond time, offset, dimensions and origin. Respect 16,384 per axis, 48 MP, 220 MB and 16 KiB metadata bounds. Ignore invalid or duplicate entries. Verify temporary copy before moving.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PHOTO-04",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Gallery/Gallery.swift#sort",
+            "Sources/TeleOS/Gallery/GalleryScreen.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/GalleryChecks.swift",
+            "Tests/CartridgeKitTests/PhotoTests.swift"
+          ],
+          "method": "Browse multi-page photos, refresh, close and reopen",
+          "acceptance": "Show 3×2 grid with UUID selection. Cycle newest, oldest, game, local clock, saved and filter ordering. Page with shoulders, wrap full viewer, hide controls with H or Y, and back out one level at a time.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "PHOTO-05",
+          "class": "hardware",
+          "evidence": [
+            "Sources/TeleOS/Gallery/Gallery.swift#saveCopy",
+            "Sources/CartridgeKit/PhotoStore.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/GalleryChecks.swift",
+            "Tests/CartridgeKitTests/PhotoTests.swift"
+          ],
+          "method": "Compare source pixels and hashes through chained edits",
+          "acceptance": "Offer Sepia, B&W, Wireframe, Neon Glow, Pixel, Twilight, Halftone and Instant. X or I compares. Disable Save a Copy while rendering or comparing. Keep original bytes, originalID and immediate parentID on a new copy.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "blocked",
+            "windows-arm64": "blocked",
+            "linux-x64": "blocked",
+            "linux-arm64": "blocked",
+            "macos-x64": "blocked",
+            "macos-arm64": "blocked"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Discover, shops and trust",
+      "blocker": "Test local fixtures offline first. Network, external access and permission cases require isolated reviewed test sources.",
+      "items": [
+        {
+          "id": "SHOP-01",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ShopXML.swift",
+            "Sources/CartridgeKit/ShopCatalog.swift",
+            "SHOP-SPEC.md"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopCatalogTests.swift",
+            "Tests/CartridgeKitTests/ShopResourcesTests.swift"
+          ],
+          "method": "Validate synthetic and negative catalogs",
+          "acceptance": "Require TeleOS-Shop.xml, format 1, UTF-8 up to 256 KiB, at most 16 levels and 4096 nodes. Reject DTD, entities, CDATA, processing instructions, namespaces and unknown fields. Check dotted ID, name, publisher, description and numeric version. Track empty-collection discrepancy separately.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-02",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ShopPackage.swift#merge",
+            "Sources/CartridgeKit/ShopCatalog.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopCatalogTests.swift",
+            "Tests/CartridgeKitTests/ShopPresentationTests.swift"
+          ],
+          "method": "Repeat a listing across shelves and change its pin or metadata",
+          "acceptance": "Keep up to 32 distinctly named, nonempty collections, 512 references and 128 sources. Merge compatible repeated entries, reject conflicting kind, ID, pin or metadata. Require one folder or repository. A subdirectory or repository preview needs an identified pin.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-03",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ShopResources.swift",
+            "Sources/CartridgeKit/ShopPreview.swift",
+            "Sources/CartridgeKit/PackageListing.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopResourcesTests.swift",
+            "Tests/CartridgeKitTests/ShopPreviewTests.swift",
+            "Tests/CartridgeKitTests/PackageListingTests.swift"
+          ],
+          "method": "Try oversized, linked, hidden, wrong-case, escaping and malformed media",
+          "acceptance": "Enforce paths, type and size budgets. Limit screenshots to eight distinct captioned images. Respect shop override and fallback, local previews and on-demand remote images. Never start package code to render a preview.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-04",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/GameGallery.swift#seed",
+            "Sources/CartridgeKit/GameGallery.swift#bundled",
+            "Shops/Game Gallery/TeleOS-Shop.xml"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/GameGalleryTests.swift",
+            "Sources/TeleOS/ShopLiveChecks.swift"
+          ],
+          "method": "Compare all 14 seed files and mutate publisher, asset, revision and owner",
+          "acceptance": "Verify public address, numeric owner and repo, branch, accepted history, bytes and free identified pins. Trust no copied seal, XML, folder name or redirected repository. Restore only recognized legacy seed records. Retain last good catalog on failure.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-05",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopNavigation.swift#selectorActions",
+            "Sources/TeleOS/Shops/ShopScreen.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShopEntryChecks.swift",
+            "Sources/TeleOS/ShopChecks.swift"
+          ],
+          "method": "Navigate via Discover, Add Game, shortcut and Settings",
+          "acceptance": "Select Notifications, unread, conditional music, Wishlist and Manage. Preserve shop and per-shelf focus, show five cards, skip unavailable actions, restore scroll and return to the originating page. Support empty and offline states.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-06",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopStore.swift",
+            "Sources/TeleOS/Shops/ShopShelves.swift",
+            "Sources/CartridgeKit/ShopSubscription.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopSubscriptionTests.swift",
+            "Sources/TeleOS/ShopStyleChecks.swift"
+          ],
+          "method": "Add, remove, revisit and reorder catalog entries",
+          "acceptance": "Show authored shelves then nonempty New arrivals, Updates, Installed, Multiplayer, Controllers and sorted genres. Count new source members, preserve visits and explicit unread flags while automatic alerts are muted.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-07",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopDetails.swift",
+            "Sources/TeleOS/Shops/ShopNavigation.swift#detailButtons",
+            "Sources/TeleOS/Shops/ShopExcerpt.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShopChecks.swift",
+            "Sources/TeleOS/ShopEntryChecks.swift"
+          ],
+          "method": "Visit installed, suspended, unavailable and locked entries",
+          "acceptance": "Choose appropriate Play, Resume, Update, Developer site, Install, Retry, About, Previews, Log and Approve for Pad actions. Wrap images. Show version, network, controls, minimum, source, path, pin and installed channel. Skip restricted rows.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-08",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopTheme.swift",
+            "Sources/TeleOS/Shops/ShopStore.swift",
+            "Sources/TeleOS/MenuAudio.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShopStyleChecks.swift",
+            "Tests/MenuAudioChecks.swift"
+          ],
+          "method": "Load themed and plain shelves and switch quickly",
+          "acceptance": "Apply logo, background, accessible accent and text. Preserve focus, high contrast and reduced motion. Mute by library, stop music in Manage, Wishlist and consent. Home mute prevents shop playback.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-09",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ShopWishlist.swift",
+            "Sources/TeleOS/Shops/ShopFavorites.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopWishlistTests.swift",
+            "Sources/TeleOS/ShopChecks.swift"
+          ],
+          "method": "Bookmark, change source and remove subscription",
+          "acceptance": "Scope opaque origin and package keys to the library, including local folders. Bound to 1024. Preserve bookmarks beyond catalog removal. No trust, download or update rights follow a wish.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-10",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopManagement.swift#manage",
+            "Sources/TeleOS/Shops/ShopNavigation.swift#manageButtons",
+            "Sources/CartridgeKit/ShopLibrary.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopLibraryTests.swift",
+            "Sources/TeleOS/ShopEntryChecks.swift"
+          ],
+          "method": "Exercise Add Shop, URL, local folder, review, cancel, remove and re-add",
+          "acceptance": "Keep management and file selection on a windowed desktop. Recheck generation after dialogs. Limit to 24 subscriptions. Keep last verified catalog, local project and personal receipts separate. Removing revokes trust and controller permissions without deleting installed packages.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-11",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopManagement.swift#reviewAndAdd",
+            "Sources/TeleOS/Shops/ShopTrust.swift",
+            "Sources/CartridgeKit/ShopTrust.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShopTrustChecks.swift",
+            "Sources/TeleOS/ShopPermissionChecks.swift"
+          ],
+          "method": "Review first run, manual re-add, transfer and offline Untrust",
+          "acceptance": "Trust the verified included Gallery by default. Start all new trust choices unchecked, including manual re-add. Require separate risk confirmation. Untrust offline. Only compatible ungated games and matching-channel updates can skip per-download review.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-12",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/ShopControllerAccess.swift",
+            "Sources/TeleOS/Shops/ShopController.swift#editPermission",
+            "Sources/TeleOS/Shops/ShopConsentScreen.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopControllerAccessTests.swift",
+            "Sources/TeleOS/ShopPermissionChecks.swift"
+          ],
+          "method": "Grant one new install then change version, source, permission or trust",
+          "acceptance": "Require the applicable shop opt-in and exact per-version pinned individual approval outside trusted game scope. Never authorize future driver changes, a different package or privileged OS actions. Revoke obsolete approvals.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-13",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopController.swift#confirmInput",
+            "Sources/TeleOS/Controllers/ControllerHub.swift#isConfirmPress"
+          ],
+          "checks": [
+            "Sources/TeleOS/ShopPermissionChecks.swift",
+            "Sources/TeleOS/ShopTrustChecks.swift"
+          ],
+          "method": "Press through with a held pad, a replacement, a second player and correct pad",
+          "acceptance": "Bind consent to the initiating player and live connection. Default Cancel. Require 220 ms arming, neutral, Right and isolated fresh confirm. Back or Home cancels. Revalidate at activation. Allow full-screen only where authorized.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-14",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopInstall.swift#developerAccess",
+            "Sources/CartridgeKit/ShopAccess.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopAccessTests.swift",
+            "Sources/TeleOS/ShopPermissionChecks.swift"
+          ],
+          "method": "Open account, purchase and age-gated details",
+          "acceptance": "Display the developer HTTPS address and require a separate desktop action. Do not collect payment, age or account credentials. Keep external access, CLI opt-in and repository review independent.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-15",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopInstall.swift#confirmLocal",
+            "Sources/CartridgeKit/LocalShopInstall.swift",
+            "Sources/CartridgeKit/ShopTransfer.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/LocalShopInstallTests.swift",
+            "Tests/CartridgeKitTests/ShopTransferTests.swift"
+          ],
+          "method": "Install, mutate staging, cancel and simulate interruption",
+          "acceptance": "Copy local package independently, importing only validated controller XML. Check live shop, access, exact package and staged files again before activation. Abort stale, removed, changed or unavailable evidence. Preserve original and prior installation.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-16",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Shops/ShopRefresh.swift",
+            "Sources/CartridgeKit/ShopSubscription.swift",
+            "Sources/CartridgeKit/ShopPreview.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopSubscriptionTests.swift",
+            "Tests/CartridgeKitTests/ShopPreviewTests.swift",
+            "Sources/TeleOS/ShopLiveChecks.swift"
+          ],
+          "method": "Mock daily checks, manual refresh and offline loss",
+          "acceptance": "With opt-in, wait 1.5 seconds at Home and revisit at most two stale shops and four featured listings per pass. Disable automatic network independently. Explicit Refresh or detail can check on demand. Keep cached browsing offline. Only cover art may follow an approved default branch independently.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "SHOP-17",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/TeleOSApp.swift#validateShop",
+            "SHOP-SPEC.md"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopCatalogTests.swift",
+            "docs/TESTING.md"
+          ],
+          "method": "Run validator against disposable local fixtures",
+          "acceptance": "Report success with 0 and bad invocation, unsupported format or missing local files with 64. Mark remote sources Unchecked. Never fetch a listing, run a shop script or install a package while validating.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Updates, approvals and recovery",
+      "blocker": "Use temporary clones and recorded service responses. Do not operate a real console updater.",
+      "items": [
+        {
+          "id": "UPD-01",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Updates/SoftwareUpdates.swift#LibraryUpdatePreferences",
+            "Sources/CartridgeKit/Updates/UpdateInventory.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/UpdateTests.swift",
+            "Tests/CartridgeKitTests/ShopPinTests.swift"
+          ],
+          "method": "Open two synthetic libraries with legacy and damaged records",
+          "acceptance": "Keep install records, reminders, pins and recovery paths per library. Only the first post-1.9.1 library copies legacy records, preserving originals. Damaged registry or missing expected pin pauses installs. Never silently switch channels.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-02",
+          "class": "identical",
+          "evidence": [
+            "Sources/TeleOS/Updates/UpdateMenu.swift#updateChoices",
+            "Sources/TeleOS/Updates/SoftwareUpdates.swift"
+          ],
+          "checks": [
+            "Sources/TeleOS/UpdateChecks.swift"
+          ],
+          "method": "Toggle controls, cancel checks, remove linked sources and go offline",
+          "acceptance": "Expose Check Now or Stop, independently default-off daily checks and GitHub CLI access, last check, status, badge, Managed Locally issues and no-source help. Suspended games may check. Forbid installation during play, suspension or pending photo writes.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-03",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Updates/UpdateMenu.swift#packageActions",
+            "Sources/TeleOS/Updates/GitHubActions.swift#configureLogin"
+          ],
+          "checks": [
+            "Sources/TeleOS/UpdateChecks.swift",
+            "Tests/CartridgeKitTests/UpdateTests.swift"
+          ],
+          "method": "Inspect details in desktop and pad modes",
+          "acceptance": "Show installed branch or shared status, reminder policy, minimum lock and update details. Support Review & Install, hide/show this version, mute/allow all reminders for this item, copy URL and reveal previous copy. Restrict privileged actions to desktop and recheck login approval.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-04",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Updates/PackageUpdateResolver.swift",
+            "Sources/CartridgeKit/GitHubSource.swift",
+            "docs/UPDATES.md"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/PackagePolicyTests.swift",
+            "Tests/CartridgeKitTests/UpdateTests.swift"
+          ],
+          "method": "Compare fork, shared folder, XML import and portable installations",
+          "acceptance": "Honor installed source and branch before upstream XML. Review XML imports by source and digest. Legacy shared versions use natural order or digest when absent. Unlinked portable system stays local. Bundled packages update with host.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-05",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Updates/ConsoleUpdatePolicy.swift#isQuiet",
+            "docs/UPDATES.md"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ConsoleUpdatePolicyTests.swift"
+          ],
+          "method": "Build regular, quiet, mixed, merge and malformed first-parent chains",
+          "acceptance": "Only one exact TeleOS-Update: quiet trailer in a final valid block after a blank line is quiet. Reject quoted, subject, duplicate or unknown markers. Suppress all-quiet chains. Preserve prior regular reminder key and review the actual tip. Bound verification to four requests of 30. Fail closed on gaps.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-06",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Updates/PackageVersion.swift",
+            "Sources/CartridgeKit/Updates/PackageUpdateResolver.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/PackageVersionTests.swift",
+            "Tests/CartridgeKitTests/PackagePolicyTests.swift"
+          ],
+          "method": "Order numeric, prerelease, legacy and equal-version changes",
+          "acceptance": "Normalize one to three components without leading zeroes. Numeric prerelease parts precede text, build metadata does not affect order. Use installed commit, version, release or legacy policy. Baseline a matching shared digest on first observation. Review channel changes through the existing policy.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-07",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Updates/PublishedRelease.swift",
+            "Sources/CartridgeKit/Updates/GitHubClient.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/PublishedReleaseTests.swift",
+            "Tests/CartridgeKitTests/ReleaseInstallTests.swift"
+          ],
+          "method": "Mock stable and draft tags, moved tags, builds and off-branch revisions",
+          "acceptance": "Require eligible stable higher release on selected history, exact manifest and tag including build suffix. Bound release pages, candidate tags and annotations. Recheck tag movement before activation. No fallback to a different branch.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-08",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Updates/ShopPin.swift",
+            "Sources/CartridgeKit/Updates/UpdateInventory.swift#ShopPinMarker",
+            "Sources/CartridgeKit/Updates/ShopGitHub.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/ShopPinTests.swift",
+            "Tests/CartridgeKitTests/ShopGitHubTests.swift"
+          ],
+          "method": "Advance a pin, rewind, strip a receipt and remove a shop",
+          "acceptance": "Require same reviewed source, forward history and a higher numeric version. Preserve direct channels. Shop removal pauses pinned updates. Respect empty Git marker or export extended attribute and require volume support. A missing receipt never authorizes direct fallback.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-09",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/GitHubSource.swift#minimumTeleOSRequirement",
+            "Sources/TeleOS/Updates/UpdateMenu.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/MinimumTeleOSVersionTests.swift",
+            "Tests/CartridgeKitTests/PackageListingTests.swift"
+          ],
+          "method": "Test nested, conflicting and higher minimums against local and remote offers",
+          "acceptance": "Keep an incompatible listing visible with the required upgrade. Verify actual package at each install and update. Reject ambiguous declarations. Neither a shop nor an approval can lower the minimum. Keep the current version playable.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-10",
+          "class": "equivalent",
+          "evidence": [
+            "Sources/TeleOS/Updates/RepositoryReview.swift#confirmBuild",
+            "Sources/TeleOS/Updates/GitHubActions.swift#reviewGitHub",
+            "Sources/CartridgeKit/Updates/GitHubInstaller.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/InstallTests.swift",
+            "Sources/TeleOS/UpdateChecks.swift"
+          ],
+          "method": "Attempt URL credentials, untrusted origin, alternate branch and canceled build",
+          "acceptance": "Show exact owner, source, revision, access and policy changes before review. Source checkbox starts clear. Separate native build confirmation defaults to Cancel. Never expose credentials or run arbitrary setup scripts from a listing.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-11",
+          "class": "identical",
+          "evidence": [
+            "Sources/CartridgeKit/Updates/GitCheckout.swift",
+            "Sources/CartridgeKit/Updates/GitHubInstaller.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/InstallTests.swift",
+            "Tests/CartridgeKitTests/UpdateTests.swift"
+          ],
+          "method": "Use dirty, divergent, collision and interrupted disposable Git fixtures",
+          "acceptance": "Check exact root, branch, tracking and origin. Reject unsafe checkouts, local edits or ignored-file collisions. Save previous ref before safe fast-forward. Preserve independent personal projects, forks and recovery paths.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "UPD-12",
+          "class": "decision",
+          "evidence": [
+            "Sources/CartridgeKit/Updates/SystemReplacement.swift",
+            "Sources/TeleOS/Updates/ApplicationRestart.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/SystemUpdateTests.swift",
+            "Sources/TeleOS/UpdateChecks.swift"
+          ],
+          "method": "Simulate failed signature, launch failure and slow restart",
+          "acceptance": "Verify replacement before activation. Restore local links, keep recovery copy and previous app on failure. Wait up to 20 seconds for Mac restart and preserve a slow live replacement. Define host-specific signing and rollback without modifying Mac.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Installation, production contents and agent workflows",
+      "blocker": "Compare clean exports and approved isolated installers. Mac itself remains outside this toolchain.",
+      "items": [
+        {
+          "id": "BUILD-01",
+          "class": "decision",
+          "evidence": [
+            "Resources/Info.plist",
+            "Package.swift",
+            "Makefile",
+            "scripts/build.sh"
+          ],
+          "checks": [
+            "docs/TESTING.md",
+            "scripts/test.sh"
+          ],
+          "method": "Review release and debug build outputs on native clean hosts",
+          "acceptance": "Record macOS 14 floor, Swift 5.10 package declaration, Swift 6 guide and separate CartridgeKit tests. Release strips local paths, validates, signs and verifies before replacing. Isolate checks identity and scratch space. Define host-equivalent builds and minimums.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "BUILD-02",
+          "class": "identical",
+          "evidence": [
+            "scripts/build.sh",
+            "Sources/TeleOS/Resources.swift",
+            "Sources/CartridgeKit/GameGallery.swift"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/GameGalleryTests.swift",
+            "scripts/smoke.sh"
+          ],
+          "method": "Compare the selected production path and digest set from a clean export",
+          "acceptance": "Include Comet Run, both real controller profiles and the named Gallery catalog, NOTICE and 12 assets. Exclude Orbit Arcade except Checks, Examples, shop packages, caches and all personal resources. Keep runtime assets separate and preserve notices.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "BUILD-03",
+          "class": "identical",
+          "evidence": [
+            "scripts/build.sh",
+            "Sources/TeleOS/Resources.swift#checkout",
+            "docs/UPDATES.md"
+          ],
+          "checks": [
+            "Tests/CartridgeKitTests/UpdateTests.swift",
+            "docs/TESTING.md"
+          ],
+          "method": "Compare linked and portable output, then relocate copies",
+          "acceptance": "Linked builds record the intended local cartridge path and available source revision. Portable builds omit both. Do not publish links or repository metadata. Keep personal games, controllers, shops, photos, saved preferences and persistent stores external.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "BUILD-04",
+          "class": "equivalent",
+          "evidence": [
+            "scripts/install.sh",
+            "scripts/install-from-github.sh",
+            "docs/agent-install-instructions.md"
+          ],
+          "checks": [
+            "docs/TESTING.md",
+            "Tests/CartridgeKitTests/SystemUpdateTests.swift"
+          ],
+          "method": "Audit fresh, conflicting, running and failed installation scenarios",
+          "acceptance": "Confirm source, tools and destination. Downloaded installer needs a new directory, trusted HTTPS, contributor default off and explicit INSTALL. Do not force quit or replace another app or shortcut. Verify signatures, version and library link. Leave previous install usable on failure.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "BUILD-05",
+          "class": "identical",
+          "evidence": [
+            "Cartridges/CometRun/cartridge.xml",
+            "Cartridges/CometRun/site/flight-view.js",
+            "Cartridges/CometRun/site/sound.js"
+          ],
+          "checks": [
+            "Sources/TeleOS/FlightChecks.swift",
+            "Sources/TeleOS/SampleChecks.swift",
+            "Tests/CometRun/flight.test.cjs"
+          ],
+          "method": "Play the same 4.0.1 tree offline on every host",
+          "acceptance": "Compare responsive Canvas and audio fallback, Quick Race joining through four seats, keyboard, pointer, layouts, pause, TV, developer log and resize. Check rendering under sustained frame pressure and reduced motion. No game edits.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "BUILD-06",
+          "class": "identical",
+          "evidence": [
+            "Cartridges/CometRun/site/circuit.js",
+            "Cartridges/CometRun/site/game.js"
+          ],
+          "checks": [
+            "Sources/TeleOS/CampaignChecks.swift",
+            "Tests/CometRun/circuit.test.cjs"
+          ],
+          "method": "Fill six synthetic pilot slots then reopen at a different resolution",
+          "acceptance": "Retain separate pilots, bests, ghosts and live checkpoints across suspension, close and relaunch. Keep damaged and future records isolated, warn on storage failure and continue the sixth slot independently. Recheck upgrades, 14 courses and 42 stars.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "AGENT-01",
+          "class": "identical",
+          "evidence": [
+            "AGENTS.md",
+            "Settings/Contributor.conf",
+            "docs/agent-install-instructions.md"
+          ],
+          "checks": [
+            "docs/TESTING.md"
+          ],
+          "method": "Walk through absent, invalid, linked, tracked and enabled overrides",
+          "acceptance": "Default off with a single zero. Require a separate ignored single-one override and explicit user consent before enabling edits. A normal install or update never enables development. Verify the intended source and existing installs, leave permissions and update settings unchanged.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "AGENT-02",
+          "class": "identical",
+          "evidence": [
+            "docs/agent-game-instructions.md",
+            "AGENTS.md",
+            "scripts/check-game-tools.sh"
+          ],
+          "checks": [
+            "docs/TESTING.md"
+          ],
+          "method": "Inspect a new game and editing workflow in disposable directories",
+          "acceptance": "Ask about players and controls, check tools, ask before optional installs, iterate a playable prototype. Work only in the selected unique personal project. Check its root and instructions before checkpoints and ask separately before publishing. Leave other projects and parent untouched.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "AGENT-03",
+          "class": "identical",
+          "evidence": [
+            "AGENTS.md",
+            "SHOP-SPEC.md",
+            "CONTROLLER-SPEC.md",
+            "docs/website-review.md"
+          ],
+          "checks": [
+            "docs/TESTING.md"
+          ],
+          "method": "Review mapping, shop and companion-site requests",
+          "acceptance": "Keep personal mappings and shop projects separate from reviewed examples, subscriptions, caches and receipts. Validate the selected folder only without scripts or downloads. A website path is literal, optional and grants no write or deployment permission.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        },
+        {
+          "id": "AGENT-04",
+          "class": "identical",
+          "evidence": [
+            "LICENSE",
+            "NOTICE",
+            "COMMERCIAL-USE.md",
+            "Shops/Game Gallery/NOTICE"
+          ],
+          "checks": [
+            "docs/ART.md"
+          ],
+          "method": "Audit every distributed path and installation link",
+          "acceptance": "Carry MIT copyright and license for source, separate media notices and Gallery permissions. Check commercial scope, third-party material and marks. No endorsement claims or assumption that a free listing grants redistribution.",
+          "status": {
+            "mac": "inspected",
+            "windows-x64": "untested",
+            "windows-arm64": "untested",
+            "linux-x64": "untested",
+            "linux-arm64": "untested",
+            "macos-x64": "untested",
+            "macos-arm64": "untested"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "mac",
+  "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "static",
+  "date": "2026-12-23",
+  "observations": [
+    {
+      "id": "WEB-01",
+      "status": "inspected",
+      "method": "Read the committed Resources/Bridge.js and GameSession receiver.",
+      "observed": "Version 1 exposes a frozen API. No installed host was run."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "url": "https://github.com/someone-in-texas/TeleOS-for-Mac",
+  "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "files": {
+    "CARTRIDGE-SPEC.md": {
+      "sourceSha256": "ef3fc40104bbea5f010928c008877531de359902b8b2699be7662c6925da0382",
+      "storedSha256": "8f9aa4cad31bedae1b74db9d158a94bb6414c8b791c74d8f528e12f7f139d118"
+    },
+    "CONTROLLER-SPEC.md": {
+      "sourceSha256": "da178076c47fdc1185f629950d1d203f8dd1efffaee8f0e0a771fb0a57bf022c",
+      "storedSha256": "691b24ffd0602f5ced8dd17177f2277309dec5bd05b697800e7065b1929a118b"
+    },
+    "SHOP-SPEC.md": {
+      "sourceSha256": "50aa49a5d7c761b91eb4823a952019f9b6d3c2ebcef7edd35633e8f7e62fbd28",
+      "storedSha256": "29f4539564b4724e969ac945f258120c116231c674c4702383e33ac9b3e870a9"
+    },
+    "LICENSE": {
+      "sourceSha256": "2e82fd9b9a342413288763ee56fd9cec2357feabb8247d565e7adb9b86bc94ba",
+      "storedSha256": "2e82fd9b9a342413288763ee56fd9cec2357feabb8247d565e7adb9b86bc94ba"
+    },
+    "NOTICE": {
+      "sourceSha256": "8a7777c6767bc64562d3c2959d8df17fbc436cb0bf22aed6f77ff7bff612242c",
+      "storedSha256": "8a7777c6767bc64562d3c2959d8df17fbc436cb0bf22aed6f77ff7bff612242c"
+    }
+  }
+}

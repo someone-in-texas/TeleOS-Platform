@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from tools import workspace
+from tools import baseline, parity, workspace
 from tools.core import Problem
 
 
@@ -17,7 +17,22 @@ def main():
     doctor.add_argument("--share", action="store_true", help="omit local branch, revision and version values")
     work = commands.add_parser("work", help="prepare ignored scratch directories")
     work.add_argument("--gallery", action="store_true", help="also clone or reuse the public Gallery draft")
+    inventory = commands.add_parser("parity", help="show target gaps and check the generated dashboard")
+    inventory.add_argument("--write", action="store_true", help="regenerate the dashboard")
+    inventory.add_argument("--id", help="show the acceptance test and evidence for one requirement")
+    audit = commands.add_parser("reference", help="verify committed public source bytes")
+    audit.add_argument("--gallery", action="store_true", help="also verify the independent Gallery seed")
+    audit.add_argument("--against", metavar="SHA", help="show affected tests at a public Mac revision")
+    results = commands.add_parser("results", help="validate an evidence report")
+    results.add_argument("file")
     args = parser.parse_args()
+    if args.command == "parity":
+        parity.report(args)
+    if args.command == "reference":
+        baseline.audit(args)
+    if args.command == "results":
+        from tools.core import read_json
+        print(parity.validate_result(read_json(args.file)), "valid observations")
     if args.command == "doctor":
         return 0 if workspace.doctor(config=args.config, share=args.share) else 1
     if args.command == "work":
