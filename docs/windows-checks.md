@@ -33,3 +33,9 @@ A follow-up in the QEMU guest used Windows x64 Python 3.13.12 and Node 24.24.0, 
 - At `1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c` the reader requested each file's verified length and checked for growth with one more byte. The same official build completed in 36 seconds, beyond the regular launcher's 30-second build limit. The host answered both requests and denied geolocation and popups. The game timed out while loading for both storage and play. The play process never reported closure to the harness. We stopped the disposable guest after the outer play deadline. No Comet Run save result is available from this experiment.
 
 These diagnostics provide no native Windows observations. Repeat installation, interrupted update and recovery tests on NTFS. Exercise the chooser, focus changes, controller pairing, graphics, audio and a moved standalone preview on each desktop. Verify signing and removal before distribution.
+
+### Build 36
+
+At `5406c68fb366e83e3414ac045c6e193db4aeb45e` the normal Windows x64 build command with the official bundle completed in 18 seconds under QEMU and Wine. The input scanner uses bounded, overlapping blocks to locate case-insensitive prefixes. It applies each matching rule to the original bytes, including matches that extend beyond a block. No build timeout changed. This was one emulated measurement.
+
+The combined Node check returned a failure. Wine reported ENOTSUP when the validator test tried to create a Windows junction. Comet Run reached its load deadline and the outer smoke guard reported a timeout. The launcher exited with status 1. The VM then ran out of memory during a probe, before storage could run. A separate ARM64 QEMU guest booted Linux but Wine startup did not complete within the 70-second observation window. Neither result establishes native compatibility.

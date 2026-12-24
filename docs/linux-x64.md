@@ -107,3 +107,9 @@ Both desktop reports validated. The starter produced 35 emulated observations an
 [Build 35](../parity/results/linux-x64-1d9d0e8.json) at `1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c` ran the same translated checks on an ARM64 guest kernel. All 794 unit, 50 installation and 16 Git checks passed. Both SDL helpers compiled. The virtual gamepads exercised input, rumble and reconnection. No physical device was involved.
 
 The combined check with virtual controllers, power and channels timed out at the 90-second limit. Its failure made the overall run exit with status 1. The separate check with the official bundle, theme, Orbit Arcade and channels completed. The two independent desktop checks also completed, yielding valid reports with 36 and 38 observations including a separate WEB-09 block in each. These observations cover the tested game and photo readers and the local controller panel. They give no credit for the timed-out check.
+
+## Build 36
+
+[Build 36](../parity/results/linux-x64-5406c68.json) at `5406c68fb366e83e3414ac045c6e193db4aeb45e` passed 804 unit, 50 installation and 16 Git checks under Rosetta for Linux. Both SDL helpers compiled. The virtual controllers exercised input, rumble and reconnection. With the official bundle, theme and Orbit Arcade, the check that combined controllers, power and channels reached shutdown after 76.1 seconds. The separate check with channels reached it after 63 seconds. Both completed within the existing limit.
+
+The first starter desktop check stopped on its third MP4 seek. The canvas read blue when the test expected green. The process returned status 1 without issuing a report. A separate run of both desktop checks at the same commit produced 36 and 38 observations. The video discrepancy remains open. Neither report awards WEB-09 credit. The virtual display also blocked WebGL 2.

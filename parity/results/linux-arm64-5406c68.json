@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "5406c68fb366e83e3414ac045c6e193db4aeb45e",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "virtualized",
+      "method": "node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used."
+    },
+    {
+      "id": "HOME-12",
+      "status": "virtualized",
+      "method": "node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Quit and Close Game focused Cancel first. Cancel kept the suspended session. Confirming close destroyed the renderer. Check replacement with a second game separately."
+    },
+    {
+      "id": "HOST-03",
+      "status": "virtualized",
+      "method": "node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A simulated display change interrupted a file choice. The same document and its viewport were checked. The hidden window moved into the simulated work area. Physical hot unplug, sound routing and latency remain open."
+    },
+    {
+      "id": "PAD-04",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization with Xvfb. Node 24.24.0, npm test and local build.",
+      "observed": "The command-line report check accepted +1 and -0 in two-character positions and declined negative nonzero bytes. These checks used synthetic mappings and byte strings. No physical input was measured.",
+      "status": "virtualized"
+    },
+    {
+      "id": "BUILD-02",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization with Xvfb. Node 24.24.0, npm test and local build.",
+      "observed": "The starter and the official selection with the optional theme and Orbit example built locally. Both hidden desktop checks used immutable copies of the staged resources. No system installation was performed.",
+      "status": "virtualized"
+    }
+  ]
+}

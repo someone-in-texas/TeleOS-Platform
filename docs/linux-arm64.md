@@ -115,6 +115,12 @@ On the X11 setup, an AT-SPI 2.56.2 listener saw the active frame but no named co
 
 Both **Shift+F10** and right-click opened the cover menu. Down and Enter opened Game Details. **Show in Folder** selected `cartridge.xml` in Thunar 4.20.2. **Ctrl+Shift+S** captured Home. In Gallery, **Show MyPhotos in file manager** opened the folder containing the PNG. The guest had no access to a personal desktop, library or display.
 
+## Build 36
+
+[Build 36](../parity/results/linux-arm64-5406c68.json) at `5406c68fb366e83e3414ac045c6e193db4aeb45e` repeated the offline run. The 804 unit checks, 50 installation and exchange checks and 16 Git checks passed. Both SDL helpers compiled. The synthetic input, power and channel check reached shutdown in 67.7 seconds. The separate channel run reached it in 19.1 seconds. These elapsed times begin when the console check starts and include the actions leading up to shutdown. They do not measure game startup.
+
+The starter and official desktop checks produced 36 and 38 valid observations. Both kept WEB-09 blocked. The console tests used hidden surfaces. The validator accepted signed zero and the single-digit positive forms used by the pinned Mac command. Actual controller input, a physical display and audible sound remain open.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

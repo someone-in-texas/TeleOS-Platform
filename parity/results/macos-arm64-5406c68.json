@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "5406c68fb366e83e3414ac045c6e193db4aeb45e",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. npm run console:smoke -- macos-arm64 and npm test",
+      "observed": "Chromium exposed a single named button for the selected game, a suspended label on return and an updated label after replacement. The screen reader preference tests used synthetic session bus responses. Actual speech and desktop focus still need review."
+    },
+    {
+      "id": "HOST-03",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "Both 120-interval Comet Run samples had a 16.7 ms median. The 95th percentiles were 16.7 ms normally and 16.8 ms with reduced motion. Metal and offscreen WebGL pixels worked. Real display movement, frame delivery, audio and external controls remain open."
+    },
+    {
+      "id": "PAD-02",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, pinned Mac Swift reader and Electron 45.8.2. node tests/mac-validation.cjs --bundled and npm test and npm run console:smoke -- macos-arm64",
+      "observed": "The two command-line readers agreed on bundled and synthetic mappings. The desktop suite exercised profile selection, refresh, import into a new directory and malformed files. Comparison at a real USB port remains open."
+    },
+    {
+      "id": "PAD-04",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, pinned Mac Swift reader. node tests/mac-validation.cjs --bundled",
+      "observed": "The 38 accepted controller cases included ordinary hex, Unicode whitespace, +1, +F and -0. Negative nonzero bytes and signed Unicode lookalikes failed. This closes the earlier difference in command-line parsing. No hardware reports were sent."
+    },
+    {
+      "id": "SHOP-01",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, pinned Mac Swift reader. node tests/mac-validation.cjs --bundled",
+      "observed": "The two readers agreed on 11 shop summaries. Across shops and controllers the validators also rejected all 40 invalid cases. The comparison read local files without subscribing to any service."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, Platform a017b76 and Python. npm run build -- all --bundle official --theme --orbit",
+      "observed": "Six staged official example payloads each matched 340 file digests. The official bundle, fork and minimal resource profiles matched Platform after importing the new scanner. The theme and Orbit example remained optional. No release archive was signed."
+    }
+  ]
+}

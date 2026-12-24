@@ -1,12 +1,12 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `5406c68fb366e83e3414ac045c6e193db4aeb45e` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
 A separate [ARM64 Linux guest run](linux-arm64.md) produced 62 virtualized observations. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
 
-The [emulated Linux x64 runs](linux-x64.md) cover 58 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. In build 35 a separate combined check with controllers, power and channels timed out under Rosetta. Both desktop checks completed. Neither method counts toward native coverage.
+The [emulated Linux x64 runs](linux-x64.md) cover 58 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. In build 35 a separate combined check with controllers, power and channels timed out under Rosetta. Both desktop checks completed. In build 36 the combined check completed. The first desktop run stopped on a video seek. Both desktop checks completed on a separate run at the same revision. Neither method counts toward native coverage.
 
 [Windows development checks](windows-checks.md) cover cross-built helpers and experiments under Wine on translated Linux. Neither Windows target has a native result.
 
@@ -60,6 +60,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 58 requirements. Three checks 
 | [35 · 1d9d0e8](../parity/results/macos-arm64-1d9d0e8.json) | 7 | Independent setup, installed game text, photo metadata and bounded resource reads |
 | [35 · Linux ARM64 guest](../parity/results/linux-arm64-1d9d0e8.json) | 8 | Starter and creator walkthroughs, native file manager and AT-SPI diagnostics |
 | [35 · Linux x64](../parity/results/linux-x64-1d9d0e8.json) | 3 | Installed text, extended photo metadata and controller panel selection |
+| [36 · 5406c68](../parity/results/macos-arm64-5406c68.json) | 6 | Controller and shop readers, focus, display pacing and resource profiles |
+| [36 · Linux ARM64 guest](../parity/results/linux-arm64-5406c68.json) | 5 | Command-line input, Home, display recovery and resource checks |
+| [36 · Linux x64](../parity/results/linux-x64-5406c68.json) | 5 | Controller report syntax, Home, display recovery and example payloads |
 
 ## Reproduce
 
@@ -92,7 +95,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 35 ran 794 tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 36 ran 804 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -144,7 +147,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms both normally and with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms normally and 16.8 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 
@@ -174,7 +177,7 @@ The native helper tried all nine marker pairs for each of three operations. A sh
 
 Build 24 interrupted a game update and a mapping update in separate Node processes at five steps each. Before the new receipt was saved, the host withheld the item until it could verify and restore the registered version. After that write the new version stayed active. The saved turn survived all ten cases. In Settings → Updates → Review Interrupted Update, cancel left both folders intact. Restoring a shared copy kept its original channel. The helper also checked 54 marker and folder combinations for interrupted moves using temporary directories on macOS. See Universal’s `docs/updates.md` for the limits of automatic detection.
 
-The standalone Swift and Universal command-line comparisons agreed on 11 shop summaries, 12 controller cases and 30 rejections. They accepted Unicode whitespace between hex pairs. Two extra inputs contained signed bytes. The pinned Swift reader accepted them. Universal keeps the documented requirement of exactly two hex digits per byte.
+Build 36 compared the standalone Swift and Universal command-line readers. They agreed on 11 shop summaries, 38 controller cases and 40 rejections. Both accepted Unicode whitespace between pairs, a plus sign before one hex digit and `-0`. Both rejected negative nonzero bytes. These forms apply only to the command-line report argument. USB and Bluetooth still supply byte arrays.
 
 Build 35 compared 131 cartridge manifests. Both readers agreed on 55 sets of fields and rejected the same 71 invalid packages. The installed Universal reader now accepts simple inline labels, display CDATA, empty extension markers and a controller panel selector up to 4,096 bytes. The local game check mounted a single button at that limit. Mac accepted five more inputs with an attributed extension, attributed inline markup, nested configuration, CDATA in a version or a 4,097-byte selector. Universal still rejects these. Untrusted remote installation keeps its own limits. A separate asset comparison covered 152 requests. Project review now retains more image, audio and video formats without including hidden files or unrelated folders. The response type alone cannot establish playback.
 
