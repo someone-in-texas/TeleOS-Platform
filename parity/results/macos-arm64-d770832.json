@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "d770832255266413cee43e097a9f8128cbc28555",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The header showed four virtual seats and simulated power. After muting one of two simulated updates, the Settings control exposed one update and an amber dot. Physical power and clock boundary comparisons remain open."
+    },
+    {
+      "id": "HOME-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Synthetic wheel events selected covers, moved between Gallery photos and scrolled a shop shelf using the dominant axis. Physical momentum, pointer dwell and controller contention still need observation."
+    },
+    {
+      "id": "HOME-07",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A virtual second Switch-layout controller promoted itself while P1 held menu priority. The new seat order and battery reading reached the renderer. Mixed-device timing and key repeat handoff remain open."
+    },
+    {
+      "id": "MENU-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A suspended game stayed open while Settings showed the Universal build identifier, all 20 historical Mac entries and the Mac help panel. Selecting Done returned to the original Settings row. Native screen reader and display comparisons remain open."
+    },
+    {
+      "id": "MENU-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64",
+      "observed": "The hidden console received keyboard events for Command-Shift-S and Command-Return. Command-H was tested around shortcut editing. This does not cover all default commands or OS interception."
+    },
+    {
+      "id": "HOST-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Simulated display transitions invalidated shop registration and package approval and returned to the previous panel. The suspended document survived display changes. Real Spaces, Bluetooth and transition failure behavior remain unverified."
+    },
+    {
+      "id": "HOST-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Keyboard power started on Cancel. Confirmation closed the active cartridge with close then pagehide and destroyed the hidden window. Five virtual devices produced a manual reminder. No host power operations or physical disconnects ran."
+    },
+    {
+      "id": "PAD-03",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, SDL 3.4.22 with virtual devices only. node tools/check-pads.cjs BUILD_ID",
+      "observed": "A personal profile matched the last of 256 aliases, negated left X to -1 and applied Switch button labels independently of the physical layout flag. Physical input and the complete mapping matrix remain open."
+    },
+    {
+      "id": "PAD-07",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Synthetic SDL input opened Controllers, promoted P2, switched confirm and back positions and navigated the tester. Home suspended the game. Physical thresholds, wake and repeat timing still need measurement."
+    },
+    {
+      "id": "CART-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The Universal host loaded unchanged Signal Bench and Comet Run, then parsed disposable projects and a shop game. This covers valid declarations in the library. The rejection matrix and official runtime comparison remain separate."
+    },
+    {
+      "id": "CART-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A local shop game with no root, entry or player override launched through index.html and returned the declared ID. A newer declaration with a future minimum stayed locked. Networked runtime behavior and full option coverage remain open."
+    },
+    {
+      "id": "SHOP-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The host parsed a format 1 local project, the included Gallery and the Orbit example. Editing the project during review prevented registration. Exhaustive malformed inputs and empty collection behavior remain open."
+    },
+    {
+      "id": "SHOP-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The console browsed the included repository entries offline and resolved distinct game and controller folders in a local collection. No remote pin resolution or full rejection matrix ran."
+    },
+    {
+      "id": "SHOP-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The console displayed local previews with the reviewed Orbit resources. Previewing did not launch a game. Remote artwork and all size and type limits still require direct comparison."
+    },
+    {
+      "id": "SHOP-10",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A simulated chooser exercised cancellation, display changes and edits during review. The console reopened the last accepted catalog, approved a newer local version and removed the shop without deleting installed packages. Remote revocation and actual OS dialogs remain open."
+    },
+    {
+      "id": "SHOP-13",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, SDL 3.4.22 with virtual devices only. node tools/check-pads.cjs BUILD_ID",
+      "observed": "A synthetic initiating pad reached the checking phase after neutral, a 220 ms simulated delay, Right and a fresh confirm. Reconnecting canceled the second approval. This exercised the input path only. No shop installation used it."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A late edit stopped a local game copy. After a fresh review the copy ran with its source moved away and subscription removed. The mapping folder held only Controller.xml. Orbit Relay also finished in six turns. Other filesystems and recovery remain open."
+    },
+    {
+      "id": "UPD-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The disposable library kept pending reminders separate from its installed game receipts. Hiding and muting changed badge counts while the original package reopened. No Mac state, legacy migration, pinned recovery or cross-library activation ran."
+    },
+    {
+      "id": "UPD-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A simulated metadata check stopped before committing results. Separately approved daily access checked two shared packages during suspension, recorded the check time and turned off again. Real daily scheduling, sign-in and remote installation remain unverified."
+    },
+    {
+      "id": "UPD-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A pointer opened an incompatible shared package. The original game stayed suspended while a substitute clipboard received the URL. Hide and mute worked independently. The game resumed unchanged. No previous-copy or activation flow ran."
+    },
+    {
+      "id": "UPD-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The console selected the two declared public URLs from a disposable game and controller and contacted only the test reader. Bundled resources stayed outside this list. Linked checkouts, actual private origins and receipt-backed remote sources remain open."
+    },
+    {
+      "id": "UPD-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The two shared packages retained their existing default policy. Simulated newer labels produced two visible offers. Numeric and release policies and commit baselining still need an end-to-end comparison."
+    },
+    {
+      "id": "UPD-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A proposed version 2.4 needing TeleOS 2.2 stayed visible with installation disabled. The version 1 game resumed and reopened from disk. Verification at remote activation remains open."
+    }
+  ]
+}
