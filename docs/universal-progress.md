@@ -1,8 +1,8 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `38a8e254832f9bbe986e34eab227c219040be6af` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `dcde8fe051fb53de9ccc5e2f14ae443c57986c9e` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
-The observations cover 104 distinct requirements on the voluntary macOS ARM64 target. There are 103 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
+The observations cover 109 distinct requirements on the voluntary macOS ARM64 target. There are 108 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
@@ -13,6 +13,7 @@ The observations cover 104 distinct requirements on the voluntary macOS ARM64 ta
 | [7 · a8b35a5](../parity/results/macos-arm64-a8b35a5.json) | 5 | Catalog refresh, previews and version rules |
 | [8 · 4b7c656](../parity/results/macos-arm64-4b7c656.json) | 5 | Installation, shop trust and controller approvals |
 | [9 · 38a8e25](../parity/results/macos-arm64-38a8e25.json) | 10 | Shop update checks, replacement and recovery |
+| [10 · dcde8fe](../parity/results/macos-arm64-dcde8fe.json) | 7 | Personal projects, player settings, notices, Git and standalone previews |
 
 ## Reproduce
 
@@ -24,6 +25,7 @@ npm test
 node tools/check-pads.cjs BUILD_ID
 node tools/check-channels.cjs CHANNEL_ID
 node tests/replace-export.test.cjs --channels CHANNEL_ID
+npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID
 npm run build -- all
 npm run build -- all --bundle official --theme --orbit
 npm run smoke -- --built macos-arm64
@@ -35,7 +37,9 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 9 ran 464 tests without failures or skips. The separate native exchange suite ran eight checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 295 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 10 ran 475 tests without failures or skips. The separate native exchange suite ran eight checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 297 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+
+Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
 Two runs used synthetic public packages and a native directory marker. A desktop review installed mapping XML and a playable game. A second run also checked controller consent in the rendered prompt, disconnection during staging, cleanup and a new connection. The Mac marker was checked separately against the pinned CartridgeKit source.
 
@@ -45,7 +49,7 @@ The hidden console used simulated responses to exercise Gallery review, four fea
 
 ## Standalone preview checks
 
-Use the instructions in Universal's `docs/previews.md` at build 6. Supply the original ZIPs, extract each verified preview into a new empty folder and move it before checking. Use the inventory digest from the trusted build log. Run the smoke command only on a matching native desktop.
+Use the instructions in Universal's `docs/previews.md` at build 10. Supply the original ZIPs, extract each verified preview into a new empty folder and move it before checking. Use the inventory digest from the trusted build log. Run the smoke command only on a matching native desktop.
 
 ```sh
 python3 -I tools/portable.py all --directory RUNTIME_ZIPS
@@ -53,7 +57,7 @@ python3 -I tools/portable.py all --directory RUNTIME_ZIPS --bundle official --th
 python3 -I tools/check_preview.py EXTRACTED_FOLDER INVENTORY_SHA256 --smoke
 ```
 
-Both selections reproduced all six archives byte for byte on the same toolchain. All 12 extractions matched the expected runtime contents and application files. Only the Apple Silicon previews ran. Both hidden console checks preserved their packaged files and removed the test home after process exit.
+Both selections reproduced all six archives byte for byte on the same toolchain. The diagnostic previews included 208 payload files and the official test selections included 281. The generated notice index pointed to each included package’s notices. Both selections carried the disabled contributor default and excluded local settings. All 12 extractions matched the expected runtime contents and application files. Only the Apple Silicon previews ran. Both hidden console checks preserved their packaged files and removed the test home after process exit.
 
 **BUILD-01 failed.** On macOS, `codesign --verify --deep --strict Electron.app` exited 1 for both previews and the original development runtime. Its ad hoc signature expected a missing resource seal. These unsigned previews cannot satisfy release verification. No signing identity, system exception or installation change was used. Installer behavior, signing, rollback and the other native desktops remain open.
 

@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "dcde8fe051fb53de9ccc5e2f14ae443c57986c9e",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "UPD-11",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and Apple Git 2.54.0. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID",
+      "observed": "Two disposable Git commits and a local tracking reference exercised offline checkout review, exact fast-forward and recovery refs. Ignored progress and the SSH origin stayed intact. Edits, fork mismatch, collisions and stale consent stopped advancement. An interruption preserved the old branch. Network fetch and desktop checkout activation remain open."
+    },
+    {
+      "id": "AGENT-01",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and Apple Git 2.54.0. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID and python3 -I tests/preview.py",
+      "observed": "The synthetic player checkout defaulted to one zero. Missing, malformed, linked, hardlinked, tracked or unignored overrides stayed off. An ignored one was visible to the read-only review. Both preview selections contained the zero default and no override. The agreement requires fresh, explicit consent. Real onboarding and install checks remain open."
+    },
+    {
+      "id": "AGENT-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The creator made an original offline starter under a new personal folder. A separate solver checked all three routes. The hidden console reviewed and played the cartridge, resumed the same round, paused on virtual controller loss, reconnected and removed the reference without changing the game fingerprint. Real player iteration and hardware remain open."
+    },
+    {
+      "id": "AGENT-03",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and Apple Git 2.54.0. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID and npm test",
+      "observed": "The selected personal mapping and shop validated separately. A local listing worked without subscription changes. A linked shop, wrong folder and nested repository fallback failed. Only a requested site review returned a literal path. No site was opened or altered. Native file pickers and real authoring sessions remain open."
+    },
+    {
+      "id": "AGENT-04",
+      "status": "partial",
+      "method": "Apple M5, Python 3.9.6. python3 -I tools/portable.py all --directory RUNTIME_ZIPS with defaults and with --bundle official --theme. npm test",
+      "observed": "The notice index covered all package selections and the separate media and Gallery notices. Missing notices and an extra file stopped the test build. Runtime notices and the application license survived extraction on all six layouts. Commercial, third-party and branding review still requires a human decision for each distribution."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "partial",
+      "method": "Apple M5, Python 3.9.6. python3 -I tools/portable.py all --directory RUNTIME_ZIPS with defaults and with --bundle official --theme. Check the extracted file sets against the pinned runtimes and application manifests.",
+      "observed": "Six official test previews each retained 281 payload files including the selected game, both mappings, Gallery, notices and Home assets. Orbit Arcade and personal folders were absent. The separate example payloads with Orbit contained 297 files each. Production selection and signed release checks remain open."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "partial",
+      "method": "Apple M5, Python 3.9.6. python3 -I tools/portable.py all --directory RUNTIME_ZIPS with defaults and with --bundle official --theme. python3 -I tools/check_preview.py EXTRACTED_FOLDER INVENTORY_SHA256 --smoke",
+      "observed": "Both selections reproduced all six archives on this build host. Both relocated Apple Silicon previews opened the console with disposable state and closed without changing package files. Other architectures, production installation links and persistent per-user stores need native tests."
+    }
+  ]
+}
