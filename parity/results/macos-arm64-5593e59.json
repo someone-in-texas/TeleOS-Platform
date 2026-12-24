@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "5593e598fc87eae4f36103ecae6e37ee6e14168e",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-13",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The fork with no native channel helper disabled GitHub imports. In the themed build the Home editor rejected a branch URL, discarded stale input and canceled a source review on a display change. A public root address reached separate Check Source and install prompts. The local selection still used a simulated picker. Visible desktop focus and native dialog behavior remain open."
+    },
+    {
+      "id": "UPD-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and node tests/replace-export.test.cjs --channels CHANNEL_ID and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A direct mapping and a shop game reopened with their distinct receipts in a synthetic library. A direct marker blocked fallback when the receipt disappeared. Forced source and registry failures preserved the old installation. The console imported a game and mapping and kept game storage through exchange. Migration from an existing library and crash recovery are untested."
+    },
+    {
+      "id": "UPD-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Settings checked one direct game and opened Review & Install for a new commit at the same version. The desktop offer disappeared after activation. A file manager substitute found the prior copy with the original entry page. Mute, hide and copy were also exercised. Live clipboard, file manager and authentication remain open."
+    },
+    {
+      "id": "UPD-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Pocket Map declared another upstream. The synthetic reader received only the selected repository, including after reopening the game with a new commit. The hidden console also copied only Controller.xml from a different direct source. Shared-copy replacement, live public package transport and private sources still need work."
+    },
+    {
+      "id": "UPD-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Two game revisions with version 1.0 exercised commit policy through Settings and the native exchange. The next launch used the second entry page. Node cases covered missing and legacy versions, policy transitions and mismatched shop consent. Published tags and changes to a real public repository were simulated."
+    },
+    {
+      "id": "UPD-07",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. npm test with synthetic HTTPS responses and a disposable library.",
+      "observed": "Synthetic HTTPS responses covered stable release selection, a default branch change, forward history, altered owners, tag movement and release identity. A reopened library rejected a previously offered tag at a new commit. Real published releases, host signers and rate limits are unverified."
+    },
+    {
+      "id": "UPD-10",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A public address review preceded any synthetic metadata request. The next screen bound the URL, numeric owner and repository, version, policy, revision and access. Cancel had focus and the trust checkbox started clear. Stale clicks and a repeated confirm caused no extra transfer. Native system build consent and actual OS permission prompts were not exercised."
+    },
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A newly installed game wrote a disposable localStorage value. After closing, updating to a same-version commit and relaunching, its new HTML saw the saved value and no Home API. The previous entry remained in the verified backup. This run did not compare a live WebKit store or exercise data under a different OS account."
+    }
+  ]
+}
