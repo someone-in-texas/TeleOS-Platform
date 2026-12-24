@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `1f521674a2076426532bd5b0dda16a9e2894e63f` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `8182154be5d86786a87b3f9f7ec62ed2066c43db` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -21,6 +21,7 @@ The observations cover all 114 requirements on the voluntary macOS ARM64 target.
 | [15 · f53c43d](../parity/results/macos-arm64-f53c43d.json) | 11 | Public subscriptions, Gallery removal, independent permissions and pinned updates |
 | [16 · fd63daf](../parity/results/macos-arm64-fd63daf.json) | 8 | Local game discovery, individual review and independent shop folders |
 | [17 · 1f52167](../parity/results/macos-arm64-1f52167.json) | 9 | Repository recommendations, preview identity, wishlist continuity and direct updates |
+| [18 · 8182154](../parity/results/macos-arm64-8182154.json) | 8 | Shared games and mappings, source review, recovery and reminder continuity |
 
 ## Reproduce
 
@@ -48,7 +49,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 17 ran 619 tests without failures or skips. The separate native exchange suite ran 12 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 319 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 18 ran 645 tests without failures or skips. The separate native exchange suite ran 20 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 322 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -57,6 +58,12 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Shared projects and first updates
+
+An external game saved a turn in its local project and reopened that turn in a newly installed copy. The project kept its old files and a draft that never entered the copy. A separate test began with a local shop game and a controller mapping in the disposable library. A reviewed update retained the original directories, including a change to the game credits accepted at install time. The replacement kept the player’s mute choice and needed new permission for daily checks.
+
+The native helper tried all nine marker pairs for each of three operations. A shop pin could never enter the direct update path. A late exchange error and a failed settings write restored the original registration and files. Real power loss, Windows rename recovery, live GitHub transfers and the system file manager remain unverified.
 
 ## Repository recommendations
 

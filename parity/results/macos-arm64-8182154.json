@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "8182154be5d86786a87b3f9f7ec62ed2066c43db",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "UPD-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. node tests/replace-export.test.cjs --channels CHANNEL_ID and npm test",
+      "observed": "A failed settings write and an error reported after a real directory swap both restored the unmarked original. Reopening the disposable library kept its prior registration. A successful update recorded the new receipt and recovery path together. Power loss and legacy upgrades remain open."
+    },
+    {
+      "id": "UPD-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "While a test game stayed suspended, Settings stopped a simulated request, reviewed daily checks and displayed a minimum lock. The replacement had no daily access after a manual update. No account or live source was used."
+    },
+    {
+      "id": "UPD-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "A muted game stayed muted when a shared copy first became a repository import. Its previous notice and observations were absent. A substitute desktop action selected the verified previous mapping and game. A hidden draft blocked an already approved update and required another review."
+    },
+    {
+      "id": "UPD-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A local game saved a turn, then opened the same turn in a separate reviewed update. Its original files and unrelated draft stayed intact. The original source took precedence over a different URL in the new declaration. A personal controller update imported only the mapping and kept its original path."
+    },
+    {
+      "id": "UPD-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "A shared game used installed legacy ordering through review of a higher version that declared a new version policy. Synthetic checks compared the expected commit, version, network, policy, minimum and release tag. The earlier shared game remained available for recovery."
+    },
+    {
+      "id": "UPD-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. node tools/check-channels.cjs CHANNEL_ID and node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "The native channel helper checked all nine marker pairs for exchange, first adoption and reversal. A shop pin could never participate in adoption. Registration and original files survived an interrupted update. Other filesystems and operating systems remain open."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Independent game and controller imports from a local shop later updated from their declared public sources with synthetic responses. The recovered trees matched the originals including a changed credit line accepted at initial review. The new controller folder contained only Controller.xml."
+    },
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A game opened from an external folder retained the saved turn in a reviewed copy with the same ID in MyCartridges. An unrelated author draft stayed outside the copy. Cross-host storage behavior remains unverified."
+    }
+  ]
+}
