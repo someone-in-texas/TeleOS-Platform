@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "a97aa7552820983c6e164d7b22f0ebc56cbc09b0",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "The sort control visited eight orders and kept Home selection on a shelf with long titles. The list announced the unread game. Tests checked the first issue, a civil date and a local play time. Native screen reader use and live folder changes remain open."
+    },
+    {
+      "id": "HOME-10",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "The action sheet showed the selected cover, release and play status. Play kept its Resume hint. Go To and a disabled Developer Log were checked. Removing the selected game left only Back to All Games. The file manager still used synthetic responses."
+    },
+    {
+      "id": "HOME-11",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "The hidden view showed the unread marker, new status, version and Play Game. Page Down and Page Up scrolled long notes under a 78-character title without moving Play focus. A local game could be removed while leaving its files intact. Verify on a physical controller."
+    },
+    {
+      "id": "WEB-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "The checks waited for the temporary games to retire after the close reply or bounded fallback. Both launches finished. Earlier disposable copies of the close handling under development exited with status 1 after an injected media failure and an interruption while another game was open. System interrupts still need review."
+    },
+    {
+      "id": "WEB-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "Metal rendered WebGL 2 pixels. Each MP4 played through the red, green and blue sequence. Three seeks used measured media times, with a range response and successful resume. Normal and reduced motion had 16.7 ms medians. Timing is offscreen. Actual display pacing and audible output remain open."
+    },
+    {
+      "id": "UPD-11",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. Isolated repositories and native channel marker. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID",
+      "observed": "All 16 checks passed. Six invalid game revisions were rejected before approval. A direct fast-forward repaired an empty page with a new runtime, log and cover from the candidate. No remote fetch or live player checkout was used."
+    }
+  ]
+}

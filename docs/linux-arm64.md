@@ -31,6 +31,16 @@ Both SDL 3.4.22 helpers compiled for ARM64. Only the virtual build ran. Its driv
 
 [Build 26](../parity/results/linux-arm64-74ec7d7.json) repeated both selections in a new guest with 723 unit checks, 48 installation and replacement checks and 14 Git checks. Eight new process exits covered the first activation of a game or controller. The desktop exercised a fresh review of both packages after a failed settings write. The virtual controllers exercised their normal installation path. The graphics restriction persisted. A separate diagnostic found Mesa 25.0.7 using llvmpipe on the virtual X display. Chromium still reported WebGL 2 as blocked.
 
+## Build 30
+
+[Build 30](../parity/results/linux-arm64-a97aa75.json) used Universal `a97aa7552820983c6e164d7b22f0ebc56cbc09b0`. Both desktop reports and both console variants passed. The larger console run used the virtual controllers, power and channel helpers and exported test snapshots. The smaller run used desktop controls and the channel helper. All 744 unit, 48 installation and 16 Git checks passed. New Git cases checked required files at a candidate revision before advancing the disposable checkout.
+
+The game checks played the full red, green and blue clip, then sought to three observed media times. WebGL 2 remained unavailable. At the preceding runtime commit `085276e`, separate runs interrupted the video check and an open synthetic game. Each reported the expected assertion and exited with status 1.
+
+The first attempt to check both [standalone previews](universal-progress.md#standalone-preview-checks) in one 6 GiB guest exhausted the memory backing its temporary volume while extracting the second archive. That run failed. A fresh 10 GiB guest ran both on ext4. Each archive matched the host digest before extraction. The checker verified every file in a moved folder whose name included spaces and Unicode, started the included console, then confirmed the temporary home had closed and been removed. The checker detected an extra file after each test and accepted the original contents again after removal. These were unsigned development builds.
+
+A separate Wayland check used Weston with its headless backend and software rendering. The X display was unset for Electron. The probe and Signal Bench passed. The hidden console check failed when the 1152 × 685 Home image did not match the 1152 × 648 Developer Log image. The compositor had no input seat. This failure is separate from the X11 results above.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

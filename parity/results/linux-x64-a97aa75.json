@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "a97aa7552820983c6e164d7b22f0ebc56cbc09b0",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "BUILD-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, Rosetta for Linux, ARM64 kernel and x64 user space, 4 vCPUs, Debian 13.8, ext4, Xvfb. Both selections built on Apple Silicon with python3 -I tools/portable.py linux-x64 --directory RUNTIME_ZIPS and optional --bundle official --theme. After extraction and relocation, python3 -I tools/check_preview.py FOLDER DIGEST --smoke.",
+      "observed": "Two unsigned tarballs matched their archive and inventory digests. The verifier rejected an unexpected file after each run and accepted the original contents again. Publisher signing, installation and tests on a physical desktop remain open."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, Rosetta for Linux, ARM64 kernel and x64 user space, 4 vCPUs, Debian 13.8, ext4, Xvfb. Both selections built on Apple Silicon with python3 -I tools/portable.py linux-x64 --directory RUNTIME_ZIPS and optional --bundle official --theme. After extraction and relocation, python3 -I tools/check_preview.py FOLDER DIGEST --smoke.",
+      "observed": "The starter launched Signal Bench and the approved selection launched Comet Run. Both ran the hidden console from moved folders. The probe checked game, Home, separate log, synthetic controller profiles and shutdown. The archives excluded Orbit Arcade. No physical controllers were used."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, Rosetta for Linux, ARM64 kernel and x64 user space, 4 vCPUs, Debian 13.8, ext4, Xvfb. Both selections built on Apple Silicon with python3 -I tools/portable.py linux-x64 --directory RUNTIME_ZIPS and optional --bundle official --theme. After extraction and relocation, python3 -I tools/check_preview.py FOLDER DIGEST --smoke.",
+      "observed": "Both previews moved to paths with a space and Unicode. The smoke checks used a new temporary home, closed the library, removed the temporary profile and verified the installed files again. Real profile persistence across updates remains open."
+    }
+  ]
+}

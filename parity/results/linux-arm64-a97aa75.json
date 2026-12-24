@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "a97aa7552820983c6e164d7b22f0ebc56cbc09b0",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The test navigated Home and a long shelf, checked layout and resumed a game. Compare visible layout and artwork with the reference host."
+    },
+    {
+      "id": "HOME-05",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used."
+    },
+    {
+      "id": "HOME-09",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-arm64",
+      "observed": "Eight sorts changed the library order and preserved the Home shelf and selection. A long updated title kept its marker and accessible label. Verify real input timing separately."
+    },
+    {
+      "id": "HOME-10",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-arm64 and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-arm64 and npm test",
+      "observed": "The selected game showed a last-played date, Play, Go To, Developer Log and individual statistics. The disabled log and a missing game were checked separately in unit tests. Desktop dialogs were simulated."
+    },
+    {
+      "id": "HOME-11",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-arm64",
+      "observed": "Details showed update state and game metadata. Page Down and Page Up scrolled long instructions without leaving Play. An external game was removed after close and its files were preserved."
+    },
+    {
+      "id": "PAD-13",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Synthetic sparse inputs, connection edges and frozen snapshots reached the game API. No physical device was used."
+    },
+    {
+      "id": "CART-06",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The disposable probe denied popups and location requests and exposed no Node globals. The game used an isolated view and simulated network requests. No live endpoint was tested."
+    },
+    {
+      "id": "WEB-01",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The first script observed the version 1 page API. Launch and reload saw the current display and gated seat state. Compare with the reference host."
+    },
+    {
+      "id": "WEB-03",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Managed timers and frames waited for resume. Lifecycle events ran in order once. The media clock paused. Compare actual system activation and audible playback separately."
+    },
+    {
+      "id": "WEB-04",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The cooperative test received callbacks while suspended. In both modes two dedicated workers replied, a promise resolved and canceled timers and frames stayed silent. These checks used hidden Chromium views."
+    },
+    {
+      "id": "WEB-05",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The close and pagehide sequence ran. A separate paused listener triggered one fallback after 1502 ms. Its final test write was observed on reopen. Power loss remains open."
+    },
+    {
+      "id": "WEB-08",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Different IDs were isolated. Three new processes shared a temporary test store. IndexedDB updates and a local storage close marker survived restarts. No existing library was involved."
+    },
+    {
+      "id": "WEB-09",
+      "status": "blocked",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Probe WebGL 2 unavailable. Game shader unavailable. Reported backend unavailable. MP4 pixels verified after three seeks. The audio gesture, resize and emulated 2x checks ran. Offscreen median 16.7 ms, p95 16.7 ms, maximum 16.8 ms, 0 of 30 intervals over 34 ms. Visible pacing, hardware acceleration and audible output require separate checks."
+    },
+    {
+      "id": "LOG-01",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The game resumed after testing its separate developer log, navigation and storage isolation. Compare the visible reader and controls separately."
+    },
+    {
+      "id": "UPD-11",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID",
+      "observed": "Six broken candidate revisions stopped before approval. A fast-forward repaired an empty page using a new runtime, developer log and art. All 16 Git and contributor checks passed on the guest volume."
+    },
+    {
+      "id": "BUILD-01",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. Both selections built on Apple Silicon with python3 -I tools/portable.py linux-arm64 --directory RUNTIME_ZIPS and optional --bundle official --theme. After extraction and relocation, python3 -I tools/check_preview.py FOLDER DIGEST --smoke.",
+      "observed": "Two unsigned tarballs matched their archive and inventory digests. The verifier rejected an unexpected file after each run and accepted the original contents again. Publisher signing, installation and tests on a physical desktop remain open."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. Both selections built on Apple Silicon with python3 -I tools/portable.py linux-arm64 --directory RUNTIME_ZIPS and optional --bundle official --theme. After extraction and relocation, python3 -I tools/check_preview.py FOLDER DIGEST --smoke.",
+      "observed": "The starter launched Signal Bench and the approved selection launched Comet Run. Both ran the hidden console from moved folders. The probe checked game, Home, separate log, synthetic controller profiles and shutdown. The archives excluded Orbit Arcade. No physical controllers were used."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. Both selections built on Apple Silicon with python3 -I tools/portable.py linux-arm64 --directory RUNTIME_ZIPS and optional --bundle official --theme. After extraction and relocation, python3 -I tools/check_preview.py FOLDER DIGEST --smoke.",
+      "observed": "Both previews moved to paths with a space and Unicode. The smoke checks used a new temporary home, closed the library, removed the temporary profile and verified the installed files again. Real profile persistence across updates remains open."
+    },
+    {
+      "id": "BUILD-05",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Comet Run 4.0.1 used a pointer and synthetic players. Normal motion median 16.7 ms, p95 16.7 ms, maximum 16.8 ms, 0 of 120 intervals over 34 ms. Reduced motion median 16.7 ms, p95 16.7 ms, maximum 16.8 ms, 0 of 120 intervals over 34 ms. Under simulated frame pressure the 2918 x 1642 image returned to 3840 x 2160 on pause. Physical display and controllers remain open."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The accelerated pilot earned 42 stars on 14 courses, bought 12 upgrades and matched 9875 ghost samples. A sixth flight resumed beside damaged and earlier records. The quota warning appeared and existing stored strings survived. No installed host comparison ran."
+    }
+  ]
+}

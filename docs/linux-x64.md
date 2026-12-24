@@ -89,3 +89,9 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 ```
 
 The first desktop sequence completed the starter report. During the official selection, the second MP4 seek returned an unexpected color. The process trapped during shutdown. On a fresh boot at the same revision, both reports completed with 11 and 13 observations. Video reliability remains open. There was no physical sound device or GPU, power reported no visible battery and WebGL 2 was unavailable. These results do not establish native support.
+
+## Build 30
+
+Both [Linux x64 previews](../parity/results/linux-x64-a97aa75.json) from `a97aa7552820983c6e164d7b22f0ebc56cbc09b0` completed the [standalone checks](universal-progress.md#standalone-preview-checks) under Rosetta for Linux in a 10 GiB guest. The host supplied the original gzip archives and inventory digests. Each package ran in a new, moved folder with Unicode and spaces in the name. The checker confirmed cleanup, detected an extra file and reverified the original after its removal. Neither preview carries a publisher signature.
+
+A separate earlier run used runtime commit `085276e`. Both games played the generated MP4 in sequence and sought to three measured color positions. Separate copies deliberately failed a video assertion and stopped while an additional game was open. Both returned status 1 without a signal. The earlier shutdown trap did not recur in these runs. Keep real Linux graphics, sound, recording reliability and abnormal shutdown on the hardware test list.
