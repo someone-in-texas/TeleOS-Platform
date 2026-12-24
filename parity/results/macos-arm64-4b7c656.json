@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "4b7c656e2a6bbc7986003173ad02167eda078336",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-11",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "The verified included shop began with game trust on. The console exercised offline revocation and a separate desktop confirmation. A simulated trusted offline game offered Cancel first and installed without a checkbox. Its controller listing required individual review. Re-adding a removed public shop and matching-channel updates remain open."
+    },
+    {
+      "id": "SHOP-12",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A separate Gallery opt-in started empty, a reviewed mapping gained an individual approval, and offline revoke removed it. A new approval installed only Controller.xml after fresh checks. The synthetic download service saw no game asset requests for that profile. Other shops, real hardware and the reference host still need comparison."
+    },
+    {
+      "id": "SHOP-13",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A virtual SDL player opened a rendered prompt on Cancel. Held, combined and other-player presses could not authorize. Back from another player canceled. Disconnecting during verification removed staging and left no receipt. Reconnecting required another Right and isolated confirm. The same test exercised Home cancellation and trusted full-screen game installation. Device timing remains unverified."
+    },
+    {
+      "id": "UPD-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and node tools/check-channels.cjs CHANNEL_ID and npm test",
+      "observed": "New exports in disposable storage received an empty directory marker and a separate source receipt. The native helper preserved the channel after a move. Tests with simulated services rejected unrelated history, direct takeover and missing receipts. Updating a previously installed package in the console and other filesystems remain open."
+    },
+    {
+      "id": "UPD-10",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "Synthetic public listings presented repository and owner IDs, commit, scope and policy. The trust box began clear, a stale control had no effect and the approval button stayed disabled until checked. The test installed XML and a playable offline game. Review of policy changes during replacement and native application updates remains open."
+    }
+  ]
+}
