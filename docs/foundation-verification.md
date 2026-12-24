@@ -1,6 +1,6 @@
 # Foundation verification · 2026-12-23
 
-The [Mac pin](../reference/pin.json) is 2.1.0 build 20. The public main commit and published v2.1.0 resolved to the same revision. This run used macOS 27.2.1 on Apple Silicon, Python 3.9.6, Git and npm 11.19.1. The Universal desktop host under review was `4873d58b722b9bf00f54ddb1f2883a663cf23aeb`, with Platform contract `b83b5d47fcac0b61ecf7b23cca9229bed14df910`. See the [coordination record](../release/coordination.json) for status at that checkpoint. These are development observations. No console parity passes follow from this run.
+The [Mac pin](../reference/pin.json) is 2.1.0 build 20. The public main commit and published v2.1.0 resolved to the same revision. This run used macOS 27.2.1 on Apple Silicon, Python 3.9.6, Git and npm 11.19.1. The Universal desktop host under review was `4873d58b722b9bf00f54ddb1f2883a663cf23aeb`, with Platform contract `b83b5d47fcac0b61ecf7b23cca9229bed14df910`. This was development build 2. The [coordination record](../release/coordination.json) follows subsequent checkpoints. No console parity passes follow from this run.
 
 ## Reproduce
 
