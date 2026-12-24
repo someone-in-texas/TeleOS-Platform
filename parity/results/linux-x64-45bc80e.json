@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "45bc80e05baafa86ed15c543d32b40ce39a70143",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-03",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The header showed seats one and four and a minute clock alongside a simulated charge, update count and long message. Clicking the one-update badge opened Updates without starting a new check. The Add legend followed the input device."
+    },
+    {
+      "id": "HOME-04",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. The separate hidden console check used --bundle official --theme --orbit.",
+      "observed": "Chromium counted 54 twinkling stars, an arrival pulse and a Discover shimmer. Simulated system motion reduction stopped them and kept the notice visible. The app setting stopped decorative animation separately. Compare on a physical display. With the original background, seven glows and drifts and two moving rings followed the sampled timings."
+    },
+    {
+      "id": "HOME-07",
+      "status": "emulated",
+      "method": "Debian x64 under Rosetta for Linux in Apple Virtualization. npm test with tests/gate.test.cjs and tests/hub.test.cjs. npm run console:smoke -- --bundle official --theme --orbit --virtual-controllers BUILD_ID --power BUILD_ID --channels BUILD_ID linux-x64.",
+      "observed": "Synthetic times blocked controller input for 400 ms after desktop motion and 900 ms after a desktop command. The two-second P1 priority allowed promotion. Desktop activity canceled an active repeat. The virtual Switch-layout pad took seat one in Change Order. Hardware timing remains open."
+    },
+    {
+      "id": "HOME-08",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Pad navigation stopped at Settings before the desktop display control. Side presses kept Quit and Close Game on Cancel. Returning from Updates and the console log restored the correct Settings row. Check held buttons with hardware."
+    },
+    {
+      "id": "MENU-01",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Settings opened with Home music at two and the expected switch defaults. Two pointer buttons and a key changed the level. Clicking the speaker twice muted and restored the last audible setting. Check sound output separately."
+    },
+    {
+      "id": "MENU-02",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Settings identified the active build. The console log showed 20 historical rows. Returning scrolled the last setting into view and a pointer reopened the log. Help returned to its row while the game stayed suspended."
+    },
+    {
+      "id": "MENU-05",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The primary modifier with comma opened Settings, with Shift and S captured Home, and with Return suspended a running game. Check system shortcuts and other keyboard layouts on a visible desktop."
+    },
+    {
+      "id": "MENU-06",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The recorder rejected a bare key, a duplicate and Quit. Escape canceled, Backspace cleared Home and the freed shortcut opened Controllers. Separate and full resets restored the displayed defaults."
+    },
+    {
+      "id": "MENU-07",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The game editing probe observed only boolean changes during password field, read-only, shadow tree and removal checks. During shortcut recording Quit was disabled. Check composition and hardware repeat separately."
+    },
+    {
+      "id": "SHOP-10",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test, including tests/public-shop-manager.test.cjs.",
+      "observed": "A failed local refresh kept version 2 available on reopen. A later refresh accepted version 3. Removing the shop preserved the original manifest. All choices used disposable files. Switching sources and back invalidated a pending removal. The test retained the catalog."
+    }
+  ]
+}

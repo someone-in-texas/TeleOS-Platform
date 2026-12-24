@@ -177,6 +177,18 @@ I also ran the visible application with fresh libraries in X11 and nested Weston
 
 Backspace on the Gallery shelf opened its checks. Escape returned to the shelf. Moving to a different collection and back restored Sustain. The fourth thumbnail, Check Preview action, second page of About for Orbit Relay and wraparound previews were all reachable. The Home reminder, muted Orbit Arcade and saved wishlist survived a restart. Both saved items opened. Removing Sustain left Orbit Pad, and visiting the shop cleared its reminder. No physical pad, speaker or display was tested here.
 
+## Build 42
+
+[Build 42](../parity/results/linux-arm64-45bc80e.json) at `45bc80e05baafa86ed15c543d32b40ce39a70143` passed 857 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 52 and 56 observations. The virtual controller, power and channels check reached shutdown in 66.1 seconds. WebGL 2 remains blocked in this environment.
+
+### Settings across a restart
+
+The last interface commit before the expanded checks, `177c92eb905b034d7a288081e901f84c59e988e4`, ran in separate X11 and nested Wayland sessions. Each used an empty library and the optional official theme, Gallery and Orbit example. Only loopback networking was available. Each session captured 24 frames with verified digests.
+
+Synthetic keys opened Settings. Home music stopped at five, cycled to Off and rose to three. Right on Menu sounds kept that row selected. Manage Shops showed the Gallery source and its trust state. Down selected Orbit Arcade. The final Settings row scrolled into view and opened the console log.
+
+The shortcut editor identified a conflict with Home and reserved Ctrl+Q for Quit. After restart the console opened full screen. The music level, Menu sounds, Menu haptics, TV scaling and Reduce motion choices persisted. Ctrl+D opened Controllers and an individual reset restored Ctrl+K. The final state stored a music level of four with motion reduction and full-screen startup off. The shortcut override was absent. Check keyboard layouts and physical display changes on a native desktop.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

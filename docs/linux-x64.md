@@ -145,3 +145,9 @@ The first combined virtual controller, power and channels run reached public sho
 [Build 41](../parity/results/linux-x64-2cf8c9a.json) at `2cf8c9a2df372a6591d5a229ec712200f8916778` passed 850 unit tests, 50 installation checks and 16 Git checks in the translated guest. The offline command accepted four shop inputs and rejected five invalid invocations or manifests with status 64. The desktop reports validated with 44 and 48 observations. WebGL 2 is still blocked in this environment.
 
 The combined power, virtual controller and channels run reached public shops after 81.6 seconds and exceeded the 90-second limit. The channels-only run reached shutdown at 80.7 seconds. A fresh boot reran the combined check alone on the same revision. It reached shutdown at 75.8 seconds and exited successfully with the original limit. The guest used synthetic controllers and reported no host battery. These timings cannot predict native performance.
+
+## Build 42
+
+[Build 42](../parity/results/linux-x64-45bc80e.json) at `45bc80e05baafa86ed15c543d32b40ce39a70143` passed 857 unit tests, 50 installation checks and 16 Git checks in the translated Debian guest. The combined virtual controller, power and channels run reached shutdown in 76.2 seconds and the channels-only run in 54.3 seconds.
+
+The starter desktop check completed. The official game step exceeded its 60-second guard while the host was compiling Swift comparisons. A second boot repeated the desktop commands in reverse order, at the same revision, with unchanged limits. Both the 56- and 52-observation reports validated. WebGL 2 remains blocked on the virtual display.
