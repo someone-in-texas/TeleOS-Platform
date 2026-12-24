@@ -1,0 +1,64 @@
+# Linux x64 observations under CPU emulation
+
+On 2026-12-24 UTC, [build 26](../parity/results/linux-x64-74ec7d7.json) ran on Debian 13.8 for x86-64. The processor was emulated. This run can reveal Linux integration problems. It cannot measure supported hardware or satisfy any native release gate.
+
+## Environment
+
+- An Apple M5 with macOS 27.2.1 ran the [ARM64 guest](linux-arm64.md) with 10 GiB of memory. Inside it, unprivileged QEMU 10.0.13 used TCG to run four x86-64 CPUs with 6 GiB of memory. Both guests were disposable and offline. They had no shared directories, physical controllers, GPU or user profile.
+- The inner guest booted the Debian amd64 cloud kernel 6.12.117. The archive metadata and package digests were checked against the signed Debian index. The test used an ext4 volume, a private D-Bus session and Xvfb. Linux reported x86_64. Node 24.24.0 reported Linux x64. Electron 45.8.2 was an x86-64 ELF binary with Chromium 156.0.8078.159.
+- Use a clean Universal checkout of the stated revision and the reviewed inputs from its `docs/resources.md`. Prepare the runtime, locked npm cache and development tools before disconnecting. Run as a regular user. Leave Electron sandboxing on. Keep all game data in disposable profiles. The commands below group separate guest boots by revision.
+
+## Build 26
+
+At `74ec7d73e713bf1e88dcd5355a4ff9fa065bcb20`, the starter completed the probe, Signal Bench play and three storage launches. Checks included isolation, controller reports, suspension, close, a local video with three seeks, IndexedDB and DOM storage. Video was decoded in software and WebGL 2 was unavailable.
+
+```sh
+npm ci --offline --ignore-scripts
+npm run smoke -- --built linux-x64
+npm run play:smoke -- linux-x64
+npm run storage:smoke -- linux-x64
+```
+
+On a fresh boot, the optional selection built. All 723 unit tests, 48 installation and recovery tests and 14 local Git tests completed. The power and channel helpers ran. The BlueZ test used simulated replies. Replace the helper IDs below with the digests from that checkout.
+
+```sh
+npm run build -- linux-x64 --bundle official --theme --orbit
+npm test
+python3 -I tools/power.py
+node tools/check-power.cjs POWER_ID
+python3 -I tests/bluez.py
+python3 -I tools/channels.py
+node tools/check-channels.cjs CHANNEL_ID
+node tests/replace-export.test.cjs --channels CHANNEL_ID
+npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID
+```
+
+Three other commands reached time limits. The full Comet Run play check and starter console check stopped before a complete report. The storage run finished writing and reading pilots, then timed out while filling the quota in the last process. These results remain in the original report.
+
+```sh
+npm run play:smoke -- --bundle official linux-x64
+npm run console:smoke -- linux-x64
+npm run storage:smoke -- --bundle official linux-x64
+```
+
+## Build 27
+
+At [`e2d854b08f906e1ed84a2779d45bac9112c57f8a`](../parity/results/linux-x64-e2d854b.json), the storage check filled the same quota in smaller batches. All four unit cases passed. Two more runs under QEMU finished the first two phases with protected slots intact but reached the final process limit. The offline Gallery and synthetic USB report checks passed.
+
+```sh
+node --test tests/comet-quota.test.cjs
+npm run storage:smoke -- --bundle official linux-x64
+npm run shop:check -- --gallery
+npm run controller:check -- vendor/contract/fixtures/Pad --report "01 07 08 ff"
+```
+
+A second method ran the same x86-64 Debian binaries on an ARM64 Debian 13.8 guest through Rosetta for Linux. This separate guest had four vCPUs and 6 GiB of memory. Its only virtiofs mount was the read-only Apple translator. The kernel reported 6.12.117 for ARM64. Translated Node and Electron ran as x64. Both types of observation count as emulated.
+
+```sh
+npm run smoke -- --built linux-x64
+npm run storage:smoke -- --bundle official linux-x64
+npm run play:smoke -- --bundle official linux-x64
+npm run console:smoke -- linux-x64
+```
+
+These four commands completed within the standard limits. The final Comet Run process reopened six pilots and showed its storage warning. The 9,875 lane and score samples matched the [Mac trace](universal-progress.md). The starter console navigated Home, checked accessibility and resumed a suspended game. WebGL 2 was unavailable. Audio had no physical output. Native Linux x64 testing still needs a real desktop, its graphics stack and devices.

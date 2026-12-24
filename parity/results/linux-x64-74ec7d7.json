@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "74ec7d73e713bf1e88dcd5355a4ff9fa065bcb20",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "blocked",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run console:smoke -- linux-x64",
+      "observed": "The hidden starter Home scenario exceeded the time limit under CPU translation. Navigation and resume need another run on x64 hardware."
+    },
+    {
+      "id": "CART-05",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "Signal Bench verified pixels from a local MP4, three seeks, a byte range and resumption on the software display. Broader type and error cases remain open."
+    },
+    {
+      "id": "CART-06",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run smoke -- --built linux-x64 and npm run play:smoke -- linux-x64",
+      "observed": "Electron 45.8.2 denied geolocation and a popup, hid Node and answered two status requests. Signal Bench used the teleos scheme and a separate log."
+    },
+    {
+      "id": "WEB-01",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "Signal Bench saw a frozen version 1 API at document start and on reload. It reported player counts of four, two and four. Rumble and device inputs were synthetic."
+    },
+    {
+      "id": "WEB-02",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "The page exercised controller button insertion and editing with the game bridge. Physical controller selection and real focus traversal remain open."
+    },
+    {
+      "id": "WEB-03",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "The lifecycle and managed scheduling assertions completed with hidden rendering. The media clock, input and resume checks used a synthetic game."
+    },
+    {
+      "id": "WEB-04",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "Cooperative callbacks and both scheduling traces completed. CPU translation precludes a native timing comparison."
+    },
+    {
+      "id": "WEB-05",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "Close order and synchronous writes were observed. A separate stalled handler took the fallback path after 1524 ms."
+    },
+    {
+      "id": "WEB-06",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "Mode changes and guarded file inputs and exports ran through the isolated bridge. The guest used a virtual display with no window manager."
+    },
+    {
+      "id": "WEB-07",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "File input and export assertions completed with disposable selections. Native picker appearance and interaction remain open."
+    },
+    {
+      "id": "WEB-08",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run storage:smoke -- linux-x64 and npm run play:smoke -- linux-x64",
+      "observed": "Signal Bench wrote and read IndexedDB and DOM storage across three processes. The hidden game also verified isolation by ID. No personal profile was used."
+    },
+    {
+      "id": "WEB-09",
+      "status": "blocked",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run smoke -- --built linux-x64 and npm run play:smoke -- linux-x64",
+      "observed": "WebGL 2 and the shader test were unavailable. Video and compositing ran in software. The guest had no GPU."
+    },
+    {
+      "id": "LOG-01",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- linux-x64",
+      "observed": "Signal Bench opened its isolated log, exercised its navigation and returned to the game. Controller and visible media behavior remain open."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm test",
+      "observed": "An edit during the reservation write stopped publication and preserved the edited notice. Approved game and XML-only folder installs resumed without a shop connection. A duplicate ID, extra link or hidden file blocked completion. Sudden power loss remains open."
+    },
+    {
+      "id": "UPD-01",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "Eight process exits covered first activation of a game and a mapping. Ten more covered their replacement. Reopened libraries retained the expected progress and receipts on the temporary volume."
+    },
+    {
+      "id": "UPD-04",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm test",
+      "observed": "An interrupted first repository copy kept its selected source and progress after restart. The archived external folder and a private draft stayed intact. An independent folder install acquired no pin. Live transfers remain open."
+    },
+    {
+      "id": "UPD-08",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. node tools/check-channels.cjs CHANNEL_ID and node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "The Linux helper verified marker combinations and rename operations on ext4. The 48 installation and replacement cases covered channel mismatches, changes, rollback and recovery."
+    },
+    {
+      "id": "UPD-11",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID",
+      "observed": "Fourteen checks with local Git completed inside the guest. All repositories and remotes were synthetic. No live fetch or personal project was involved."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run build -- linux-x64 --bundle official --theme --orbit",
+      "observed": "The build verified the optional official selection with Home media and the explicit Orbit Arcade example. Console launch of this selection remains open."
+    },
+    {
+      "id": "BUILD-05",
+      "status": "blocked",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run play:smoke -- --bundle official linux-x64",
+      "observed": "The full Comet Run play scenario timed out under CPU translation before producing a complete result. No conclusion about frame pacing or races."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "blocked",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run storage:smoke -- --bundle official linux-x64",
+      "observed": "Comet Run wrote and read its data. The final process exceeded the renderer deadline while checking the quota in a full store."
+    }
+  ]
+}

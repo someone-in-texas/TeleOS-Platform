@@ -1,10 +1,12 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `74ec7d73e713bf1e88dcd5355a4ff9fa065bcb20` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `e2d854b08f906e1ed84a2779d45bac9112c57f8a` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
 A separate [ARM64 Linux guest run](linux-arm64.md) produced 34 virtualized observations. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
+
+The [emulated Linux x64 runs](linux-x64.md) cover 24 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. Neither method counts toward native coverage.
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
@@ -34,10 +36,13 @@ A separate [ARM64 Linux guest run](linux-arm64.md) produced 34 virtualized obser
 | [25 · Linux ARM64 guest](../parity/results/linux-arm64-99f0fd3.json) | 35 | Linux kernel, software display, ext4 and virtual controllers |
 | [26 · 74ec7d7](../parity/results/macos-arm64-74ec7d7.json) | 5 | First installation recovery on Apple Silicon |
 | [26 · Linux ARM64 guest](../parity/results/linux-arm64-74ec7d7.json) | 5 | Recovery on ext4 with virtual controllers and desktop input |
+| [26 · Linux x64](../parity/results/linux-x64-74ec7d7.json) | 21 | QEMU, Signal Bench, local Git and installation |
+| [27 · e2d854b](../parity/results/macos-arm64-e2d854b.json) | 6 | Shop and controller validator comparison and storage |
+| [27 · Linux x64](../parity/results/linux-x64-e2d854b.json) | 8 | Storage, Comet Run and Home under CPU translation |
 
 ## Reproduce
 
-In a clean Universal checkout at this revision, follow its `README.md`, `docs/resources.md` and `docs/controllers.md`. Prepare the verified official selection under the label `official` and the optional Home and Orbit Arcade exports. Build the virtual helper and replace `BUILD_ID` with its output. Build the channel helper with `python3 -I tools/channels.py` and replace `CHANNEL_ID` with the resulting digest. Run `python3 -I tools/power.py` in Universal for `POWER_ID`. Keep each test in disposable storage. Avoid personal libraries and hardware access.
+In a clean Universal checkout at this revision, follow its `README.md`, `docs/resources.md` and `docs/controllers.md`. Prepare the verified official selection under the label `official` and the optional Home and Orbit Arcade exports. Build the virtual helper and replace `BUILD_ID` with its output. Build the channel helper with `python3 -I tools/channels.py` and replace `CHANNEL_ID` with the resulting digest. Run `python3 -I tools/power.py` in Universal for `POWER_ID`. Keep each test in disposable storage. For the Mac validator comparison, prepare the pinned source export in Universal's `docs/resources.md`. Avoid personal libraries and hardware access.
 
 ```sh
 npm ci --ignore-scripts
@@ -56,6 +61,7 @@ npm run smoke -- --built macos-arm64
 npm run play:smoke -- macos-arm64
 npm run play:smoke -- --bundle official macos-arm64
 node tests/webkit.cjs --bundle official
+node tests/mac-validation.cjs --bundled
 npm run storage:smoke -- macos-arm64
 npm run storage:smoke -- --bundle official macos-arm64
 npm run console:smoke -- macos-arm64
@@ -63,7 +69,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 26 ran 723 tests without failures or skips. The separate native installation and exchange suite ran 48 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 337 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 27 ran 727 tests without failures or skips. The separate native installation and exchange suite ran 48 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 337 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -127,6 +133,8 @@ An external game saved a turn in its local project and reopened that turn in a n
 The native helper tried all nine marker pairs for each of three operations. A shop pin could never enter the direct update path. A late exchange error and a failed settings write restored the original registration and files. Real power loss, native Windows rename recovery, live GitHub transfers and the system file manager remain unverified.
 
 Build 24 interrupted a game update and a mapping update in separate Node processes at five steps each. Before the new receipt was saved, the host withheld the item until it could verify and restore the registered version. After that write the new version stayed active. The saved turn survived all ten cases. In Settings → Updates → Review Interrupted Update, cancel left both folders intact. Restoring a shared copy kept its original channel. The helper also checked 54 marker and folder combinations for interrupted moves using temporary directories on macOS. See Universal’s `docs/updates.md` for the limits of automatic detection.
+
+The standalone Swift and Universal command-line comparisons agreed on 11 shop summaries, 11 controller cases and 28 rejections. They accepted Unicode whitespace between hex pairs. Two extra inputs contained signed bytes. The pinned Swift reader accepted them. Universal keeps the documented requirement of exactly two hex digits per byte.
 
 Build 26 stopped separate processes during the first installation of a game and a mapping. Both recovered from all four interruption points on macOS and in the ARM64 Linux guest. Settings → Updates → Review Interrupted Installation starts on Cancel. The review rejected edits, extra links, mismatched receipts and stale actions. Confirming the original files finished offline. Independent folder imports kept their original source and progress.
 

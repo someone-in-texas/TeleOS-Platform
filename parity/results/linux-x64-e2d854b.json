@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "e2d854b08f906e1ed84a2779d45bac9112c57f8a",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "PAD-04",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run controller:check -- vendor/contract/fixtures/Pad --report \"01 07 08 ff\"",
+      "observed": "The four-byte test report moved the first axis fully positive and produced Home and Capture. The mapping was synthetic. No device was attached."
+    },
+    {
+      "id": "SHOP-17",
+      "status": "emulated",
+      "method": "Apple M5, ARM64 guest, QEMU 10.0.13 TCG, 4 emulated CPUs, Debian 13.8, ext4, Xvfb. npm run shop:check -- --gallery",
+      "observed": "The offline Gallery validator returned success. It marked all five repository sources unchecked and performed no network access."
+    },
+    {
+      "id": "HOME-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- linux-x64",
+      "observed": "Starter Home passed the hidden layout check and navigated a long shelf, confirmed actions and resumed a suspended game under translation. Visible controls and artwork need hardware checks."
+    },
+    {
+      "id": "HOME-05",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- linux-x64",
+      "observed": "The Chromium accessibility tree and simulated contrast checks completed. No screen reader or system contrast change was used."
+    },
+    {
+      "id": "HOME-12",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- linux-x64",
+      "observed": "Home restored a paused session, exercised confirmation and returned to clean shutdown in the disposable session."
+    },
+    {
+      "id": "WEB-08",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run storage:smoke -- --bundle official linux-x64",
+      "observed": "IndexedDB and DOM storage reopened across three processes. Two separate QEMU attempts finished write and read but exceeded the final process time limit. The same revision completed all three phases under Rosetta."
+    },
+    {
+      "id": "BUILD-05",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run play:smoke -- --bundle official linux-x64",
+      "observed": "The pointer and four simulated seats exercised the unmodified game. Under simulated pressure the moving image measured 2304 by 1296 and pause used 3840 by 2160. Timing on a translated CPU with a software display is unsuitable for release claims."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run play:smoke -- --bundle official linux-x64 and npm run storage:smoke -- --bundle official linux-x64",
+      "observed": "Comet Run earned 42 stars on 14 courses and recorded 12 upgrades, 14 ghosts and the same 9875-sample tour digest as the Mac. Six slots reopened, protected damaged and future records stayed intact and the quota warning appeared. The final phase timed out under QEMU on the same revision."
+    }
+  ]
+}

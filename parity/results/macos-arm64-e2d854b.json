@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "e2d854b08f906e1ed84a2779d45bac9112c57f8a",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "PAD-02",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned Mac validator methods compiled in isolation. node tests/mac-validation.cjs --bundled",
+      "observed": "The validators agreed on keyboard and USB summaries and rejected reserved built-in folders and missing inputs. The comparison used XML files and folders with no device attached. Picker and permission behavior remain open."
+    },
+    {
+      "id": "PAD-04",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned Mac validator methods compiled in isolation. node tests/mac-validation.cjs --bundled",
+      "observed": "Values and host buttons matched for the eight valid four-byte reports. Both rejected incorrect lengths, an incorrect ID, non-hexadecimal data and a byte order mark. The Swift reader also accepted +1 and -0 as bytes. Universal requires two hex digits. Physical USB input remains open."
+    },
+    {
+      "id": "SHOP-01",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned Mac validator methods compiled in isolation. node tests/mac-validation.cjs --bundled",
+      "observed": "The readers agreed on unsupported format, unknown tags, invalid identity, malformed version, CDATA, processing instruction, DTD and oversized XML. Both allowed no collections and rejected a collection with no entries. Catalog UI remains separate."
+    },
+    {
+      "id": "SHOP-17",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned Mac validator methods compiled in isolation. node tests/mac-validation.cjs --bundled",
+      "observed": "Shop success summaries and error exit codes matched for local and remote entries, the two reviewed catalogs and a missing entry file. The test used local fixtures and no live repository requests."
+    },
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run storage:smoke -- --bundle official macos-arm64",
+      "observed": "IndexedDB and DOM storage survived three processes. Quota tests limited each write batch, retained an edited key and removed filler after interruption. These checks used a disposable profile."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64 and npm run storage:smoke -- --bundle official macos-arm64",
+      "observed": "The pilot reached all 42 stars and 12 upgrades on 14 courses. A separate launch protected damaged and future slots, reopened six pilots and displayed a storage warning at quota. Native input and long sessions remain open."
+    }
+  ]
+}
