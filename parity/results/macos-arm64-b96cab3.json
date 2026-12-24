@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "b96cab3f9755fb028717e8b79d604b1664a938b7",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOST-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "After attachment beneath Home, a hidden interactive view gave its first inline script a 640 by 360 CSS viewport at 1.5x. The offscreen test toggled TV scaling from a suspended cartridge and restored its original dimensions and document. The offscreen surface can include the title bar before the first layout. Physical scaling and visible desktop controls still need checks."
+    },
+    {
+      "id": "HOST-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Synthetic mirrored, rotated and removed displays exercised positioning and deferred changes. A real hidden window shrank during play after a stale dialog result was discarded. Home stayed within the game area and the same active document retained its mute state. Real display hotplug, sleep, mirroring, routed audio, visible frame rate and latency remain open."
+    },
+    {
+      "id": "HOST-07",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and node tools/check-power.cjs POWER_ID and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The native IOKit reader returned internal battery information on Apple Silicon. The console exercised synthetic 15 and 14 percent thresholds, charging and AC. Unit tests simulated wake and removed stale samples. No physical power change or actual wake was performed. Multi-pack, UPS, low-charge hardware and the other native readers still need testing."
+    }
+  ]
+}
