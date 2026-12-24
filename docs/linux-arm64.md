@@ -29,6 +29,8 @@ For the additional checks, follow Universal's `docs/controllers.md`, `docs/conso
 
 Both SDL 3.4.22 helpers compiled for ARM64. Only the virtual build ran. Its driver table contained the virtual joystick driver alone. It exercised seats, input reports, consent, reconnect and rumble requests. The power reader returned no internal battery. The Bluetooth helper compiled. Its BlueZ tests used a substitute service. The channel helper exercised extended attributes and folder exchanges. The 40 replacement checks included ten abrupt process exits. Fourteen Git checks used only disposable repositories. No production installer, pairing, driver changes or device output ran.
 
+[Build 26](../parity/results/linux-arm64-74ec7d7.json) repeated both selections in a new guest with 723 unit checks, 48 installation and replacement checks and 14 Git checks. Eight new process exits covered the first activation of a game or controller. The desktop exercised a fresh review of both packages after a failed settings write. The virtual controllers exercised their normal installation path. The graphics restriction persisted. A separate diagnostic found Mesa 25.0.7 using llvmpipe on the virtual X display. Chromium still reported WebGL 2 as blocked.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "74ec7d73e713bf1e88dcd5355a4ff9fa065bcb20",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-12",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-arm64",
+      "observed": "A pinned mapping needed individual approval. Cancel kept an interrupted installation hidden. The desktop finished the same approved version with its original pin and no new transfer. A separate virtual pad used the original offer. Physical confirmation remains open."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. npm test",
+      "observed": "An edit during the reservation write stopped publication and preserved the edited notice. Approved game and XML-only folder installs resumed without a shop connection. A duplicate ID, extra link or hidden file blocked completion. Sudden power loss remains open."
+    },
+    {
+      "id": "UPD-01",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tests/replace-export.test.cjs --channels CHANNEL_ID and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-arm64",
+      "observed": "A separate process stopped after reservation, linking, removal of the staging name and final commit for each package kind. The reopened library preserved the original receipt and synthetic progress in all eight cases. Cancel was focused. A stale action or pad input could not complete recovery. Legacy Mac data was never read."
+    },
+    {
+      "id": "UPD-04",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. npm test",
+      "observed": "An interrupted first repository copy kept its selected source and progress after restart. The archived external folder and a private draft stayed intact. An independent folder install acquired no pin. Live transfers remain open."
+    },
+    {
+      "id": "UPD-08",
+      "status": "virtualized",
+      "method": "Apple M5, Apple Virtualization, 4 vCPUs, Debian 13.8, ext4, Xvfb. node tests/replace-export.test.cjs --channels CHANNEL_ID and npm test",
+      "observed": "Fresh review rejected a mismatched channel, replaced file, changed copy and missing receipt. Ordinary launches refused a two-link entry. Only an exact interrupted pair could finish the activation. Real volume removal and cross-host transfers remain open."
+    }
+  ]
+}

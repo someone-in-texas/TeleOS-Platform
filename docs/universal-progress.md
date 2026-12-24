@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `99f0fd3fcdc7a481fcf867898cba80b4426d68c9` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `74ec7d73e713bf1e88dcd5355a4ff9fa065bcb20` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -32,6 +32,8 @@ A separate [ARM64 Linux guest run](linux-arm64.md) produced 34 virtualized obser
 | [24 · 4dfaa14](../parity/results/macos-arm64-4dfaa14.json) | 5 | Interrupted updates, recovery and installer restarts |
 | [25 · 99f0fd3](../parity/results/macos-arm64-99f0fd3.json) | 7 | Mac page scheduling, package and installation checks |
 | [25 · Linux ARM64 guest](../parity/results/linux-arm64-99f0fd3.json) | 35 | Linux kernel, software display, ext4 and virtual controllers |
+| [26 · 74ec7d7](../parity/results/macos-arm64-74ec7d7.json) | 5 | First installation recovery on Apple Silicon |
+| [26 · Linux ARM64 guest](../parity/results/linux-arm64-74ec7d7.json) | 5 | Recovery on ext4 with virtual controllers and desktop input |
 
 ## Reproduce
 
@@ -61,7 +63,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 25 ran 713 tests without failures or skips. The separate native exchange suite ran 40 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 335 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 26 ran 723 tests without failures or skips. The separate native installation and exchange suite ran 48 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 337 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -125,6 +127,8 @@ An external game saved a turn in its local project and reopened that turn in a n
 The native helper tried all nine marker pairs for each of three operations. A shop pin could never enter the direct update path. A late exchange error and a failed settings write restored the original registration and files. Real power loss, native Windows rename recovery, live GitHub transfers and the system file manager remain unverified.
 
 Build 24 interrupted a game update and a mapping update in separate Node processes at five steps each. Before the new receipt was saved, the host withheld the item until it could verify and restore the registered version. After that write the new version stayed active. The saved turn survived all ten cases. In Settings → Updates → Review Interrupted Update, cancel left both folders intact. Restoring a shared copy kept its original channel. The helper also checked 54 marker and folder combinations for interrupted moves using temporary directories on macOS. See Universal’s `docs/updates.md` for the limits of automatic detection.
+
+Build 26 stopped separate processes during the first installation of a game and a mapping. Both recovered from all four interruption points on macOS and in the ARM64 Linux guest. Settings → Updates → Review Interrupted Installation starts on Cancel. The review rejected edits, extra links, mismatched receipts and stale actions. Confirming the original files finished offline. Independent folder imports kept their original source and progress.
 
 ## Repository recommendations
 
