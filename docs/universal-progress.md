@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `aa32d41e43a935dcd32575797f71950d5f20334f` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `4dfaa1423f122e377ee83155f6f7e48b45ef74ec` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -27,6 +27,7 @@ The observations cover all 114 requirements on the voluntary macOS ARM64 target.
 | [21 · 183e062](../parity/results/macos-arm64-183e062.json) | 11 | Cross-engine API and Comet Run comparisons, close timeout and six pilot files |
 | [22 · 79e9ec7](../parity/results/macos-arm64-79e9ec7.json) | 10 | Home, accessibility, power indicators, game menus and frame intervals |
 | [23 · aa32d41](../parity/results/macos-arm64-aa32d41.json) | 5 | Capture, Gallery, filters and Mac PNG exchange |
+| [24 · 4dfaa14](../parity/results/macos-arm64-4dfaa14.json) | 5 | Interrupted updates, recovery and installer restarts |
 
 ## Reproduce
 
@@ -56,7 +57,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 23 ran 690 tests without failures or skips. The separate native exchange suite ran 20 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 332 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 24 ran 706 tests without failures or skips. The separate native exchange suite ran 40 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 334 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -115,7 +116,9 @@ The browser loaded an in-memory HTTPS response with name resolution disabled. Th
 
 An external game saved a turn in its local project and reopened that turn in a newly installed copy. The project kept its old files and a draft that never entered the copy. A separate test began with a local shop game and a controller mapping in the disposable library. A reviewed update retained the original directories, including a change to the game credits accepted at install time. The replacement kept the player’s mute choice and needed new permission for daily checks.
 
-The native helper tried all nine marker pairs for each of three operations. A shop pin could never enter the direct update path. A late exchange error and a failed settings write restored the original registration and files. Real power loss, Windows rename recovery, live GitHub transfers and the system file manager remain unverified.
+The native helper tried all nine marker pairs for each of three operations. A shop pin could never enter the direct update path. A late exchange error and a failed settings write restored the original registration and files. Real power loss, native Windows rename recovery, live GitHub transfers and the system file manager remain unverified.
+
+Build 24 interrupted a game update and a mapping update in separate Node processes at five steps each. Before the new receipt was saved, the host withheld the item until it could verify and restore the registered version. After that write the new version stayed active. The saved turn survived all ten cases. In Settings → Updates → Review Interrupted Update, cancel left both folders intact. Restoring a shared copy kept its original channel. The helper also checked 54 marker and folder combinations for interrupted moves using temporary directories on macOS. See Universal’s `docs/updates.md` for the limits of automatic detection.
 
 ## Repository recommendations
 
@@ -184,7 +187,9 @@ The same Mac built Intel apps with `macos-x64` and no `--smoke`. All four repeat
 
 ## Installation in development
 
-Universal’s `docs/installation.md` describes an offline developer check. Run `node --test "tests/system-*.test.cjs"` in Universal to repeat all 25 tests on a matching desktop. The checks passed with Node 22.12.0 and 24.24.0. Disposable keys, archives and a substitute native policy exercised approval, preservation of the previous selection, verification failure and delayed restart. A fixed Node script held and released a synthetic library in a separate process. No package supplied executable code to the test.
+Universal’s `docs/installation.md` describes an offline developer check. Run `node --test "tests/system-*.test.cjs"` in Universal to repeat all 30 tests on a matching desktop. The checks passed with Node 22.12.0 and 24.24.0. Disposable keys, archives and a substitute native policy exercised approval, preservation of the previous selection, verification failure and delayed restart. A fixed Node script held and released a synthetic library in a separate process. No package supplied executable code to the test.
+
+An installer child also exited without cleanup on both sides of the selection change. After a new process verified both versions and confirmed the previous installer had stopped, an explicit request kept the committed selection. Both versions remained available for inspection. A live owner, a changed image or an uncertain launch blocked further work. This test used development images and a simulated desktop policy.
 
 ## Evidence limits
 

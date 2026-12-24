@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "4dfaa1423f122e377ee83155f6f7e48b45ef74ec",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "UPD-01",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "Ten child processes stopped without cleanup. At four points before the new receipt was saved, reopening the disposable library and reviewing the interruption restored the registered game or mapping. At the fifth point the new receipt and files stayed active. Synthetic progress survived all ten cases. Real power loss and legacy records remain open."
+    },
+    {
+      "id": "UPD-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "Settings offered a separate review for the interrupted game and controller update. Cancel left both copies in place. Restore required another verification of the saved version and its source. A modified game file or an extra file in the mapping folder blocked recovery. The desktop reveal action used a substitute file manager."
+    },
+    {
+      "id": "UPD-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. node tools/check-channels.cjs CHANNEL_ID and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "The channel helper checked nine marker combinations in each of three modes at each of two simulated interruptions in the Windows move sequence. Controller navigation canceled and reopened a review after a real exchange on macOS. Restoring the shared copy kept its original marker state. Native Windows and Linux behavior remains open."
+    },
+    {
+      "id": "UPD-12",
+      "status": "partial",
+      "method": "Apple M5, Node 22.12.0 and 24.24.0. node --test \"tests/system-*.test.cjs\"",
+      "observed": "A separate installer process exited without cleanup before or after the selection changed. A new process verified both images and allowed KEEP CURRENT only after the previous installer stopped. Both versions survived and another approved upgrade succeeded. Slow and unidentified launches kept the reservation. Native trust and signed application restarts remain open."
+    },
+    {
+      "id": "BUILD-04",
+      "status": "partial",
+      "method": "Apple M5, Node 22.12.0 and 24.24.0. node --test \"tests/system-*.test.cjs\"",
+      "observed": "The offline installer checks used disposable signing keys, a separate test policy and synthetic images. Explicit recovery kept the selected version on either side of an interrupted upgrade. A changed image or live installer blocked recovery. No distribution identity, production installer or existing installation was used. The separate raw runtime failure remains open."
+    }
+  ]
+}
