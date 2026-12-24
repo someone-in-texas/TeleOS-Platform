@@ -117,7 +117,18 @@ class CoordinationTests(unittest.TestCase):
                     rows[0]["status"][target] = "automated"
                     filename.write_text(json.dumps(inventory))
                     path.write_text(before)
-                    for edit in ({"revision": "c" * 40}, {"execution": "emulated"}):
+                    guest = json.loads(before)
+                    guest["execution"] = "virtualized"
+                    for row, observation in zip(rows, guest["observations"]):
+                        row["status"][target] = observation["status"] = "virtualized"
+                    filename.write_text(json.dumps(inventory))
+                    path.write_text(json.dumps(guest))
+                    with self.assertRaisesRegex(Problem, "lacks complete native evidence"):
+                        release.assess(self.record)
+                    for row in rows:
+                        row["status"][target] = "automated"
+                    filename.write_text(json.dumps(inventory))
+                    for edit in ({"revision": "c" * 40}, {"execution": "emulated"}, {"execution": "virtualized"}):
                         path.write_text(json.dumps({**json.loads(before), **edit}))
                         with self.assertRaises(Problem):
                             release.assess(self.record)

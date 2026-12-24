@@ -15,11 +15,12 @@ DASHBOARD = ROOT / "parity/README.md"
 RESULTS = ROOT / "parity/results"
 TARGETS = ["mac", "windows-x64", "windows-arm64", "linux-x64", "linux-arm64",
            "macos-x64", "macos-arm64"]
-STATES = {"inspected": "S", "untested": "–", "blocked": "B", "partial": "P", "automated": "A",
-          "manual": "M", "failed": "F"}
+STATES = {"inspected": "S", "untested": "–", "blocked": "B", "virtualized": "V",
+          "partial": "P", "automated": "A", "manual": "M", "failed": "F"}
 CONFIRMED = {"manual", "automated"}
 MEASURED = CONFIRMED | {"partial"}
 NATIVE_CLAIMS = MEASURED | {"failed"}
+RECORDED = NATIVE_CLAIMS | {"virtualized"}
 CLASSES = {"identical", "equivalent", "hardware", "decision"}
 
 
@@ -62,7 +63,7 @@ def items(data=None, *, evidence=None):
     reports = {}
     for item in rows:
         for target, state in item["status"].items():
-            if state in NATIVE_CLAIMS or target in item.get("results", {}):
+            if state in RECORDED or target in item.get("results", {}):
                 revision = check_claim(item, target, state, seen, reports)
                 if evidence is not None and state in CONFIRMED:
                     evidence[target, item["id"]] = revision
@@ -115,11 +116,11 @@ def validate_result(data, allowed=None):
         require(data["revision"] == MAC["revision"], "the reference must use the reviewed Mac revision")
     else:
         require(data["target"].endswith("-" + data["arch"]), "result architecture mismatch")
-    if data["execution"] == "native":
+    if data["execution"] in ("native", "virtualized"):
         family = "macos" if data["target"] == "mac" else data["target"].split("-")[0]
-        require(data["os"].lower().split()[0] == family, "record the actual native OS family and version")
+        require(data["os"].lower().split()[0] == family, "record the actual OS family and version")
         require(len(data["os"].split()) >= 2, "missing OS version")
-    require(data["execution"] in ("native", "emulated", "browser", "static", "cross-build"),
+    require(data["execution"] in ("native", "virtualized", "emulated", "browser", "static", "cross-build"),
             "unknown execution type")
     try:
         require(datetime.date.fromisoformat(data["date"]).isoformat() == data["date"], "use YYYY-MM-DD")
@@ -134,6 +135,8 @@ def validate_result(data, allowed=None):
                 "incomplete observation")
         require(obs["id"] not in seen and obs["id"] in allowed, "duplicate or unknown ID")
         seen.add(obs["id"])
+        require(obs["status"] != "virtualized" or data["execution"] == "virtualized",
+                "virtualized evidence requires a matching guest run")
         require(data["execution"] == "native" or obs["status"] not in MEASURED,
                 "partial and confirmed observations require native execution")
     return len(seen)
@@ -158,9 +161,11 @@ def dashboard(data=None):
         "Generated from [inventory.json](inventory.json). See [gaps](../reference/gaps.md) and "
         "[evidence policy](../docs/parity.md). The source and check links describe the Mac reference. "
         "A linked check may still need to be ported or run.", "",
-        "S = source inspection only · – = untested · B = blocked · P = partial native evidence · "
+        "S = source inspection only · – = untested · B = blocked · V = virtual machine only · "
+        "P = partial native evidence · "
         "A = automated native pass · M = manual native confirmation · F = failure. "
-        "Partial evidence earns no release credit. Linked cells open observations. Mac is the official reference. "
+        "Virtualized and partial evidence earn no release credit. Linked cells open observations. "
+        "Mac is the official reference. "
         "The last two columns cover voluntary Universal development on macOS.", "",
         "| Target | " + " | ".join(s.title() for s in STATES) + " |",
         "| --- |" + " ---: |" * len(STATES)

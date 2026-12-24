@@ -74,7 +74,7 @@
       "type": "object", "additionalProperties": false, "required": ["support", "evidence"],
       "properties": {
         "support": {"enum": ["official", "primary", "development"]},
-        "evidence": {"enum": ["source", "untested", "blocked", "payload", "probe", "native"]}
+        "evidence": {"enum": ["source", "untested", "blocked", "payload", "probe", "virtualized", "native"]}
       }
     }
   }

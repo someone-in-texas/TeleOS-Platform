@@ -75,7 +75,7 @@ class InventoryTests(unittest.TestCase):
     def test_results_require_real_native_evidence(self):
         example = read_json(ROOT / "parity/example-result.json")
         self.assertEqual(parity.validate_result(example), 1)
-        for kind in ("static", "browser", "emulated", "cross-build"):
+        for kind in ("static", "browser", "virtualized", "emulated", "cross-build"):
             result = deepcopy(example)
             result["execution"] = kind
             result["observations"][0]["status"] = "automated"
@@ -108,6 +108,45 @@ class InventoryTests(unittest.TestCase):
             with self.subTest(edit=edit), self.assertRaises(Problem):
                 parity.validate_result(report)
 
+    def test_virtualized_observations_require_a_matching_report_and_earn_no_credit(self):
+        data = read_json(parity.INVENTORY)
+        data["groups"] = data["groups"][:1]
+        group = data["groups"][0]
+        group["items"] = group["items"][:1]
+        row = group["items"][0]
+        row["status"] = dict.fromkeys(parity.TARGETS, "untested")
+        row.pop("results", None)
+        target = "linux-arm64"
+        row["status"][target] = "virtualized"
+        with self.assertRaises(Problem):
+            list(parity.items(data))
+        row["results"] = {target: "guest.json"}
+        sample = read_json(ROOT / "parity/example-result.json")
+        sample.update(target=target, os="Linux 6.12", execution="virtualized", revision="d" * 40)
+        sample["observations"] = [{"id": row["id"], "status": "virtualized",
+                                   "method": "ARM guest", "observed": "Synthetic data"}]
+        for mode in ("native", "emulated", "static", "cross-build", "browser"):
+            with self.assertRaises(Problem):
+                parity.validate_result({**sample, "execution": mode}, {row["id"]})
+        for edit in ({"os": "macOS 15"}, {"os": "Linux"}, {"arch": "x64"}):
+            with self.assertRaises(Problem):
+                parity.validate_result({**sample, **edit}, {row["id"]})
+        with tempfile.TemporaryDirectory(dir=scratch()) as folder, patch.object(parity, "RESULTS", Path(folder)):
+            path = Path(folder) / "guest.json"
+            path.write_text(json.dumps(sample))
+            evidence = {}
+            self.assertEqual(list(parity.items(data, evidence=evidence)), [row])
+            self.assertEqual(evidence, {})
+            self.assertIn("[V](results/guest.json)", parity.dashboard(data))
+            for status in ("partial", "automated", "manual"):
+                row["status"][target] = status
+                with self.assertRaises(Problem):
+                    list(parity.items(data))
+            row["status"][target] = "virtualized"
+            path.write_text(json.dumps({**sample, "target": "windows-arm64", "os": "Windows 11"}))
+            with self.assertRaises(Problem):
+                list(parity.items(data))
+
     def test_partial_observations_require_a_native_report_and_earn_no_credit(self):
         data = read_json(parity.INVENTORY)
         data["groups"] = data["groups"][:1]
@@ -124,7 +163,7 @@ class InventoryTests(unittest.TestCase):
         observation = {"id": row["id"], "status": "partial", "method": "synthetic input",
                        "observed": "one size only"}
         sample["observations"] = [observation]
-        for mode in ["static", "cross-build", "emulated", "browser"]:
+        for mode in ["static", "cross-build", "virtualized", "emulated", "browser"]:
             with self.assertRaises(Problem):
                 parity.validate_result({**sample, "execution": mode}, {row["id"]})
         sample["execution"] = "native"
