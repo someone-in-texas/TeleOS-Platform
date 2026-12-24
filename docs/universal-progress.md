@@ -1,8 +1,18 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `4b7c656e2a6bbc7986003173ad02167eda078336` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `38a8e254832f9bbe986e34eab227c219040be6af` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
-The [first 60 observations](../parity/results/macos-arm64-1f90a2e.json), [23 at build 4](../parity/results/macos-arm64-d770832.json), [13 at build 5](../parity/results/macos-arm64-8adcf6c.json), [four at build 6](../parity/results/macos-arm64-8fbc576.json), [five at build 7](../parity/results/macos-arm64-a8b35a5.json) and [five at build 8](../parity/results/macos-arm64-4b7c656.json) cover 104 distinct requirements. Build 4 revisited HOME-03 and SHOP-15. Build 5 revisited STAT-03. Build 7 revisited SHOP-03. Build 8 revisited SHOP-11 and SHOP-13. Only the voluntary macOS ARM64 development column changed. It has 103 partial results and one failed signature check. No row has a parity pass. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
+The observations cover 104 distinct requirements on the voluntary macOS ARM64 target. There are 103 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
+
+| Development build | Observations | Scope |
+| --- | ---: | --- |
+| [3 · 1f90a2e](../parity/results/macos-arm64-1f90a2e.json) | 60 | Console, games, controls, media and offline shops |
+| [4 · d770832](../parity/results/macos-arm64-d770832.json) | 23 | Desktop controls, local packages and public version checks |
+| [5 · 8adcf6c](../parity/results/macos-arm64-8adcf6c.json) | 13 | Library, play history and controller behavior |
+| [6 · 8fbc576](../parity/results/macos-arm64-8fbc576.json) | 4 | Standalone previews and signature checks |
+| [7 · a8b35a5](../parity/results/macos-arm64-a8b35a5.json) | 5 | Catalog refresh, previews and version rules |
+| [8 · 4b7c656](../parity/results/macos-arm64-4b7c656.json) | 5 | Installation, shop trust and controller approvals |
+| [9 · 38a8e25](../parity/results/macos-arm64-38a8e25.json) | 10 | Shop update checks, replacement and recovery |
 
 ## Reproduce
 
@@ -13,6 +23,7 @@ npm ci --ignore-scripts
 npm test
 node tools/check-pads.cjs BUILD_ID
 node tools/check-channels.cjs CHANNEL_ID
+node tests/replace-export.test.cjs --channels CHANNEL_ID
 npm run build -- all
 npm run build -- all --bundle official --theme --orbit
 npm run smoke -- --built macos-arm64
@@ -24,9 +35,11 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 8 ran 437 tests without failures or skips. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 291 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 9 ran 464 tests without failures or skips. The separate native exchange suite ran eight checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 295 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Two runs used synthetic public packages and a native directory marker. A desktop review installed mapping XML and a playable game. A second run also checked controller consent in the rendered prompt, disconnection during staging, cleanup and a new connection. The Mac marker was checked separately against the pinned CartridgeKit source.
+
+Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes across multiple public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
 
@@ -50,5 +63,5 @@ The latest run covered all eight library orders, a session crossing midnight int
 
 - The hidden window exercised the game, log and Home renderer. Dialog answers, focus changes, controllers, battery levels and some display changes were simulated. The test used a synthetic pilot in Comet Run 4.0.1, disposable local projects and the reviewed example shop. No other console or existing progress was involved.
 - WebGL pixels and local media checks ran with the compositor enabled. The sample measured offscreen scheduling. The graphics backend and physical display were not independently identified. Audio output was muted. Hardware latency, speakers, screen readers, all target-specific file dialogs and visual equivalence remain open.
-- The desktop check registered a disposable local shop, rejected edits during review, installed a game and a controller mapping and exercised the game after removing the subscription. Settings used simulated public metadata and clipboard responses. The interactive build can check approved public sources. Live package downloads, updates to existing copies, credentials and recovery remain open. Keep the release review pending.
+- The desktop check registered a disposable local shop, rejected edits during review, installed a game and a controller mapping and exercised the game after removing the subscription. Settings used simulated public metadata and clipboard responses. The interactive build can check approved public sources. Live package downloads, authentication, Git checkout updates, crash recovery and the native file manager still need separate review. Keep the release review pending.
 - Run the same selection natively on each of the four primary desktops and both voluntary Mac targets. Use independent synthetic data on the official reference host for comparison. Review device evidence separately. See the [remaining slices](next/01-universal-parity.md) and [evidence rules](parity.md).

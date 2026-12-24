@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "38a8e254832f9bbe986e34eab227c219040be6af",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "In a synthetic Gallery, a muted game stayed on Updates. Selecting that shelf reused the installed cover and showed both versions without a request. After the last upgrade the shelf disappeared and focus followed the game to Installed. Direct checkout offers and broader shelf comparisons remain open."
+    },
+    {
+      "id": "SHOP-11",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Game trust started on for the included Gallery and could be revoked offline. A synthetic game on its original channel accepted a shorter review. The mapping still required the source checkbox. Manual re-add and other public shops remain open."
+    },
+    {
+      "id": "SHOP-13",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The simulated SDL player saw Cancel before a trusted game update. The test confirmed the new version from the controller, exercised held inputs, another player, Home, and disconnection during installation. The installer required a live connection through activation. Real device timing and feedback remain unverified."
+    },
+    {
+      "id": "UPD-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "A disposable library saved the exact shop receipt, recovery directory name, two receipt digests and metadata digest with the replacement. Native helper tests reopened both kinds, rejected changed records and retained progress. No legacy installation was accessed. Legacy migration and abrupt power loss remain untested."
+    },
+    {
+      "id": "UPD-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "Check Now requested the catalog and the selected package declaration after a desktop source review. Disable, Stop, last check, badge and checking during suspension were exercised on shared copies. Offline tests kept changed catalog sources out of daily checks. No authenticated access or real scheduled network check ran."
+    },
+    {
+      "id": "UPD-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "An item in Settings showed the installed branch, reminder policy and pending version. Review opened the listing with Cancel selected. After the mapping changed from 1.2 to 1.4, Back regained focus. Only the desktop command sent the previous copy to a substitute file manager. Actual desktop integration and login approval need native review."
+    },
+    {
+      "id": "UPD-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "Installed games and XML mappings used the receipt branch and repository. Tests supplied missing and conflicting XML upstreams and verified no direct request. Bundled assets stayed outside the package list. Direct checkout review, legacy imports and shared-copy installation remain open."
+    },
+    {
+      "id": "UPD-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and node tests/replace-export.test.cjs --channels CHANNEL_ID and npm test",
+      "observed": "Synthetic shop packages advanced on their original branch with later numeric versions. Native marked directory exchange kept the previous games and XML and reversed a failed activation. Tests rejected a missing receipt, moved approval, changed channel and removed listing. Other volumes and desktop environments remain unverified."
+    },
+    {
+      "id": "UPD-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "A changed game pin required TeleOS 9.0. The desktop disabled the update, displayed the minimum alongside installed version 1.3 and downloaded no game assets. The installed game opened with its previous test progress. Independent public sources remain unverified."
+    },
+    {
+      "id": "UPD-10",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "The controller review presented the version change and required an initially clear trust checkbox. The game review showed a change to version reminders and the approved source. A disabled action could not install. There was no privileged build or console replacement."
+    }
+  ]
+}
