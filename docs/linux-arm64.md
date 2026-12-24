@@ -139,6 +139,18 @@ Start the screen reader before opening Universal. Use the starter selection and 
 
 A separate X11 run used the desktop accessibility actions and simulated input. All six native menus opened. The selected game’s context menu opened with **Shift+F10**. Show in Folder selected `cartridge.xml` in Thunar. The Launch menu gained Resume Game after suspension and returned to the same session. Cancel dismissed the Power dialog.
 
+## Build 38
+
+[Build 38](../parity/results/linux-arm64-99ad80e.json) at `99ad80eb9453db81120965d835df534225933aba` passed 813 unit, 50 installation and 16 Git checks. The starter and official desktop checks produced 36 and 38 observations. Both verified MP4 pixels after three seeks and kept WEB-09 blocked on WebGL 2. The combined console check reached shutdown at 65.3 seconds. A separate channels run reached it at 19.2 seconds.
+
+A local game included inline text and a CDATA version. Two input selectors each occupied 4,097 bytes. One mounted a single controller button. The other temporarily disabled the game’s own button during simulated full screen. Forgetting the game left both files intact.
+
+### Audio capture
+
+A separate X11 run used Signal Bench with the official theme and Orbit Arcade. Route PulseAudio to a fresh null sink and record its monitor with `parec`. Keep the demo silent during play. Compare the time immediately after each action with silence during settled play. The 20 recordings included Home, mute, launch, a screenshot, suspension, resume, volume changes, restart, Discover and the sound switch.
+
+Home music, the screenshot cue and shop audio reached the sink. Both launch and resume were silent with sounds on. The test observed samples from a virtual device. Speaker routing, latency and perceived quality require physical testing.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

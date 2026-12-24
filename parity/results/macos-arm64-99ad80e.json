@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "99ad80eb9453db81120965d835df534225933aba",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "CART-02",
+      "status": "partial",
+      "method": "Apple M5, macOS. Node 24.24.0, Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels. Also ran node tests/mac-cartridges.cjs against the pinned Mac reader.",
+      "observed": "The Swift and installed Universal readers agreed on 79 decoded manifests and 84 rejections. The console discovered Sky Survey 8 with inline title text, an extension and version 1.0 in CDATA. The launch succeeded and removing it from the library preserved both files."
+    },
+    {
+      "id": "WEB-02",
+      "status": "partial",
+      "method": "Apple M5, macOS. Node 24.24.0, Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "A local game inserted the panel after startup. Its 4,097-byte selector produced exactly one Manage controllers in TeleOS button. The button remained available in simulated full screen."
+    },
+    {
+      "id": "WEB-06",
+      "status": "partial",
+      "method": "Apple M5, macOS. Node 24.24.0, Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "The same game used a 4,097-byte UTF-8 selector for a windowed control. A simulated full-screen transition disabled that button. Returning to a window enabled it. No physical display change."
+    },
+    {
+      "id": "PAD-10",
+      "status": "partial",
+      "method": "Apple M5, macOS. Node 24.24.0, Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels. Also enabled power, virtual SDL controllers and snapshots.",
+      "observed": "An expiring message no longer interrupted the controller test capture. The console saved the test panel and completed its simulated controller walkthrough. No physical controller was tested."
+    },
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5, macOS. npm run console:smoke with the starter and npm run desktop:check -- --native macos-arm64 for both selections.",
+      "observed": "The first starter console check refused a browser profile during a relaunch. A repeat with a fresh disposable profile completed. The desktop checks for both bundles completed separately. No existing player profile was used."
+    },
+    {
+      "id": "WEB-09",
+      "status": "partial",
+      "method": "Apple M5, macOS. npm run play:smoke -- --bundle official macos-arm64.",
+      "observed": "The test waited for seek completion and a presented video frame. All three MP4 color checks completed. Offscreen Comet Run on Metal reported a 16.7 ms median for both samples of 120 frames. Physical playback and frame pacing remain open."
+    }
+  ]
+}

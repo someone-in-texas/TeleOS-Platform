@@ -119,3 +119,9 @@ The first starter desktop check stopped on its third MP4 seek. The canvas read b
 [Build 37](../parity/results/linux-x64-409ee00.json) at `409ee00d82a4ba9fe68fe7c778ad0c3adfff2f8c` passed 807 unit, 50 installation and 16 Git checks under Rosetta for Linux. Both SDL helpers compiled. The combined check with virtual controllers, power and channels entered the public shops step at 78.0 seconds and exceeded the 90-second limit. The channels check on its own reached shutdown at 80.8 seconds.
 
 The first starter desktop check completed. The official game check timed out without a desktop report. The overall run returned status 1. A fresh run of both desktop checks at the same revision produced 36 and 38 observations, including a separate WebGL 2 block in each. The linked observations use this repeat. Neither run establishes native performance or controller support.
+
+## Build 38
+
+[Build 38](../parity/results/linux-x64-99ad80e.json) at `99ad80eb9453db81120965d835df534225933aba` completed 813 unit, 50 installation and 16 Git checks under Rosetta for Linux. A local game with inline title markup, a CDATA version and two 4,097-byte selectors passed review, launch, full-screen control checks and removal. The separate channels run reached shutdown at 78.0 seconds. The combined virtual controller, power and channels check entered public shops at 83.8 seconds and exceeded the 90-second limit. That failure left the run at status 1.
+
+The starter and official desktop checks both completed with 36 and 38 observations. The video checks verified three seeks in each run. Chromium logged GPU process exits with code 5. WebGL 2 remained blocked in both checks.

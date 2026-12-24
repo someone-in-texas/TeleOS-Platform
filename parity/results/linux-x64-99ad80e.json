@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "99ad80eb9453db81120965d835df534225933aba",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "CART-02",
+      "status": "emulated",
+      "method": "Debian x86-64 userspace, Rosetta for Linux on an ARM64 guest, Xvfb and ext4. Node 24.24.0, Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "The console discovered Sky Survey 8 with inline title text, an extension and version 1.0 in CDATA. The launch succeeded and removing it from the library preserved both files."
+    },
+    {
+      "id": "WEB-02",
+      "status": "emulated",
+      "method": "Debian x86-64 userspace, Rosetta for Linux on an ARM64 guest, Xvfb and ext4. Node 24.24.0, Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "A local game inserted the panel after startup. Its 4,097-byte selector produced exactly one Manage controllers in TeleOS button. The button remained available in simulated full screen."
+    },
+    {
+      "id": "WEB-06",
+      "status": "emulated",
+      "method": "Debian x86-64 userspace, Rosetta for Linux on an ARM64 guest, Xvfb and ext4. Node 24.24.0, Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "The same game used a 4,097-byte UTF-8 selector for a windowed control. A simulated full-screen transition disabled that button. Returning to a window enabled it. No physical display change."
+    },
+    {
+      "id": "WEB-09",
+      "status": "blocked",
+      "method": "Debian x86-64 userspace, Rosetta for Linux on an ARM64 guest, Xvfb and ext4. npm run desktop:check with the starter and official game.",
+      "observed": "The revised MP4 check verified pixels at three seek positions. WebGL 2 remained unavailable for both the probe and game. The virtual display cannot establish native performance. Chromium also logged GPU process exits with code 5."
+    }
+  ]
+}
