@@ -108,7 +108,12 @@ class InventoryTests(unittest.TestCase):
             with self.subTest(edit=edit), self.assertRaises(Problem):
                 parity.validate_result(report)
 
-    def test_virtualized_observations_require_a_matching_report_and_earn_no_credit(self):
+    def test_guest_observations_require_the_matching_mode_and_earn_no_credit(self):
+        for mode, letter in [("virtualized", "V"), ("emulated", "E")]:
+            with self.subTest(mode=mode):
+                self.check_guest(mode, letter)
+
+    def check_guest(self, execution, letter):
         data = read_json(parity.INVENTORY)
         data["groups"] = data["groups"][:1]
         group = data["groups"][0]
@@ -117,15 +122,17 @@ class InventoryTests(unittest.TestCase):
         row["status"] = dict.fromkeys(parity.TARGETS, "untested")
         row.pop("results", None)
         target = "linux-arm64"
-        row["status"][target] = "virtualized"
+        row["status"][target] = execution
         with self.assertRaises(Problem):
             list(parity.items(data))
         row["results"] = {target: "guest.json"}
         sample = read_json(ROOT / "parity/example-result.json")
-        sample.update(target=target, os="Linux 6.12", execution="virtualized", revision="d" * 40)
-        sample["observations"] = [{"id": row["id"], "status": "virtualized",
+        sample.update(target=target, os="Linux 6.12", execution=execution, revision="d" * 40)
+        sample["observations"] = [{"id": row["id"], "status": execution,
                                    "method": "ARM guest", "observed": "Synthetic data"}]
-        for mode in ("native", "emulated", "static", "cross-build", "browser"):
+        for mode in ("native", "virtualized", "emulated", "static", "cross-build", "browser"):
+            if mode == execution:
+                continue
             with self.assertRaises(Problem):
                 parity.validate_result({**sample, "execution": mode}, {row["id"]})
         for edit in ({"os": "macOS 15"}, {"os": "Linux"}, {"arch": "x64"}):
@@ -137,12 +144,14 @@ class InventoryTests(unittest.TestCase):
             evidence = {}
             self.assertEqual(list(parity.items(data, evidence=evidence)), [row])
             self.assertEqual(evidence, {})
-            self.assertIn("[V](results/guest.json)", parity.dashboard(data))
-            for status in ("partial", "automated", "manual"):
+            self.assertIn(f"[{letter}](results/guest.json)", parity.dashboard(data))
+            for status in ("partial", "automated", "manual", "virtualized", "emulated"):
+                if status == execution:
+                    continue
                 row["status"][target] = status
                 with self.assertRaises(Problem):
                     list(parity.items(data))
-            row["status"][target] = "virtualized"
+            row["status"][target] = execution
             path.write_text(json.dumps({**sample, "target": "windows-arm64", "os": "Windows 11"}))
             with self.assertRaises(Problem):
                 list(parity.items(data))

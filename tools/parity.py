@@ -15,12 +15,13 @@ DASHBOARD = ROOT / "parity/README.md"
 RESULTS = ROOT / "parity/results"
 TARGETS = ["mac", "windows-x64", "windows-arm64", "linux-x64", "linux-arm64",
            "macos-x64", "macos-arm64"]
-STATES = {"inspected": "S", "untested": "–", "blocked": "B", "virtualized": "V",
+STATES = {"inspected": "S", "untested": "–", "blocked": "B", "virtualized": "V", "emulated": "E",
           "partial": "P", "automated": "A", "manual": "M", "failed": "F"}
 CONFIRMED = {"manual", "automated"}
 MEASURED = CONFIRMED | {"partial"}
 NATIVE_CLAIMS = MEASURED | {"failed"}
-RECORDED = NATIVE_CLAIMS | {"virtualized"}
+GUEST_MODES = {"virtualized", "emulated"}
+RECORDED = NATIVE_CLAIMS | GUEST_MODES
 CLASSES = {"identical", "equivalent", "hardware", "decision"}
 
 
@@ -116,7 +117,7 @@ def validate_result(data, allowed=None):
         require(data["revision"] == MAC["revision"], "the reference must use the reviewed Mac revision")
     else:
         require(data["target"].endswith("-" + data["arch"]), "result architecture mismatch")
-    if data["execution"] in ("native", "virtualized"):
+    if data["execution"] in ("native", "virtualized", "emulated"):
         family = "macos" if data["target"] == "mac" else data["target"].split("-")[0]
         require(data["os"].lower().split()[0] == family, "record the actual OS family and version")
         require(len(data["os"].split()) >= 2, "missing OS version")
@@ -135,8 +136,8 @@ def validate_result(data, allowed=None):
                 "incomplete observation")
         require(obs["id"] not in seen and obs["id"] in allowed, "duplicate or unknown ID")
         seen.add(obs["id"])
-        require(obs["status"] != "virtualized" or data["execution"] == "virtualized",
-                "virtualized evidence requires a matching guest run")
+        require(obs["status"] not in GUEST_MODES or data["execution"] == obs["status"],
+                "guest evidence requires a matching execution mode")
         require(data["execution"] == "native" or obs["status"] not in MEASURED,
                 "partial and confirmed observations require native execution")
     return len(seen)
@@ -161,10 +162,11 @@ def dashboard(data=None):
         "Generated from [inventory.json](inventory.json). See [gaps](../reference/gaps.md) and "
         "[evidence policy](../docs/parity.md). The source and check links describe the Mac reference. "
         "A linked check may still need to be ported or run.", "",
-        "S = source inspection only · – = untested · B = blocked · V = virtual machine only · "
+        "S = source inspection only · – = untested · B = blocked · V = same-CPU virtual machine · "
+        "E = CPU emulation · "
         "P = partial native evidence · "
         "A = automated native pass · M = manual native confirmation · F = failure. "
-        "Virtualized and partial evidence earn no release credit. Linked cells open observations. "
+        "Virtualized, emulated and partial evidence earn no release credit. Linked cells open observations. "
         "Mac is the official reference. "
         "The last two columns cover voluntary Universal development on macOS.", "",
         "| Target | " + " | ".join(s.title() for s in STATES) + " |",
