@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "403883a58ed1dbb86fd9ff996cf5ebc9ad56a968",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The test navigated Home and a long shelf, checked layout and resumed a game. Compare visible layout and artwork with the reference host."
+    },
+    {
+      "id": "HOME-05",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used."
+    },
+    {
+      "id": "HOME-09",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "The All Games list cycled through eight orders and kept Home selection and order. The shelf included a long synthetic library."
+    },
+    {
+      "id": "HOME-12",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "The console resumed a suspended session, exercised Close and cancel, then shut down the hidden desktop. Visible window controls need physical checks."
+    },
+    {
+      "id": "PAD-02",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "Controller Types and a local import used synthetic mappings alongside the two included Switch profiles. The desktop chooser used test answers."
+    },
+    {
+      "id": "PAD-04",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/check-pads.cjs BUILD_ID",
+      "observed": "The SDL virtual helper read USB report fixtures with saved profiles and checked decoding and reconnects. No HID endpoint was present."
+    },
+    {
+      "id": "PAD-08",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/check-pads.cjs BUILD_ID and npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "Five virtual connections exercised seat assignment, controller order, reconnects and the waiting player. Physical devices and USB scheduling remain open."
+    },
+    {
+      "id": "PAD-10",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "Virtual players used the controller list, order panel and button tester. Pairing requests were simulated. No Bluetooth service ran."
+    },
+    {
+      "id": "PAD-13",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Synthetic sparse inputs, connection edges and frozen snapshots reached the game API. No physical device was used."
+    },
+    {
+      "id": "CART-06",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The disposable probe denied popups and location requests and exposed no Node globals. The game used an isolated view and simulated network requests. No live endpoint was tested."
+    },
+    {
+      "id": "WEB-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The first script observed the version 1 page API. Launch and reload saw the current display and gated seat state. Compare with the reference host."
+    },
+    {
+      "id": "WEB-02",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/run.cjs --smoke --play --bundle official linux-x64",
+      "observed": "Page tests verified the controller picker action, replacement of dynamic content and invalid selector fallback. The parent received bounded host messages."
+    },
+    {
+      "id": "WEB-03",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Managed timers and frames waited for resume. Lifecycle events ran in order once. The media clock paused. Compare actual system activation and audible playback separately."
+    },
+    {
+      "id": "WEB-04",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The cooperative test received callbacks while suspended. In both modes two dedicated workers replied, a promise resolved and canceled timers and frames stayed silent. These checks used hidden Chromium views."
+    },
+    {
+      "id": "WEB-05",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The close and pagehide sequence ran. A separate paused listener triggered one fallback after 1507 ms. Its final test write was observed on reopen. Power loss remains open."
+    },
+    {
+      "id": "WEB-07",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/run.cjs --smoke --play --bundle official linux-x64",
+      "observed": "The hidden renderer requested file inputs and local and blob downloads. Disposable file choices exercised cancel, snapshot isolation, name conflicts, reload and mode changes. No live file portal was opened."
+    },
+    {
+      "id": "WEB-08",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Different IDs were isolated. Three new processes shared a temporary test store. IndexedDB updates and a local storage close marker survived restarts. No existing library was involved."
+    },
+    {
+      "id": "WEB-09",
+      "status": "blocked",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Probe WebGL 2 unavailable. Game shader unavailable. Reported backend unavailable. MP4 pixels verified after three seeks. The audio gesture, resize and emulated 2x checks ran. Offscreen median 16.7 ms, p95 16.8 ms, maximum 16.8 ms, 0 of 30 intervals over 34 ms. Visible pacing, hardware acceleration and audible output require separate checks. No hardware GPU was attached to the guest. An earlier run failed the second MP4 seek and trapped on exit. The rerun completed all three seeks on the same revision. Video reliability remains open."
+    },
+    {
+      "id": "LOG-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The game resumed after testing its separate developer log, navigation and storage isolation. Compare the visible reader and controls separately."
+    },
+    {
+      "id": "STAT-03",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "Play Stats opened from Home and showed rankings and a daily record. Time and session data were synthetic."
+    },
+    {
+      "id": "PHOTO-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "The console captured game and Home pixels from hidden views with a virtual display. Gallery reopened the PNG and showed its thumbnail. Physical capture latency and display scaling remain open."
+    },
+    {
+      "id": "PHOTO-04",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "Virtual navigation exercised the album grid, an individual shot and a filter. No player captures were read."
+    },
+    {
+      "id": "SHOP-11",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "The verified Gallery began trusted. The same shop added manually required fresh trust, and a simulated public shop could be reviewed and removed."
+    },
+    {
+      "id": "SHOP-12",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-x64 and npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "A desktop review required separate approval for a pinned mapping. A virtual controller reviewed a synthetic offer. Future package changes, other sources and real controllers still need direct comparisons."
+    },
+    {
+      "id": "SHOP-13",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "Virtual players navigated an installation confirmation, canceled, retried and installed synthetic packages. Physical button bounce and real connection timing remain open."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-x64 and npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64 and npm test",
+      "observed": "The local shop copied a separate playable game and an XML mapping. Removal left independent copies intact. Synthetic tests rejected changed files and stale approvals. Sudden disk removal remains open."
+    },
+    {
+      "id": "UPD-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tests/replace-export.test.cjs --channels CHANNEL_ID and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-x64 and npm test",
+      "observed": "Separate processes stopped at four steps each during a first game and mapping install. Reopening checked receipts and preserved progress. Damaged or changed state prevented approval. No legacy installation was read."
+    },
+    {
+      "id": "UPD-03",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-x64 and npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64",
+      "observed": "Both desktop and virtual controls reviewed interrupted game and mapping updates. Cancel kept both versions. The file manager action used a test substitute."
+    },
+    {
+      "id": "UPD-04",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm test and node tests/replace-export.test.cjs --channels CHANNEL_ID and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-x64",
+      "observed": "Direct game and mapping registrations exercised same-version checks and recovery separately from shop offers. Synthetic repository updates retained the approved source. No online transfer or system update was attempted."
+    },
+    {
+      "id": "UPD-08",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tests/replace-export.test.cjs --channels CHANNEL_ID and npm test",
+      "observed": "The marker helper, interrupted exchanges, changed files and stale approvals were tested on a temporary ext4 volume. Shared games and mappings survived interrupted switches to repository updates. Real volume changes remain open."
+    },
+    {
+      "id": "UPD-11",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID",
+      "observed": "All ten update checks and four contributor checks passed. Reviewed fast-forward, interrupted recovery and ignored file conflicts used separate temporary Git repositories and process homes. No fetch or player checkout was involved."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run console:smoke -- --bundle official --theme --orbit --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID linux-x64 and npm run build -- linux-x64 --bundle official --theme --orbit",
+      "observed": "The approved build loaded Comet Run, the controller profiles, Gallery, Home media and the separate Orbit selection. No media was changed."
+    },
+    {
+      "id": "BUILD-04",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm test",
+      "observed": "The offline developer installer rejected same-size changes to test images and their index as well as unlisted entries. The guest used temporary keys and simulated signing policy. No signed publisher build or system installer ran."
+    },
+    {
+      "id": "BUILD-05",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Comet Run 4.0.1 used a pointer and synthetic players. Normal motion median 16.7 ms, p95 16.7 ms, maximum 16.8 ms, 0 of 120 intervals over 34 ms. Reduced motion median 16.7 ms, p95 16.7 ms, maximum 16.8 ms, 0 of 120 intervals over 34 ms. Under simulated frame pressure the 2304 x 1296 image returned to 3840 x 2160 on pause. Physical display and controllers remain open."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The accelerated pilot earned 42 stars on 14 courses, bought 12 upgrades and matched 9875 ghost samples. A sixth flight resumed beside damaged and earlier records. The quota warning appeared and existing stored strings survived. No installed host comparison ran."
+    }
+  ]
+}

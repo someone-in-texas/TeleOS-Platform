@@ -73,3 +73,19 @@ npm run desktop:check -- --emulated linux-x64 --bundle official
 ```
 
 The separate virtual controller helper verified input reports. The longer console run with optional screenshots, the updated Home theme, Orbit Arcade, virtual controllers, power and channel helpers reached its time limit after a GPU process exit. The installation and Git checks also exposed a difference from QEMU. On this guest, starting either Node or Git with an empty temporary home created `.cache/rosetta`. The installation child required an empty fixture and the Git review required an empty scratch directory. Both stopped before the intended checks.
+
+## Build 29
+
+[Build 29](../parity/results/linux-x64-403883a.json) at `403883a58ed1dbb86fd9ff996cf5ebc9ad56a968` kept program homes separate from empty test folders. The Rosetta guest ran 736 unit tests, 48 installation checks including 18 interrupted installs and updates, and 14 local Git checks. None skipped. Both desktop and virtual controller runs finished within the existing time limits with optional screenshot export off. The x64 build for real controllers compiled and passed its file checks. Only the virtual controller helper ran.
+
+Repeat the build and helper commands from build 26 and both desktop checks from build 28. Use the returned build identifiers in these commands.
+
+```sh
+python3 -I tools/pads.py virtual
+node tools/check-pads.cjs VIRTUAL_ID
+python3 -I tools/pads.py devices
+npm run console:smoke -- --bundle official --theme --orbit --virtual-controllers VIRTUAL_ID --power POWER_ID --channels CHANNEL_ID linux-x64
+npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID linux-x64
+```
+
+The first desktop sequence completed the starter report. During the official selection, the second MP4 seek returned an unexpected color. The process trapped during shutdown. On a fresh boot at the same revision, both reports completed with 11 and 13 observations. Video reliability remains open. There was no physical sound device or GPU, power reported no visible battery and WebGL 2 was unavailable. These results do not establish native support.

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "403883a58ed1dbb86fd9ff996cf5ebc9ad56a968",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "CART-01",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. npm test",
+      "observed": "Discovery kept the first game when the same ID appeared with and without surrounding spaces. A direct manifest took precedence. Hidden, reserved and linked folders did not enter the shelf. Universal reads its own library only."
+    },
+    {
+      "id": "CART-02",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. Pinned Mac readers compiled in isolation. npm test and node tests/mac-cartridges.cjs",
+      "observed": "Both readers accepted 36 test games and rejected the same 59 invalid packages. Universal also rejected unknown tags, CDATA, nested title markup and an oversized selector. These four differences need compatibility review."
+    },
+    {
+      "id": "CART-03",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. Pinned Mac readers compiled in isolation. npm test and node tests/mac-cartridges.cjs",
+      "observed": "Compared entry digest, paths, network policy, player counts, minimum versions, viewports and scheduling on accepted games. Padded local attributes resolved without changing approved bytes. Minimum versions allowed surrounding XML whitespace only. Live scheduling on the reference host remains open."
+    },
+    {
+      "id": "CART-04",
+      "status": "partial",
+      "observed": "Both readers handled a single decoding step, literal percent signs, missing files and the exact entry path. Requests with a port, user information, another ID or HTTPS origin failed. Directory replacement and live game requests need comparison on the reference app.",
+      "method": "Apple M5, Node 24.24.0 and the pinned Mac asset and cartridge readers compiled in isolation. node tests/mac-assets.cjs and npm test"
+    },
+    {
+      "id": "CART-05",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. Pinned Mac asset reader compiled in isolation. npm test and node tests/mac-assets.cjs",
+      "observed": "Compared 152 responses including 18 partial results and 58 invalid ranges. Newly recognized image, audio and video names survived review with typed responses, while hidden paths, unrelated files and unapproved programs stayed out. Serving the bytes does not establish codec support."
+    },
+    {
+      "id": "PAD-02",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. Pinned Mac validators compiled in isolation. npm test and node tests/mac-validation.cjs --bundled",
+      "observed": "The validators agreed on 11 shop summaries, 12 controller samples and 30 invalid inputs, including the stricter XML spacing checks. Universal requires unsigned report bytes and differs for +1 and -0. Physical input remains open."
+    },
+    {
+      "id": "UPD-01",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. Native channel helper. npm test and node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "All 48 exchange checks passed with separate process homes. These included 18 abrupt child exits during game and mapping installs and updates. Damaged state stopped approval. No existing Mac library or legacy data was used."
+    },
+    {
+      "id": "UPD-11",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. Temporary local Git fixtures. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID",
+      "observed": "Ten update checks and four contributor checks passed. The reviewed fast-forward preserved ignored work and a recovery ref. Changed origins, local edits and collisions prevented advancement. The checkout helper is still separate from player updates."
+    }
+  ]
+}
