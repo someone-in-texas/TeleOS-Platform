@@ -159,6 +159,16 @@ Home music, the screenshot cue and shop audio reached the sink. Both launch and 
 
 With the same null sink and demo as build 38, the test captured 20 intervals. With Home music off and sound effects on, launch, resume, shutter and return to Home all produced samples. The silent demo returned to zero. Turning effects off silenced those actions. Turning Home music back on restored the loop after a restart. Muting and unmuting the selected shop silenced and restored its music. A physical route, headset switch and perceived latency still need a listener.
 
+## Build 40
+
+[Build 40](../parity/results/linux-arm64-2224617.json) at `222461712ada6d7ce108ef0271a6fb9c82be9505` passed 837 unit, 50 installation and 16 Git checks on X11. The starter and official desktop checks produced 44 and 48 observations. Both recorded the WebGL 2 block. The combined check exercised simulated controllers, power and channels. Five command-line errors returned 64, including a missing package and an unsupported catalog format.
+
+### Discover on X11 and Wayland
+
+Two separate sessions ran the visible console with the official bundle and Orbit Arcade under X11 and nested Weston. Only loopback was available. Each used a fresh library. Synthetic keys moved to the fifth game, changed shelves and returned to Sustain. Orbit Relay showed About and both preview images. The previous and next keys wrapped in both directions.
+
+I inspected 20 frames per session and checked saved preferences between launches. Both sessions reopened on Orbit Arcade with its reminder and mute saved and notifications off. Wishlist retained Sustain and Orbit Pad. Visiting each listing cleared the reminder. Removing the controller bookmark left Sustain in place. These checks used a virtual keyboard. They do not establish physical controller or display behavior.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

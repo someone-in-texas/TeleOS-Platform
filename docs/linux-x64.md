@@ -131,3 +131,11 @@ The starter and official desktop checks both completed with 36 and 38 observatio
 [Build 39](../parity/results/linux-x64-ae0eb78.json) at `ae0eb780dd5e94f8c69fc8e307e5ccb4ea06b107` ran on the translated x86-64 guest. With default concurrency, two runs stopped on the synthetic Bluetooth discovery test. Closing the panel immediately gave the child 400 ms to start Node, process the message and exit. The helper reached the forced shutdown limit. There was no radio or paired hardware.
 
 The same revision passed all 827 tests with `node --test --test-concurrency=2 "tests/*.test.cjs"`. All 50 installation and 16 Git checks passed. The combined virtual controller, power and channels check reached shutdown at 81.3 seconds, inside the 90-second limit. The separate channels check and both desktop checks completed, with 36 and 38 desktop observations. Each desktop result blocked WEB-09 for unavailable WebGL 2. The translated timing is sensitive to workload.
+
+## Build 40
+
+[Build 40](../parity/results/linux-x64-2224617.json) at `222461712ada6d7ce108ef0271a6fb9c82be9505` passed all 837 unit tests with default concurrency, 50 installation checks and 16 Git checks on the translated guest. The Bluetooth test waited for the synthetic process to read its first message before exercising graceful shutdown. A separate simulated clock checked the forced shutdown at 400 ms. No Bluetooth radio was used.
+
+The Gallery, example, local fixture and a generated shop passed offline validation. An unknown option, a missing argument, two paths, format 2 and a missing folder each returned 64. Both desktop checks completed with 44 and 48 observations. They still blocked WebGL 2.
+
+The first combined virtual controller, power and channels run reached public shops at 76.5 seconds and exceeded the 90-second guard. The channels-only run reached shutdown at 51.7 seconds. A separate boot repeated just the combined console check with freshly built helpers and no concurrent Mac desktop test. It reached public shops at 72.4 seconds and shutdown at 84.7 seconds. The process timed out before returning its final report. The guard remains unchanged. These runs do not establish a native Linux timing.

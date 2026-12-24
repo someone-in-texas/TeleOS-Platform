@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "222461712ada6d7ce108ef0271a6fb9c82be9505",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "At five window sizes the selected cover measured 275 reference units and adjacent covers measured 264 after rounding. Centers stayed 301 units apart. The heading, ring and tools had room in the tall and wide layouts."
+    },
+    {
+      "id": "SHOP-01",
+      "status": "emulated",
+      "method": "Debian x86-64 under Rosetta for Linux in an ARM64 guest. npm test, including tests/shop-catalog.test.cjs.",
+      "observed": "The reader accepted an empty shop, counted decomposed characters within the byte limit and rejected extra fields and unsupported formats. A separate Mac run compared both readers."
+    },
+    {
+      "id": "SHOP-02",
+      "status": "emulated",
+      "method": "Debian x86-64 under Rosetta for Linux in an ARM64 guest. npm test, including tests/shop-catalog.test.cjs.",
+      "observed": "Compatible repeated declarations retained the first spelling. Membership and source order matched the expected digest. Tests covered conflicting pins and fields, name collisions after Unicode lowercase and independent collection, reference and source limits."
+    },
+    {
+      "id": "SHOP-03",
+      "status": "emulated",
+      "method": "Debian x86-64 under Rosetta for Linux in an ARM64 guest. npm test, including tests/shop-catalog.test.cjs. Includes tests/shop-preview.test.cjs, tests/shop-media.test.cjs and tests/art.test.cjs.",
+      "observed": "Curated stills and cover overrides took priority. A changed identity, pin, path or digest could not supply cached media. Missing declared files and invalid pictures failed. No package scripts were needed for the previews."
+    },
+    {
+      "id": "SHOP-04",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A simulated preview changed its branch. The console rejected it and kept the accepted shop and listing. A separate mapping preview retained the expected numeric repository ID. No live host was contacted."
+    },
+    {
+      "id": "SHOP-05",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The Gallery showed five cards. Synthetic wheel input selected the second card and moved to another shelf. Returning restored the second card. The final shelf scrolled into view."
+    },
+    {
+      "id": "SHOP-06",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A simulated catalog refresh added one arrival. Looking up the identity of an existing source in another shop added none. Check alerts and manual reminders on a visible desktop."
+    },
+    {
+      "id": "SHOP-07",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "About showed a repository for the fifth game. Previews wrapped to the fourth picture and back to the first. Leaving Wishlist restored the original shop."
+    },
+    {
+      "id": "SHOP-08",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The Gallery music track decoded. Muting the shop cleared its music selection and unmuting restored it. Management and Wishlist had no track selected. Listen on a real output separately."
+    },
+    {
+      "id": "SHOP-09",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A bookmark still identified its listing after a simulated preview resolved a package ID. Removing a local shop left a saved item without a current listing."
+    },
+    {
+      "id": "SHOP-10",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A failed local refresh kept version 2 available on reopen. A later refresh accepted version 3. Removing the shop preserved the original manifest. All choices used disposable files."
+    },
+    {
+      "id": "SHOP-11",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The included Gallery began trusted. A copy of its record did not. A simulated independent shop began untrusted. Trust required confirmation and removal revoked it."
+    },
+    {
+      "id": "SHOP-14",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Three developer pages displayed plain HTTPS addresses. A controller could not open the confirmation. Cancel was the default. Synthetic copy and open handlers kept all addresses local."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A disposable local shop reopened and installed a controller with only its XML file. An installed game still ran after the shop was removed. Check interruption and stale approvals separately."
+    },
+    {
+      "id": "SHOP-16",
+      "status": "emulated",
+      "method": "node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "After returning Home, four featured listings each supplied a manifest and cover. A separate request loaded a screenshot and log. A failed refresh preserved the cached preview. All responses were simulated."
+    },
+    {
+      "id": "SHOP-17",
+      "status": "emulated",
+      "method": "Debian x86-64 under Rosetta for Linux in an ARM64 guest. node tools/validate.cjs --validate-shop, using temporary copies for invalid manifests.",
+      "observed": "The Gallery, example, local fixture and synthetic shop succeeded. Five remote games stayed unchecked. No argument, an unknown option, two paths, format 2 and a missing folder each returned 64. The guest had only loopback."
+    }
+  ]
+}
