@@ -1,8 +1,8 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `8adcf6c1010dc588647771c04d0f22f6fbd4e37b` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `8fbc576d786f88a7244048c52c2e03bc2f3e5060` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
-The [first 60 observations](../parity/results/macos-arm64-1f90a2e.json), [23 at build 4](../parity/results/macos-arm64-d770832.json) and [13 at build 5](../parity/results/macos-arm64-8adcf6c.json) cover 93 distinct requirements. Build 4 revisited HOME-03 and SHOP-15. Build 5 revisited STAT-03. Only the voluntary macOS ARM64 development column changed. No row has a parity pass. Inspect a row with `python3 teleos.py parity --id PAD-06` to see its exact tested revision.
+The [first 60 observations](../parity/results/macos-arm64-1f90a2e.json), [23 at build 4](../parity/results/macos-arm64-d770832.json), [13 at build 5](../parity/results/macos-arm64-8adcf6c.json) and [four at build 6](../parity/results/macos-arm64-8fbc576.json) cover 97 distinct requirements. Build 4 revisited HOME-03 and SHOP-15. Build 5 revisited STAT-03. Only the voluntary macOS ARM64 development column changed. It has 96 partial results and one failed signature check. No row has a parity pass. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
 ## Reproduce
 
@@ -22,7 +22,21 @@ npm run console:smoke -- macos-arm64
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64
 ```
 
-Build 5 ran 367 tests without failures or skips. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 263 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 6 ran 374 tests without failures or skips. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 265 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+
+## Standalone preview checks
+
+Use the instructions in Universal's `docs/previews.md` at build 6. Supply the original ZIPs, extract each verified preview into a new empty folder and move it before checking. Use the inventory digest from the trusted build log. Run the smoke command only on a matching native desktop.
+
+```sh
+python3 -I tools/portable.py all --directory RUNTIME_ZIPS
+python3 -I tools/portable.py all --directory RUNTIME_ZIPS --bundle official --theme
+python3 -I tools/check_preview.py EXTRACTED_FOLDER INVENTORY_SHA256 --smoke
+```
+
+Both selections reproduced all six archives byte for byte on the same toolchain. All 12 extractions matched the expected runtime contents and application files. Only the Apple Silicon previews ran. Both hidden console checks preserved their packaged files and removed the test home after process exit.
+
+**BUILD-01 failed.** On macOS, `codesign --verify --deep --strict Electron.app` exited 1 for both previews and the original development runtime. Its ad hoc signature expected a missing resource seal. These unsigned previews cannot satisfy release verification. No signing identity, system exception or installation change was used. Installer behavior, signing, rollback and the other native desktops remain open.
 
 ## Evidence limits
 

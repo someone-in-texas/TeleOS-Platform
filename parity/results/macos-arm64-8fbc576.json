@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "8fbc576d786f88a7244048c52c2e03bc2f3e5060",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-14",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Three local test listings showed literal HTTPS addresses for purchase, age and account gates. Controller actions declined. A separate desktop sheet defaulted to Cancel. Simulated answers exercised cancel, copy and open without opening a browser, collecting credentials or conferring trust. Real OS sheets and external flows remain untested."
+    },
+    {
+      "id": "SHOP-17",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, npm test including tests/validate.test.cjs and a read-only offline validator subprocess.",
+      "observed": "Local shop validation accepted a directory with spaces and returned 64 on invalid input or missing files. The successful mixed catalog reported two distinct Unchecked sources. No network, child process, package install or file write was observed. The pinned Mac CLI was not run."
+    },
+    {
+      "id": "BUILD-01",
+      "status": "failed",
+      "method": "Apple M5, Electron 45.8.2. Run codesign --verify --deep --strict on each extracted Electron.app and on the original npm runtime.",
+      "observed": "Strict verification exited 1 on all three copies. The ad hoc development binary expects a missing resource seal. The packaged runtime matched upstream. The preview can run a hidden development check, but it fails release signature verification. No identity was used, replacement attempted or system policy changed."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "partial",
+      "method": "Apple M5, Python 3.9.6 and Electron 45.8.2. Package both selections with tools/portable.py, extract into new folders, relocate each, then run python3 -I tools/check_preview.py FOLDER INVENTORY_SHA256 --smoke.",
+      "observed": "Both archives reproduced, retained notices and omitted personal resources, local library paths, checkout metadata and Orbit. Each hidden console ran from a moved folder, released its single-writer lock and left all app bytes intact. Temporary profiles were removed after exit. An interactive linked build and real persistent storage relocation remain unverified."
+    }
+  ]
+}
