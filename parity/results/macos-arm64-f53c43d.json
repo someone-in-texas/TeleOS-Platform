@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "f53c43dc6cfd25b8594acb0b2ce27b1d0a6a4860",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "In one disposable library the included catalog and an independently reviewed shop referenced the same game, owner and pin. The subscriptions kept separate listings. A change from one to two listings produced one arrival. Node cases exercised shared entries, missing identities and conflicting pins. Cross-host catalog limits still need review."
+    },
+    {
+      "id": "SHOP-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Adding a public shop read the catalog and one image from the simulated shop. The linked game received no request until a separate preview review. Its saved log excerpt appeared without a game download. Manual Gallery addition also verified all shipped artwork. Live media, malformed images on other desktops and decoder differences remain open."
+    },
+    {
+      "id": "SHOP-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The console reviewed a synthetic independent shop twice before publication and reopened the accepted catalog offline. The manual Gallery reader required the shipped owner, repository, branch and commit history, including in a fork. Node tests rejected substituted identities, broken history and altered media. Live public changes and private repositories remain untested."
+    },
+    {
+      "id": "SHOP-07",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A synthetic public listing offered an explicit preview, individual approval, installation and Play. The player saw separate source checks, a clear trust box and Cancel selected. A later pin reached a game update through Settings. A different shop listing the same game could not take over. Unpinned items and visual comparison still need work."
+    },
+    {
+      "id": "SHOP-10",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A typed public address reached two desktop decisions. Removing the shop cleared its permissions while a game still launched offline. A simulated sheet canceled Gallery removal, then accepted it. Both the shipped and the sample build reopened a disposable library with the same subscription count. Node tests covered exhausted slots and failed writes. Native dialogs and real account access are unverified."
+    },
+    {
+      "id": "SHOP-11",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The included Gallery started trusted. Manual addition from its public address in either build had a verified badge and an unchecked game trust control. The independent shop needed a separate risk review, lost trust on removal and started unchecked again. A pad could not accept removal. Physical input and live source changes remain open."
+    },
+    {
+      "id": "SHOP-12",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "An independent shop began with pad installs off, gained an individual game approval and lost it on removal. The console checked that the re-added shop had no grant. The Gallery tested controller confirmation with virtual SDL input and a native directory marker. A physical player and a real repository were not used."
+    },
+    {
+      "id": "SHOP-14",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "An independent shop showed its purchase URL without an install action. The simulated desktop dialog started at Cancel and copied only the displayed address, without another source request. Three local listings also exercised external choices. Browser and clipboard services were substitutes."
+    },
+    {
+      "id": "SHOP-16",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "With simulated time, one Home visit chose the oldest two of three eligible shops and shared a four-preview allowance. A manual daily opt-in in the rendered console paused when the public shop added a source. One explicit preview read its approved listing. Daily network use and failure recovery across live services are unverified."
+    },
+    {
+      "id": "UPD-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Removing an independent shop kept its marked installation playable and paused updates despite an identical Gallery listing. Re-adding the same source restored the route without daily consent. A checked pin advanced Painter from 1.1 to 2.0 through Settings. The new page read the original canvas value after a second removal. Public transport was simulated."
+    },
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Painter wrote progress while its shop was absent. The installed update launched after that shop was removed again and read the prior localStorage value. The second page identified itself as version 2.0. Storage remained inside a disposable profile. Live WebKit storage and other OS accounts remain untested."
+    }
+  ]
+}
