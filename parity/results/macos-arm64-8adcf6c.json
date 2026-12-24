@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "8adcf6c1010dc588647771c04d0f22f6fbd4e37b",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64",
+      "observed": "The library cycled all eight orders. Every sort returned focus to the first row and preserved the Home shelf and selection. Visual comparison on the reference app remains open."
+    },
+    {
+      "id": "MENU-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The virtual helper recorded four distinct menu cues on the acting controller. A blocked edge was silent. Disabling menu feedback left game rumble available. Tests checked the 75 ms gate and Pro scaling. No physical vibration was measured."
+    },
+    {
+      "id": "HOST-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Manual shutdown with five virtual controllers closed the game and desktop. In-memory tests kept an acknowledged controller connected until removal and checked the four-second fallback and six-second bound. No device power or Bluetooth operation ran."
+    },
+    {
+      "id": "HOST-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The simulated HORIPAD showed a warning at one bar and cleared it on charging. A virtual SDL controller at 9 percent had priority over a host warning. Physical charge reports and overlay behavior on real displays remain untested."
+    },
+    {
+      "id": "PAD-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Imported an 11-byte mapping and used mixed-endian virtual USB reports in the tester and an unchanged game. Both showed the same triggers, hat and axes. Reserved Home suspended the game. Invalid lengths were ignored. Other adapters still need checks."
+    },
+    {
+      "id": "PAD-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. node tools/check-pads.cjs BUILD_ID and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The virtual helper checked descriptor filters, alias handoff after the settling interval and reconnect with a new handle. The desktop used a generated device and the imported mapping. Actual device discovery and fallback need hardware."
+    },
+    {
+      "id": "PAD-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Generated Bluetooth reports exercised descriptor matching, simple and full decoding, replies and bounded stick calibration. Both bundled profiles reacted in the console. All packets stayed in memory. No physical Bluetooth transport was tested."
+    },
+    {
+      "id": "PAD-12",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Two simulated endpoints requested masks 1 and 3. Swapping seats during Pro readback sent 3 and 1 without restoring the stale seat. Packet tests checked all four masks, timeout and sleep priority. No LEDs were observed."
+    },
+    {
+      "id": "PAD-14",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "A disposable page with the original bridge received the five-axis layout only for the simulated verified HORIPAD. The first axis returned to 9/7 on suspension. A lookalike retained standard mapping. Physical verification remains open."
+    },
+    {
+      "id": "PAD-17",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "The page saw 100 Pro levels, 160 and 320 Hz bands, no level table for a system motor and no direct HORIPAD actuator. Generated packets matched the chosen bands. This tested API values and in-memory output only."
+    },
+    {
+      "id": "PAD-18",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64 and npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "The simulated device declined a running effect. The game lost the actuator, received preempted and could not drive a replacement using the old handle. Further checks stopped game feedback on Home and player exclusion. Hardware response remains open."
+    },
+    {
+      "id": "STAT-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- macos-arm64",
+      "observed": "A synthetic session crossing local midnight on February 28 split into equal days. The later peak won. History survived a title change and removal. Tests used disposable clocks and storage. Comparison with live reference history remains open."
+    },
+    {
+      "id": "STAT-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64",
+      "observed": "Game Stats opened the filtered leap-day calendar at the peak. The monthly ranking included a removed title. A second filter, an empty month and Today all updated the view. Other locales, accessibility and reference-host visuals remain open."
+    }
+  ]
+}

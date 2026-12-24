@@ -1,8 +1,8 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `d770832255266413cee43e097a9f8128cbc28555` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `8adcf6c1010dc588647771c04d0f22f6fbd4e37b` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
-The [first 60 observations](../parity/results/macos-arm64-1f90a2e.json) and the [23 observations at build 4](../parity/results/macos-arm64-d770832.json) cover 81 distinct requirements. Build 4 revisited HOME-03 and SHOP-15. Only the voluntary macOS ARM64 development column changed. No row has a parity pass. Inspect a row with `python3 teleos.py parity --id UPD-03` to see its exact tested revision.
+The [first 60 observations](../parity/results/macos-arm64-1f90a2e.json), [23 at build 4](../parity/results/macos-arm64-d770832.json) and [13 at build 5](../parity/results/macos-arm64-8adcf6c.json) cover 93 distinct requirements. Build 4 revisited HOME-03 and SHOP-15. Build 5 revisited STAT-03. Only the voluntary macOS ARM64 development column changed. No row has a parity pass. Inspect a row with `python3 teleos.py parity --id PAD-06` to see its exact tested revision.
 
 ## Reproduce
 
@@ -22,9 +22,11 @@ npm run console:smoke -- macos-arm64
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64
 ```
 
-Build 4 ran 333 tests without failures or skips. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 255 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 5 ran 367 tests without failures or skips. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 263 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 ## Evidence limits
+
+The latest run covered all eight library orders, a session crossing midnight into leap day, an imported 11-byte controller mapping and the two bundled Switch profiles. The virtual helper cannot operate physical devices. Bluetooth input reports and output packets were simulated in memory. Hardware requirements with partial observations still need real controllers and native drivers on each target.
 
 - The hidden window exercised the game, log and Home renderer. Dialog answers, focus changes, controllers, battery levels and some display changes were simulated. The test used a synthetic pilot in Comet Run 4.0.1, disposable local projects and the reviewed example shop. No other console or existing progress was involved.
 - WebGL pixels and local media checks ran with the compositor enabled. The sample measured offscreen scheduling. The graphics backend and physical display were not independently identified. Audio output was muted. Hardware latency, speakers, screen readers, all target-specific file dialogs and visual equivalence remain open.
