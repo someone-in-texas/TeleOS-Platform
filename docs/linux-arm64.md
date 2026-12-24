@@ -189,6 +189,12 @@ Synthetic keys opened Settings. Home music stopped at five, cycled to Off and ro
 
 The shortcut editor identified a conflict with Home and reserved Ctrl+Q for Quit. After restart the console opened full screen. The music level, Menu sounds, Menu haptics, TV scaling and Reduce motion choices persisted. Ctrl+D opened Controllers and an individual reset restored Ctrl+K. The final state stored a music level of four with motion reduction and full-screen startup off. The shortcut override was absent. Check keyboard layouts and physical display changes on a native desktop.
 
+## Build 43
+
+[Build 43](../parity/results/linux-arm64-6124018.json) at `61240186034f00c61ffc847191ef1f2f49e60561` passed 870 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop reports contained 64 and 68 observations respectively. Both marked WebGL 2 blocked on Xvfb. The combined simulated controller, power and channels run reached shutdown in 81.1 seconds. The separate channels run reached it in 27.0 seconds.
+
+The guest checked the offline inputs, created a game, controller and shop in a disposable workspace and refused a second creation at each path. The payloads matched the same revision built on Apple Silicon. The [development checkpoint](universal-progress.md) separates the desktop checks from the portable tests and the direct Swift comparisons. The 103 virtualized results accumulated across builds leave eleven requirements blocked. All 114 still need native verification.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

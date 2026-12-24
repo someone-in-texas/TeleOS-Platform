@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "61240186034f00c61ffc847191ef1f2f49e60561",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "AGENT-01",
+      "status": "partial",
+      "method": "Apple M5. npm run checkout:smoke with local Git and the channel helper, including tests/checkouts.cjs.",
+      "observed": "A clean synthetic checkout started with development disabled. An ignored override alone did not supply consent. Unignored, committed, linked and hard-linked overrides were refused. Existing installations were outside the test."
+    },
+    {
+      "id": "AGENT-02",
+      "status": "partial",
+      "method": "Apple M5. npm run checkout:smoke with local Git and the channel helper, including tests/checkouts.cjs. node tools/create.cjs and node tools/project.cjs --check for a disposable game.",
+      "observed": "A new Harbor Lights project validated after an edit. Reusing its path failed without overwriting the project. The Git fixture required a distinct root even inside a parent checkout. No project was published."
+    },
+    {
+      "id": "AGENT-03",
+      "status": "partial",
+      "method": "Apple M5. npm run checkout:smoke with local Git and the channel helper, including tests/checkouts.cjs. node tools/create.cjs and node tools/project.cjs --check for a personal controller and shop.",
+      "observed": "The two selected projects validated. A subscription file was rejected as a project. The file and a neighboring controller sentinel were unchanged. Website settings returned only an explicitly requested literal in a test fixture."
+    },
+    {
+      "id": "AGENT-04",
+      "status": "partial",
+      "method": "Apple M5. python3 -I tools/official.py --check and npm run build for macos-arm64 with the starter and --bundle official --theme --orbit. Verified file hashes and NOTICES.txt.",
+      "observed": "The offline selection verified 79 pinned inputs. The 251 starter and 340 expanded files matched their manifests. The source license and notice matched the originals. The expanded index listed Gallery, presentation and Orbit notices. Separate commercial and redistribution review remains open."
+    },
+    {
+      "id": "CART-03",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/recorded.test.cjs and tests/cartridge.test.cjs. Direct comparison with node tests/mac-cartridges.cjs.",
+      "observed": "The manifest checks matched the reference on 79 accepted and 84 rejected cases. The accepted cases also matched the selected runtime fields. Only generated local fixtures were used."
+    },
+    {
+      "id": "CART-04",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/recorded.test.cjs, tests/assets.test.cjs and tests/project.test.cjs. Direct comparison with node tests/mac-assets.cjs.",
+      "observed": "Only the selected origin and a single decoded path could read captured assets. Local projects rejected a hard-linked file and a symbolic link into a second project. The 152 request cases included five forbidden responses."
+    },
+    {
+      "id": "CART-05",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/recorded.test.cjs and tests/assets.test.cjs. Direct comparison with node tests/mac-assets.cjs.",
+      "observed": "The 152 requests matched the recorded response checks, including 69 full responses, 18 partial responses and 58 rejected ranges. The sample included a space and a literal percent escape in separate names."
+    },
+    {
+      "id": "CART-07",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/session.test.cjs.",
+      "observed": "A startup script error rejected the game load. Both Back and Home destroyed the loading view without recording a play. A separate background launch recorded its first play only on Resume. With a simulated clock, an unanswered startup guard timed out after 30 seconds. Its late reply did not open the game. Closing or failing a stalled navigation released the launch."
+    },
+    {
+      "id": "CART-08",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "After an entry edit and review, Resume used the old document and kept the unread update. Removing the reference kept the file. A fresh launch showed the edited text, restored score 19 and cleared the indicator."
+    },
+    {
+      "id": "HOST-04",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The console lost focus while loading. Returning to Home left the game suspended and unplayed until Resume. A separate quit confirmation started on Cancel. Real sleep and lock remain open."
+    },
+    {
+      "id": "MENU-03",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The launcher offered Play and later Resume. Close Game became available for a suspended game. Refresh changed to Reload Developer Log. An open sheet disabled Home and Capture. Check visible native menus separately."
+    },
+    {
+      "id": "MENU-04",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Synthetic arrows reached the library. Escape returned to the shelf, I opened details and Space confirmed Close Game. Check the full shortcut set and layout on physical keyboards."
+    },
+    {
+      "id": "MENU-08",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/sound.test.cjs.",
+      "observed": "Home audio muted on focus loss, returned on foreground Home and muted again during play. The suspended game was muted. Check cue timing, music fades and audible output separately. Controlled time and synthetic players verified coalescing, a separate chime switch and retention of the Home track position."
+    },
+    {
+      "id": "PAD-01",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/profiles.test.cjs.",
+      "observed": "Hidden and nested controller folders stayed out of the list. One invalid profile produced a visible issue. A duplicate import failed and the selected profile installed only Controller.xml. Synthetic matches gave the bundled category priority over the personal vendor rule."
+    },
+    {
+      "id": "PAD-03",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A personal profile mapped a synthetic left X value from 0.75 to -0.75. The other three axes, Home and Capture stayed unchanged. Direct USB input remained off after a separate import."
+    },
+    {
+      "id": "PAD-07",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/recorded.test.cjs and tests/gate.test.cjs. Direct comparison with node tests/mac-input.cjs.",
+      "observed": "The 3,010 controller traces and 300 seat changes matched. Gate tests checked neutral, Home priority, Capture edges, stick thresholds and repeat with synthetic samples. Physical timing remains open."
+    },
+    {
+      "id": "PAD-15",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Before the first poll a tap was ignored. A later synthetic tap reached one TeleOS poll with the live stick at 0.65. Navigator polling stayed instantaneous. A tap expired after a 100 ms wait."
+    },
+    {
+      "id": "PAD-16",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Direct comparison with node tests/mac-input.cjs.",
+      "observed": "Two identical valid requests reduced the count to two. Four invalid requests failed. Expansion gated a held button until release. Exclusion stopped a simulated vibration. Reload restored the manifest count of four. The visibility results for 64 masks agreed with the reference."
+    },
+    {
+      "id": "UPD-02",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Daily checks started off. Stop canceled the first simulated check without recording a completion. With a suspended game a later check found two updates. Hiding one left a single Settings badge."
+    },
+    {
+      "id": "UPD-05",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/recorded.test.cjs, tests/update-history.test.cjs and tests/update.test.cjs. Direct comparison with node tests/mac-identity.cjs.",
+      "observed": "The decisions for 120 commit messages matched. A simulated first-parent walk retained the regular reminder and current review tip. All-quiet chains suppressed the reminder. Gaps and loops were rejected."
+    },
+    {
+      "id": "UPD-06",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/recorded.test.cjs and tests/resolver.test.cjs. Direct comparison with node tests/mac-identity.cjs.",
+      "observed": "The version checks matched on 137 inputs and 14,400 ordered pairs. The local resolver ignored build metadata for ordering, honored prerelease order and kept the installed policy during simulated transitions."
+    },
+    {
+      "id": "UPD-07",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/recorded.test.cjs, tests/releases.test.cjs and tests/repository.test.cjs. Direct comparison with node tests/mac-identity.cjs.",
+      "observed": "The 2,466 tag cases matched the reference. Simulated listings checked the six-candidate bound, four pages of 30, exact build suffix and selected history. Live release access remains open."
+    },
+    {
+      "id": "UPD-09",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm run checkout:smoke with local Git and the channel helper.",
+      "observed": "The simulated game offer remained visible with a TeleOS 2.2 requirement and a disabled Install action. The installed version 1 resumed and the library still opened it. An increased minimum prevented a simulated checkout activation."
+    },
+    {
+      "id": "UPD-10",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/repository-manager.test.cjs, tests/github.test.cjs and tests/repository.test.cjs.",
+      "observed": "A synthetic direct review was discarded when login changed, disappeared or was withdrawn while pending. Shop requests stayed unsigned. No account or external repository service was used in these tests."
+    },
+    {
+      "id": "UPD-12",
+      "status": "partial",
+      "method": "Apple M5. npm test with tests/system-child.test.cjs and tests/system-recovery.test.cjs.",
+      "observed": "An interrupted test installation kept build 1 before selection and build 2 after selection. A fresh review required confirmation, checked both images and then allowed a third build. Actual signed distribution and system restarts remain open."
+    }
+  ]
+}

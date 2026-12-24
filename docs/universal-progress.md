@@ -1,12 +1,12 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `45bc80e05baafa86ed15c543d32b40ce39a70143` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `61240186034f00c61ffc847191ef1f2f49e60561` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
-A separate [ARM64 Linux guest run](linux-arm64.md) produced 86 virtualized observations. On both X11 and nested Wayland, Orca announced Details, Gallery, the log link and the highlighted Close Game choice. The desktop accessibility tree reported focus in two documents during log review. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
+A separate [ARM64 Linux guest run](linux-arm64.md) produced 103 virtualized observations. On both X11 and nested Wayland, Orca announced Details, Gallery, the log link and the highlighted Close Game choice. The desktop accessibility tree reported focus in two documents during log review. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
 
-The [emulated Linux x64 runs](linux-x64.md) cover 79 requirements. In build 42 both desktop reports and the combined virtual controller, power and channels run completed under Rosetta for Linux. The translated checks and earlier QEMU runs cannot establish native performance or count toward native coverage.
+The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux columns combine results across builds. The eleven blocked rows concern hardware, OS integration and WebGL 2. None of the Linux results count as native verification.
 
 [Windows development checks](windows-checks.md) cover cross-built helpers and experiments under Wine on translated Linux. Neither Windows target has a native result.
 
@@ -81,6 +81,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 79 requirements. In build 42 b
 | [42 · 45bc80e](../parity/results/macos-arm64-45bc80e.json) | 10 | Home motion, status and focus, Settings, shortcuts and shop removal |
 | [42 · Linux ARM64 guest](../parity/results/linux-arm64-45bc80e.json) | 10 | Rendered Home and Settings, menu priority and shop selection in the guest |
 | [42 · Linux x64](../parity/results/linux-x64-45bc80e.json) | 10 | Home and Settings, input priority and simulated removal under Rosetta for Linux |
+| [43 · 6124018](../parity/results/macos-arm64-6124018.json) | 25 | Interrupted launches, controller polls, portable comparisons and authoring |
+| [43 · Linux ARM64 guest](../parity/results/linux-arm64-6124018.json) | 25 | Desktop flows, local projects, recorded reference cases and recovery in a guest |
+| [43 · Linux x64](../parity/results/linux-x64-6124018.json) | 25 | The same comparisons under Rosetta for Linux |
 
 ## Reproduce
 
@@ -114,7 +117,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 42 ran 857 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 43 ran 870 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -123,6 +126,16 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Interrupted launches and portable comparisons
+
+In build 43 the hidden console canceled two launches. Home and Back each destroyed the game view and left the first play unrecorded. Losing focus during a third launch kept the document suspended until Resume. After a local edit and fresh review, resuming the old document left the unread indicator in place.
+
+Separate tests held the browser reply open. Returning Home released the caller immediately. A simulated 30-second timeout prevented a late file guard from opening a game. Opening a second Developer Log link canceled the previous request. Its late error could no longer dismiss the new page.
+
+Each build 43 result file includes twelve observations from the official desktop report and thirteen from separate checks. Read the method on each row. The desktop report used synthetic inputs. It checked that a short tap reached one buffered poll while the live stick read 0.65. It checked neutral input after expanding the player count and a left stick inversion in an imported profile. A simulated game update showed its required version and left the original playable.
+
+The Mac checks ran the pinned Swift readers directly. The Linux guests ran the same generated inputs against the recorded results in Universal's `reference/mac/checks.json`. All three ran the offline test suite. The comparisons covered controller decisions, repository and version rules, 163 local manifests and 152 asset responses. The tests also exercised simulated approval, installation recovery and authoring in disposable folders. The helpers verified 79 pinned inputs locally. The starter and expanded builds contained 251 and 340 files including the notice index. A physical controller, real account access, signed software and a native Linux desktop remain separate checks.
 
 ## Home and Settings
 
@@ -168,7 +181,7 @@ The hidden desktop captured Home, games, panels and the Developer Log with its t
 
 In Universal, preview the steps with `npm run desktop:check -- --plan windows-arm64`. Substitute the target you intend to test. On the matching desktop use a clean checkout and follow Universal's `docs/targets.md`. Run with `--native` in place of `--plan`. Repeat with `--bundle official` for the reviewed game. Check the resulting local files in Platform using `python3 teleos.py results FILE`.
 
-On macOS ARM64 the starter produced 52 valid partial observations and the official selection produced 56. These runs used temporary storage. Neither command changes this inventory. Native Windows and Linux checks still need their own hardware.
+On macOS ARM64 the starter produced 64 valid partial observations and the official selection produced 68. These runs used temporary storage. Neither command changes this inventory. Native Windows and Linux checks still need their own hardware.
 
 Builds 32 and 33 used a separate export of the pinned Mac sources for these comparisons. Follow Universal’s `docs/resources.md` to stage those sources. Run the following commands on a Mac with Swift and a matching Node architecture. These checks compile the comparison code in disposable directories. They use synthetic data and never open a controller or a player library.
 
@@ -187,7 +200,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms in both samples. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms at normal motion and 16.7 ms at reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

@@ -151,3 +151,11 @@ The combined power, virtual controller and channels run reached public shops aft
 [Build 42](../parity/results/linux-x64-45bc80e.json) at `45bc80e05baafa86ed15c543d32b40ce39a70143` passed 857 unit tests, 50 installation checks and 16 Git checks in the translated Debian guest. The combined virtual controller, power and channels run reached shutdown in 76.2 seconds and the channels-only run in 54.3 seconds.
 
 The starter desktop check completed. The official game step exceeded its 60-second guard while the host was compiling Swift comparisons. A second boot repeated the desktop commands in reverse order, at the same revision, with unchanged limits. Both the 56- and 52-observation reports validated. WebGL 2 remains blocked on the virtual display.
+
+## Build 43
+
+[Build 43](../parity/results/linux-x64-6124018.json) at `61240186034f00c61ffc847191ef1f2f49e60561` passed 870 unit tests, 50 installation checks and 16 Git checks in the translated Debian guest. The two builds matched the file digests and notice indexes checked on the Mac. The guest created and validated a game, controller and shop and rejected attempts to create a second project at each path.
+
+The combined virtual controller, power and channel check exceeded its 90-second limit after reaching Public Shops in 77.9 seconds. The channels-only run reached shutdown at 72.8 seconds. The starter and official desktop reports validated with 64 and 68 observations. WebGL 2 remained blocked in both.
+
+A fresh guest repeated the combined check on the same revision with the original limit and no concurrent comparison run. It reached Public Shops in 66.6 seconds and shutdown in 78.3 seconds. The final report passed. These measurements apply to the translated test workload only.
