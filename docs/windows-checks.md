@@ -24,4 +24,12 @@ At `afb7886f964b34df19b523bde546f70be813314c` the longer Wine run completed all 
 
 At `667d6a33a21bb63b45a48f04d7f16487ca4e842a` a separate launcher experiment ran Electron 45.8.2 directly under Wine with the same disposable profile and sandbox settings and a longer observation window. The hidden diagnostic reached the host and exited successfully. The GPU process failed repeatedly and WebGL 2 was unavailable. The standard launcher still needs its own native check.
 
+### Payload and save diagnostics
+
+A follow-up in the QEMU guest used Windows x64 Python 3.13.12 and Node 24.24.0, Wine 10 and Electron 45.8.2. A separate harness allowed extra time for process startup. It used the normal isolated profiles, sandbox and in-app timeouts.
+
+- At `bcd090c69d8dd2ccc6088684d1ac479929dce635` the starter payload built in 24 seconds. In three separate processes Signal Bench wrote, read and reopened IndexedDB and DOM storage in a single temporary profile. The play check timed out waiting for the renderer to settle.
+- With the official resources at that same revision, the Linux kernel stopped the Windows Python process under memory pressure. It reported over 3 GiB of anonymous resident memory. The reader had requested the maximum allowed size for every file.
+- At `1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c` the reader requested each file's verified length and checked for growth with one more byte. The same official build completed in 36 seconds, beyond the regular launcher's 30-second build limit. The host answered both requests and denied geolocation and popups. The game timed out while loading for both storage and play. The play process never reported closure to the harness. We stopped the disposable guest after the outer play deadline. No Comet Run save result is available from this experiment.
+
 These diagnostics provide no native Windows observations. Repeat installation, interrupted update and recovery tests on NTFS. Exercise the chooser, focus changes, controller pairing, graphics, audio and a moved standalone preview on each desktop. Verify signing and removal before distribution.

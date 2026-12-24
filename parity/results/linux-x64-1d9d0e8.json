@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "CART-02",
+      "status": "emulated",
+      "method": "Debian 13.8 x64 userspace on Apple M5 under Rosetta for Linux, ARM64 guest kernel and Xvfb. Node 24.24.0, npm test.",
+      "observed": "Tests covered manifest and label bounds, accented and joined characters, inline display text and original digests. Non-display declarations and remote inputs kept their stricter syntax."
+    },
+    {
+      "id": "WEB-02",
+      "status": "emulated",
+      "method": "Debian 13.8 x64 userspace on Apple M5 under Rosetta for Linux, ARM64 guest kernel and Xvfb. Electron 45.8.2, desktop:check on the starter and official configurations.",
+      "observed": "A local game inserted its target after launch. A 4096-byte selector produced exactly one Manage controllers in TeleOS button. The source files survived removal."
+    },
+    {
+      "id": "PHOTO-03",
+      "status": "emulated",
+      "method": "Debian 13.8 x64 userspace on Apple M5 under Rosetta for Linux, ARM64 guest kernel and Xvfb. Node 24.24.0, npm test.",
+      "observed": "PNG metadata tests covered extended game titles, record sizes, offsets, copy lineage and invalid records. No physical display or camera was used."
+    }
+  ]
+}

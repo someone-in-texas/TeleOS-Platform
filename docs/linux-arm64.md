@@ -96,6 +96,25 @@ Use the Openbox session above with the official bundle, the theme and the channe
 3. In a fresh run, approve access once. Under **Add Game → Add Manually → From GitHub**, enter a sample address. The review explained use of the active login. Under **Manage Shops → Add Shop from GitHub**, the review specified a public repository. Both selected Cancel. Dismissing both left the call count at one.
 4. Check the saved preferences and console log for the fixture value and paths. Neither contained them. Inspect the exact command and environment separately in Universal’s `tests/github-cli.test.cjs`.
 
+## Build 35
+
+[Build 35](../parity/results/linux-arm64-1d9d0e8.json) at `1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c` passed 794 unit, 50 installation and 16 Git checks. The two desktop checks produced 36 and 38 observations. Both completed the local game check with a 4,096-byte controller panel selector. The renderer inserted a single button. The virtual controller, power and update checks ran with the optional resources. The physical device helper was compiled only.
+
+### Player and creator steps
+
+Use a new, unprivileged Universal checkout with its locked dependencies and no optional exports. On X11 with Openbox, run `npm run console`.
+
+1. Start Signal Bench and press Enter twice. At Pulse 2, press **Ctrl+Enter**. Home showed **Suspended**. Resume and press Enter once. The game reached Pulse 3. Quit and confirm.
+2. Follow the game authoring guide to create and check Harbor Lights in a new personal directory. Keep a digest of each file. Start the console again and choose **Add Game → Add Manually → Choose Local**.
+3. In the GTK chooser use **Ctrl+L** to type the path to the new game’s `cartridge.xml`. Activate **Open**. In this session the Open accelerator was **Alt+O**. The approval sheet opened with **Cancel** focused. Choose **Add to Library**.
+4. Verify that the new cover is selected, start the game and use an arrow key and Enter. The puzzle recorded one turn. After quitting, all project digests still matched. The worktree remained clean.
+
+### Desktop accessibility diagnostic
+
+On the X11 setup, an AT-SPI 2.56.2 listener saw the active frame but no named controls even with the session’s screen reader preference on. A separate experiment added Chromium’s `--force-renderer-accessibility` to the Electron launch. The listener then saw the new game’s name and player count, Play Game, the Home music setting and a selected photo with its capture time. Escape restored cover focus from each panel. This checks desktop events only. Spoken announcements still need review.
+
+Both **Shift+F10** and right-click opened the cover menu. Down and Enter opened Game Details. **Show in Folder** selected `cartridge.xml` in Thunar 4.20.2. **Ctrl+Shift+S** captured Home. In Gallery, **Show MyPhotos in file manager** opened the folder containing the PNG. The guest had no access to a personal desktop, library or display.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

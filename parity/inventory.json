@@ -148,7 +148,7 @@
           },
           "results": {
             "macos-arm64": "macos-arm64-79e9ec7.json",
-            "linux-arm64": "linux-arm64-a97aa75.json",
+            "linux-arm64": "linux-arm64-1d9d0e8.json",
             "linux-x64": "linux-x64-403883a.json"
           }
         },
@@ -282,7 +282,7 @@
           },
           "results": {
             "macos-arm64": "macos-arm64-a97aa75.json",
-            "linux-arm64": "linux-arm64-a97aa75.json",
+            "linux-arm64": "linux-arm64-1d9d0e8.json",
             "linux-x64": "linux-x64-b8db2a8.json"
           }
         },
@@ -1363,13 +1363,15 @@
             "mac": "inspected",
             "windows-x64": "untested",
             "windows-arm64": "untested",
-            "linux-x64": "untested",
-            "linux-arm64": "untested",
+            "linux-x64": "emulated",
+            "linux-arm64": "virtualized",
             "macos-x64": "untested",
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-403883a.json"
+            "macos-arm64": "macos-arm64-1d9d0e8.json",
+            "linux-arm64": "linux-arm64-1d9d0e8.json",
+            "linux-x64": "linux-x64-1d9d0e8.json"
           }
         },
         {
@@ -1580,9 +1582,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-b8db2a8.json",
-            "linux-arm64": "linux-arm64-b8db2a8.json",
-            "linux-x64": "linux-x64-403883a.json"
+            "macos-arm64": "macos-arm64-1d9d0e8.json",
+            "linux-arm64": "linux-arm64-1d9d0e8.json",
+            "linux-x64": "linux-x64-1d9d0e8.json"
           }
         },
         {
@@ -2000,13 +2002,15 @@
             "mac": "inspected",
             "windows-x64": "untested",
             "windows-arm64": "untested",
-            "linux-x64": "untested",
-            "linux-arm64": "untested",
+            "linux-x64": "emulated",
+            "linux-arm64": "virtualized",
             "macos-x64": "untested",
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-aa32d41.json"
+            "macos-arm64": "macos-arm64-1d9d0e8.json",
+            "linux-arm64": "linux-arm64-1d9d0e8.json",
+            "linux-x64": "linux-x64-1d9d0e8.json"
           }
         },
         {
@@ -2033,7 +2037,7 @@
           },
           "results": {
             "macos-arm64": "macos-arm64-aa32d41.json",
-            "linux-arm64": "linux-arm64-b8db2a8.json",
+            "linux-arm64": "linux-arm64-1d9d0e8.json",
             "linux-x64": "linux-x64-403883a.json"
           }
         },
@@ -2927,7 +2931,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-a925823.json",
+            "macos-arm64": "macos-arm64-1d9d0e8.json",
             "linux-arm64": "linux-arm64-a97aa75.json",
             "linux-x64": "linux-x64-a97aa75.json"
           }
@@ -2956,7 +2960,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-a925823.json",
+            "macos-arm64": "macos-arm64-1d9d0e8.json",
             "linux-arm64": "linux-arm64-a97aa75.json",
             "linux-x64": "linux-x64-a97aa75.json"
           }
@@ -3066,12 +3070,13 @@
             "windows-x64": "untested",
             "windows-arm64": "untested",
             "linux-x64": "untested",
-            "linux-arm64": "untested",
+            "linux-arm64": "virtualized",
             "macos-x64": "untested",
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-dcde8fe.json"
+            "macos-arm64": "macos-arm64-1d9d0e8.json",
+            "linux-arm64": "linux-arm64-1d9d0e8.json"
           }
         },
         {
@@ -3092,12 +3097,13 @@
             "windows-x64": "untested",
             "windows-arm64": "untested",
             "linux-x64": "untested",
-            "linux-arm64": "untested",
+            "linux-arm64": "virtualized",
             "macos-x64": "untested",
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-dcde8fe.json"
+            "macos-arm64": "macos-arm64-1d9d0e8.json",
+            "linux-arm64": "linux-arm64-1d9d0e8.json"
           }
         },
         {

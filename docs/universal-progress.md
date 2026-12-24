@@ -1,12 +1,12 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `667d6a33a21bb63b45a48f04d7f16487ca4e842a` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
-A separate [ARM64 Linux guest run](linux-arm64.md) produced 58 virtualized observations. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
+A separate [ARM64 Linux guest run](linux-arm64.md) produced 62 virtualized observations. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
 
-The [emulated Linux x64 runs](linux-x64.md) cover 56 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. Neither method counts toward native coverage.
+The [emulated Linux x64 runs](linux-x64.md) cover 58 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. In build 35 a separate combined check with controllers, power and channels timed out under Rosetta. Both desktop checks completed. Neither method counts toward native coverage.
 
 [Windows development checks](windows-checks.md) cover cross-built helpers and experiments under Wine on translated Linux. Neither Windows target has a native result.
 
@@ -57,6 +57,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 56 requirements. Three checks 
 | [33 · Linux ARM64 guest](../parity/results/linux-arm64-7766a49.json) | 2 | GTK game selection, file input and download protection on Linux |
 | [34 · 667d6a3](../parity/results/macos-arm64-667d6a3.json) | 7 | Opt-in GitHub checks, public and private installation fixtures and recovery |
 | [34 · Linux ARM64 guest](../parity/results/linux-arm64-667d6a3.json) | 7 | Desktop login confirmation, separate shop checks and direct replacements on ext4 |
+| [35 · 1d9d0e8](../parity/results/macos-arm64-1d9d0e8.json) | 7 | Independent setup, installed game text, photo metadata and bounded resource reads |
+| [35 · Linux ARM64 guest](../parity/results/linux-arm64-1d9d0e8.json) | 8 | Starter and creator walkthroughs, native file manager and AT-SPI diagnostics |
+| [35 · Linux x64](../parity/results/linux-x64-1d9d0e8.json) | 3 | Installed text, extended photo metadata and controller panel selection |
 
 ## Reproduce
 
@@ -89,7 +92,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 34 ran 787 tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 339 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 35 ran 794 tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -101,7 +104,7 @@ The hidden console used simulated responses to exercise Gallery review, four fea
 
 ## Compare captures and filters
 
-Follow the section “Compare the Gallery with Mac PhotoStore” in Universal’s `docs/console.md` to prepare the two reviewed Swift source files. On macOS with the developer tools, run `node tests/mac-photos.cjs`. The program builds only the pinned photo code and its test driver. It creates four opaque sRGB inputs and a disposable catalog. The two implementations agreed on all 69 photo IDs in each of six orders. The test also checked saved times, original images, nested copies and rejection of an invalid image.
+Follow the section “Compare the Gallery with Mac PhotoStore” in Universal’s `docs/console.md` to prepare the two reviewed Swift source files. On macOS with the developer tools, run `node tests/mac-photos.cjs`. The program builds only the pinned photo code and its test driver. It creates four opaque sRGB inputs and a disposable catalog. The two implementations agreed on all 69 photo IDs in each of six orders. The test also checked a title with combining accents and family emoji, saved times, original images, nested copies and rejection of an invalid image.
 
 The following errors are absolute differences per RGB channel on a 0–255 scale. Each filter used 1,028,802 pixels. The sample covers synthetic images on one Apple Silicon machine. Neon Glow and Instant had the largest differences. Test real display profiles and transparent pixels separately.
 
@@ -141,7 +144,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms normally and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms both normally and with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 
@@ -173,7 +176,7 @@ Build 24 interrupted a game update and a mapping update in separate Node process
 
 The standalone Swift and Universal command-line comparisons agreed on 11 shop summaries, 12 controller cases and 30 rejections. They accepted Unicode whitespace between hex pairs. Two extra inputs contained signed bytes. The pinned Swift reader accepted them. Universal keeps the documented requirement of exactly two hex digits per byte.
 
-The cartridge comparison in build 29 agreed on the fields of 36 accepted games and rejected the same 59 invalid packages. Universal rejected four more inputs with unknown tags, CDATA, nested markup or an oversized selector. These differences remain open. A separate asset comparison covered 152 requests. Project review now retains more image, audio and video formats without including hidden files or unrelated folders. The response type alone cannot establish playback.
+Build 35 compared 131 cartridge manifests. Both readers agreed on 55 sets of fields and rejected the same 71 invalid packages. The installed Universal reader now accepts simple inline labels, display CDATA, empty extension markers and a controller panel selector up to 4,096 bytes. The local game check mounted a single button at that limit. Mac accepted five more inputs with an attributed extension, attributed inline markup, nested configuration, CDATA in a version or a 4,097-byte selector. Universal still rejects these. Untrusted remote installation keeps its own limits. A separate asset comparison covered 152 requests. Project review now retains more image, audio and video formats without including hidden files or unrelated folders. The response type alone cannot establish playback.
 
 Build 26 stopped separate processes during the first installation of a game and a mapping. Both recovered from all four interruption points on macOS and in the ARM64 Linux guest. Settings → Updates → Review Interrupted Installation starts on Cancel. The review rejected edits, extra links, mismatched receipts and stale actions. Confirming the original files finished offline. Independent folder imports kept their original source and progress.
 
@@ -251,6 +254,8 @@ Both test consoles ran natively in disposable homes. The starter app verified 23
 The same Mac built Intel apps with `macos-x64` and no `--smoke`. All four repeated builds matched their respective app inventory digests. Intel execution, clean-machine tests and release verification remain open. See Universal’s `docs/previews.md`.
 
 ## Installation in development
+
+Build 35 also checked the player and creator commands from a new, independent Universal checkout. A developer created and validated a game in a path with spaces before installing any npm packages. With cached npm packages and Electron, `npm ci --ignore-scripts`, `npm run console:smoke` and `npm test` completed without the optional resource exports. The starter console left the project unchanged and created no interactive player profile. The player guide and agent instructions send game authors directly to the selected project.
 
 Universal’s `docs/installation.md` describes an offline developer check. Run `node --test "tests/system-*.test.cjs"` in Universal to repeat all 31 tests on a matching desktop. The checks passed with Node 22.12.0 and 24.24.0. The development image reader also detected edits to regular files, the inventory and the directory membership after an initial read. Disposable keys, archives and a substitute native policy exercised approval, preservation of the previous selection, verification failure and delayed restart. A fixed Node script held and released a synthetic library in a separate process. No package supplied executable code to the test.
 

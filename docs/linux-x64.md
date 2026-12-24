@@ -101,3 +101,9 @@ A separate earlier run used runtime commit `085276e`. Both games played the gene
 [Build 31](../parity/results/linux-x64-b8db2a8.json) at `b8db2a8540ca2d703f61635f469c5ce2607f16c3` used the translated amd64 desktop from build 29. It ran all 753 unit, 48 installation and 16 Git checks. Both SDL helpers compiled. Only the virtual one ran. The console completed with virtual controllers, power and channels, then with desktop input and channels.
 
 Both desktop reports validated. The starter produced 35 emulated observations and the official selection produced 37. Each separately reported WEB-09 blocked. The MP4 checks succeeded, including three seeks. The guest had no usable WebGL 2 context. Chromium also logged a GPU process exit with code 5 during the starter console check. The guest completed with status zero. The kernel logged two virtio-fs request failures while shutting down after that status. The driver and physical graphics checks remain open.
+
+## Build 35
+
+[Build 35](../parity/results/linux-x64-1d9d0e8.json) at `1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c` ran the same translated checks on an ARM64 guest kernel. All 794 unit, 50 installation and 16 Git checks passed. Both SDL helpers compiled. The virtual gamepads exercised input, rumble and reconnection. No physical device was involved.
+
+The combined check with virtual controllers, power and channels timed out at the 90-second limit. Its failure made the overall run exit with status 1. The separate check with the official bundle, theme, Orbit Arcade and channels completed. The two independent desktop checks also completed, yielding valid reports with 36 and 38 observations including a separate WEB-09 block in each. These observations cover the tested game and photo readers and the local controller panel. They give no credit for the timed-out check.

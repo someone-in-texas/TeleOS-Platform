@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "CART-02",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned Swift reader. node tests/mac-cartridges.cjs and npm test",
+      "observed": "Fields matched for 55 accepted games, including extended titles, display CDATA and simple inline labels. Both rejected 71 invalid packages. Universal declined five further inputs accepted by Mac."
+    },
+    {
+      "id": "WEB-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64",
+      "observed": "A local game added a target after launch. The 4096-byte selector mounted one Manage controllers in TeleOS button. Forgetting the game preserved the original manifest and page."
+    },
+    {
+      "id": "PHOTO-03",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, Swift PhotoStore and ImageIO. node tests/mac-photos.cjs and npm test",
+      "observed": "Four opaque fixtures and their derivatives yielded the same 69 photo IDs in six orders, including a game title with extended characters. Saved times and copy relationships survived. Filter pixels still varied."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "partial",
+      "method": "Apple M5, npm run build -- all and npm run build -- all --bundle official --theme --orbit. Compared the six file maps.",
+      "observed": "All six optional examples matched on 340 file digests per target. The official plan retained four resources and a separate Orbit example. The starter builds ran without those inputs. This compares payloads only."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "partial",
+      "method": "Apple M5. npm test, npm run build -- all and a fresh single-repository checkout with a disposable player folder.",
+      "observed": "Built starter payloads for all targets. A second checkout created and checked a personal project independently and completed console smoke without creating an interactive library or tracking generated output. Linked installation remains open."
+    },
+    {
+      "id": "AGENT-01",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. Fresh Universal clone, cached npm ci --ignore-scripts, npm run console:smoke and npm test.",
+      "observed": "Starter console and all 794 tests completed without another repository or optional exports. Tracked files were clean and no interactive profile was created. This exercised a development preview only."
+    },
+    {
+      "id": "AGENT-02",
+      "status": "partial",
+      "method": "Apple M5. node tools/create.cjs game and node tools/project.cjs --check game before dependency installation. Repeated the check after console smoke.",
+      "observed": "A new game in a path with spaces validated from a clean checkout. It remained byte-identical through console startup and 794 tests. No publication, player data or existing project was involved."
+    }
+  ]
+}

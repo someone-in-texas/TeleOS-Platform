@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "1d9d0e8bd0ae18415911a5a7781e04dcc4c6453c",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization, Xvfb. Openbox and AT-SPI. Compared the stock launcher with a separate renderer accessibility diagnostic in docs/linux-arm64.md.",
+      "observed": "The stock launcher exposed the window frame only. With Chromium accessibility forced, focus went from a named new game to Play Game, Home music and the selected photo, returning to the game on Escape. Speech output remains untested."
+    },
+    {
+      "id": "HOME-10",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization, Xvfb. Openbox, Thunar and the same AT-SPI diagnostic. Used the visible keyboard and pointer menus.",
+      "observed": "Shift+F10 and right click exposed Game Details, Developer Log and Mark as Unread. Choosing details showed Play Game, Developer Log and Play Stats. Show in Folder selected cartridge.xml in Thunar."
+    },
+    {
+      "id": "CART-02",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization, Xvfb. Node 24.24.0, npm test.",
+      "observed": "Tests covered manifest and label bounds, accented and joined characters, inline display text and original digests. Non-display declarations and remote inputs kept their stricter syntax."
+    },
+    {
+      "id": "WEB-02",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization, Xvfb. Electron 45.8.2, desktop:check on the starter and official configurations.",
+      "observed": "A local game inserted its target after launch. A 4096-byte selector produced exactly one Manage controllers in TeleOS button. The source files survived removal."
+    },
+    {
+      "id": "PHOTO-03",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization, Xvfb. Node 24.24.0, npm test.",
+      "observed": "PNG metadata tests covered extended game titles, record sizes, offsets, copy lineage and invalid records. No physical display or camera was used."
+    },
+    {
+      "id": "PHOTO-04",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization, Xvfb. Openbox and Thunar with AT-SPI. Captured Home, opened Gallery and used its folder button.",
+      "observed": "The newest Home image was selected. AT-SPI exposed a photo name with source and saved time. The folder action showed MyPhotos containing the PNG. No physical display was involved."
+    },
+    {
+      "id": "AGENT-01",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization, Xvfb. Openbox, npm run console, no optional exports. See the build 35 player steps in docs/linux-arm64.md.",
+      "observed": "Signal Bench reached Pulse 2. Home marked it suspended. After Resume it reached Pulse 3. No contributor override or another checkout was needed."
+    },
+    {
+      "id": "AGENT-02",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization, Xvfb. Openbox and GTK. Created and checked a personal game following the build 35 creator steps in docs/linux-arm64.md.",
+      "observed": "Harbor Lights appeared in review with Cancel selected. Explicit addition showed the new cover. Keyboard input advanced the first round to one turn. Project bytes and tracked files were unchanged after quit."
+    }
+  ]
+}
