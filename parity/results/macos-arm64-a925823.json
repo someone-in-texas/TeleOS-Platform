@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "a925823af0be4667c9bb98999c15205daa4a9575",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "BUILD-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. python3 -I tools/mac_preview.py macos-arm64 --directory RUNTIME_ZIPS --bundle official --theme --smoke",
+      "observed": "A newly assembled development app verified 312 resource files and the approved production selection. The official manifest digest matched the earlier stage. The hidden console opened Comet Run, both controller profiles and the reviewed Gallery. The optional shop was absent."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. python3 -I tools/mac_preview.py macos-arm64 --directory RUNTIME_ZIPS --smoke and python3 -I tools/mac_preview.py macos-arm64 --directory RUNTIME_ZIPS --bundle official --theme --smoke",
+      "observed": "Both Mac development apps opened disposable homes and left their sealed inventories unchanged. No personal project directories or checkout paths appeared in the checked payloads. A second build repeated each inventory digest. Native Intel execution remains open."
+    },
+    {
+      "id": "BUILD-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. python3 -I tools/mac_preview.py macos-arm64 --directory RUNTIME_ZIPS --smoke and python3 -I tools/mac_preview.py macos-arm64 --directory RUNTIME_ZIPS --bundle official --theme --smoke",
+      "observed": "The local builder verified the ad hoc app, nested code and disabled contributor default before launch and after exit. Strict verification rejected a disposable copy after a notice changed, then accepted it after the original bytes were restored. No installation, replacement or publisher identity was tested. The unsigned preview still has a failed seal check."
+    }
+  ]
+}
