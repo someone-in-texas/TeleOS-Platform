@@ -1,8 +1,8 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `8fbc576d786f88a7244048c52c2e03bc2f3e5060` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `a8b35a539690bb78423c6ea949456c5de3788a26` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
-The [first 60 observations](../parity/results/macos-arm64-1f90a2e.json), [23 at build 4](../parity/results/macos-arm64-d770832.json), [13 at build 5](../parity/results/macos-arm64-8adcf6c.json) and [four at build 6](../parity/results/macos-arm64-8fbc576.json) cover 97 distinct requirements. Build 4 revisited HOME-03 and SHOP-15. Build 5 revisited STAT-03. Only the voluntary macOS ARM64 development column changed. It has 96 partial results and one failed signature check. No row has a parity pass. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
+The [first 60 observations](../parity/results/macos-arm64-1f90a2e.json), [23 at build 4](../parity/results/macos-arm64-d770832.json), [13 at build 5](../parity/results/macos-arm64-8adcf6c.json), [four at build 6](../parity/results/macos-arm64-8fbc576.json) and [five at build 7](../parity/results/macos-arm64-a8b35a5.json) cover 101 distinct requirements. Build 4 revisited HOME-03 and SHOP-15. Build 5 revisited STAT-03. Build 7 revisited SHOP-03. Only the voluntary macOS ARM64 development column changed. It has 100 partial results and one failed signature check. No row has a parity pass. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
 ## Reproduce
 
@@ -22,7 +22,9 @@ npm run console:smoke -- macos-arm64
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64
 ```
 
-Build 6 ran 374 tests without failures or skips. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 265 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 7 ran 415 tests without failures or skips. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 279 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+
+The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes across multiple public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
 
 ## Standalone preview checks
 

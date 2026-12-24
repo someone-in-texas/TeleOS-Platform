@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "a8b35a539690bb78423c6ea949456c5de3788a26",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "Local shop media decoded and a simulated public listing showed a 160-pixel cover, a 320-pixel still and the plain text from a log containing an inert script. The shelf read no game page. A failed refresh retained the checked preview. The full format limits and live providers still need comparison."
+    },
+    {
+      "id": "SHOP-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "The checked Gallery seed rejected a copied trust identity. A simulated newer public catalog replaced the view, a failed check preserved it and a second reader reopened it from the disposable cache. Anonymous transport, damaged records and two historical seeds also had isolated tests. Live catalog upgrades and reference comparisons remain open."
+    },
+    {
+      "id": "SHOP-16",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --virtual-controllers BUILD_ID macos-arm64",
+      "observed": "A synthetic five-game shelf required a separate opt-in. After the Home delay, the console made one catalog check and requested declarations and covers for the first four games only. Details waited for action. Changing the source list paused the schedule. More than one online shop, real network timing and the reference host remain untested."
+    },
+    {
+      "id": "UPD-05",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, npm test including tests/update-history.test.cjs and tests/update.test.cjs.",
+      "observed": "In-memory first-parent responses exercised exact final trailers, all-quiet and mixed chains, gaps, loops, cancellation and the four-page limit. The last regular reminder stayed distinct from the newer review tip. Universal has no live console update channel. No installed host update or Mac comparison ran."
+    },
+    {
+      "id": "UPD-07",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, npm test including tests/releases.test.cjs, tests/github.test.cjs and tests/shop-preview.test.cjs.",
+      "observed": "Synthetic public metadata exercised stable eligibility, bounded pages, six names, annotation depth and exact tags including build suffixes. A moved tag failed the final check. The preview and offer checks did not activate an update. Live release changes, rollback and the Mac comparison remain open."
+    }
+  ]
+}
