@@ -41,6 +41,26 @@ The first attempt to check both [standalone previews](universal-progress.md#stan
 
 A separate Wayland check used Weston with its headless backend and software rendering. The X display was unset for Electron. The probe and Signal Bench passed. The hidden console check failed when the 1152 × 685 Home image did not match the 1152 × 648 Developer Log image. The compositor had no input seat. This failure is separate from the X11 results above.
 
+## Build 31
+
+[Build 31](../parity/results/linux-arm64-b8db2a8.json) at `b8db2a8540ca2d703f61635f469c5ce2607f16c3` completed the 753 unit, 48 installation and 16 Git checks. The expanded starter report returned 35 virtualized observations and the official selection returned 37. Each also returned one blocked graphics check. The MP4 checks passed. WebGL 2 was unavailable. The hidden views now exclude the native frame and check their viewport against the content size.
+
+### Visible console
+
+The following experiments used 10 GiB guests with synthetic keyboard input. Openbox managed a 1600 × 1000 X11 desktop. A separate session used Weston 14.0.2 with software rendering and a 1536 × 864 output nested inside Xvfb. Electron connected directly to Wayland in that session with the X display unset. PulseAudio 17.0 had one virtual stereo output. No host display, audio input, folders or controllers were connected to either guest.
+
+Start the reviewed selection with `npm run console -- --bundle official --theme` on an isolated test desktop. Use a fresh development checkout. This command keeps test state between launches.
+
+1. Launch Comet Run. On X11 begin First Light with a synthetic pilot. Take a photo with Ctrl+Shift+S. Minimize with Ctrl+M during the flight. Reactivate the window. Home should show the suspended game. Ctrl+Return should return to the same flight.
+2. Enter full screen with F11, then open Home with Ctrl+H. Take another photo and leave full screen. Use Ctrl+Q. On X11 press Return on Cancel, resume and verify the in-progress course. Go back to Home, quit again, choose Close Game & Quit, then relaunch. Press V to inspect both photos. On Wayland the game photo was taken on the title screen and Home was opened before entering full screen.
+3. On X11 resize the window, close it and relaunch. Check the restored geometry.
+
+On X11, one second of 48 kHz signed 16-bit stereo at each step yielded an RMS amplitude of 2356.7 in flight, zero while minimized, 520.8 at Home after reactivation and 2533.7 after resume. These are raw sample units at the virtual sink. No listening test ran. Cancel preserved the flight. Both the original 1408 × 819 window and a custom 1000 × 610 window survived relaunch.
+
+The reopened grid on each desktop showed both images, newest first. PNG metadata attributed the game to Comet Run 4.0.1 and the shelf to TeleOS Home. X11 captured the game at 1408 × 792 and Home at 1600 × 973. The window manager reported 1600 × 1000 in full screen, leaving a **27-pixel discrepancy**. HOST-03 stays blocked here. Wayland captured the game at 1304 × 734 and Home at the full 1536 × 864.
+
+Earlier trials found a stale game view and lost keyboard focus on X11 restore, a window that grew by one menu bar per launch and a Wayland receipt that suspended play. The corrected X11 window retained focus on an unrelated active window in a separate background restore test. Wayland now presents notices inside the window, away from a moving pointer. Check touch, simultaneous clicks, native menus and real display changes separately.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

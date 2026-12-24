@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "b8db2a8540ca2d703f61635f469c5ce2607f16c3",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "At 850 × 510, 910 × 940, 1530 × 590 and 1152 × 648, the Home viewport matched the content size to one pixel. The scaled cover, focus outline and shortcuts fit. Physical displays and side-by-side appearance remain open."
+    },
+    {
+      "id": "HOST-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "The hidden window excluded native decoration. Metal passed the shader pixel comparison, resize and emulated 2x exercise. Physical screen changes, controller delay, audio routing and visible pacing remain open."
+    },
+    {
+      "id": "PHOTO-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "An interrupted Home capture left the album empty. A saved image showed a scaled receipt with a nonempty thumbnail and status text. It cleared after display. File sheets and display transitions blocked capture. Check pointer pass-through and audible output on a desktop."
+    },
+    {
+      "id": "PAD-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "With virtual controllers the excluded second player saw the hint. Home selected that seat, stopped the pending motor output and suspended play. Resume reused the same game instance. Radio devices, physical haptics and assistive announcements remain open."
+    },
+    {
+      "id": "WEB-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and npm run play:smoke -- --bundle official macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "The two traces for Signal Bench and Comet Run matched the separate WebKit harness. The replacement panel kept one manage action and the calibration control. A malformed selector did not remove the original controls. The installed Mac application was not exercised."
+    },
+    {
+      "id": "WEB-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64 and node tests/webkit.cjs --bundle official and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The bridge digests for restricted controls, download links, disabled property restoration and full-screen events matched detached WebKit. The console sent a simulated transition to a suspended game. Check native OS transitions separately."
+    },
+    {
+      "id": "WEB-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "Metal returned expected WebGL 2 pixels. The generated MP4 passed three seeks. All 30 offscreen intervals were at most 16.8 ms, with median 16.7 ms. The emulated 2x resize and audio gesture ran. Check actual DPI changes, display timing and speaker output separately."
+    }
+  ]
+}

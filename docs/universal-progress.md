@@ -1,12 +1,12 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `a97aa7552820983c6e164d7b22f0ebc56cbc09b0` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `b8db2a8540ca2d703f61635f469c5ce2607f16c3` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
-A separate [ARM64 Linux guest run](linux-arm64.md) produced 38 virtualized observations. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
+A separate [ARM64 Linux guest run](linux-arm64.md) produced 54 virtualized observations. Both X11 and Wayland ran the visible console. An X11 full-screen size discrepancy remains recorded under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
 
-The [emulated Linux x64 runs](linux-x64.md) cover 39 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. Neither method counts toward native coverage.
+The [emulated Linux x64 runs](linux-x64.md) cover 56 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. Neither method counts toward native coverage.
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
@@ -46,6 +46,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 39 requirements. Three checks 
 | [30 · a97aa75](../parity/results/macos-arm64-a97aa75.json) | 6 | Game actions and history, MP4 seeking, renderer cleanup and Git |
 | [30 · Linux ARM64 guest](../parity/results/linux-arm64-a97aa75.json) | 20 | Both desktop reports, library behavior, Git and relocated previews |
 | [30 · Linux x64](../parity/results/linux-x64-a97aa75.json) | 3 | Both relocated previews under Rosetta for Linux |
+| [31 · b8db2a8](../parity/results/macos-arm64-b8db2a8.json) | 7 | Desktop reports, viewport sizes and WebKit comparison |
+| [31 · Linux ARM64 guest](../parity/results/linux-arm64-b8db2a8.json) | 24 | X11 and Wayland, stored captures and a full-screen height discrepancy |
+| [31 · Linux x64](../parity/results/linux-x64-b8db2a8.json) | 19 | Expanded reports, controller hints and blocked graphics under Rosetta |
 
 ## Reproduce
 
@@ -78,7 +81,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 30 ran 744 tests without failures or skips. The separate native installation and exchange suite ran 48 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 337 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 31 ran 753 tests without failures or skips. The separate native installation and exchange suite ran 48 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 338 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -111,11 +114,11 @@ The hidden desktop captured Home, games, panels and the Developer Log with its t
 
 In Universal, preview the steps with `npm run desktop:check -- --plan windows-arm64`. Substitute the target you intend to test. On the matching desktop use a clean checkout and follow Universal's `docs/targets.md`. Run with `--native` in place of `--plan`. Repeat with `--bundle official` for the reviewed game. Check the resulting local files in Platform using `python3 teleos.py results FILE`.
 
-On macOS ARM64 the starter produced 11 valid partial observations and the official selection produced 13. These runs used temporary storage. Neither command changes this inventory. Native Windows and Linux checks still need their own hardware.
+On macOS ARM64 the starter produced 36 valid partial observations and the official selection produced 38. These runs used temporary storage. Neither command changes this inventory. Native Windows and Linux checks still need their own hardware.
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms normally and 16.8 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms normally and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

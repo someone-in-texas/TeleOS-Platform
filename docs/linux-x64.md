@@ -95,3 +95,9 @@ The first desktop sequence completed the starter report. During the official sel
 Both [Linux x64 previews](../parity/results/linux-x64-a97aa75.json) from `a97aa7552820983c6e164d7b22f0ebc56cbc09b0` completed the [standalone checks](universal-progress.md#standalone-preview-checks) under Rosetta for Linux in a 10 GiB guest. The host supplied the original gzip archives and inventory digests. Each package ran in a new, moved folder with Unicode and spaces in the name. The checker confirmed cleanup, detected an extra file and reverified the original after its removal. Neither preview carries a publisher signature.
 
 A separate earlier run used runtime commit `085276e`. Both games played the generated MP4 in sequence and sought to three measured color positions. Separate copies deliberately failed a video assertion and stopped while an additional game was open. Both returned status 1 without a signal. The earlier shutdown trap did not recur in these runs. Keep real Linux graphics, sound, recording reliability and abnormal shutdown on the hardware test list.
+
+## Build 31
+
+[Build 31](../parity/results/linux-x64-b8db2a8.json) at `b8db2a8540ca2d703f61635f469c5ce2607f16c3` used the translated amd64 desktop from build 29. It ran all 753 unit, 48 installation and 16 Git checks. Both SDL helpers compiled. Only the virtual one ran. The console completed with virtual controllers, power and channels, then with desktop input and channels.
+
+Both desktop reports validated. The starter produced 35 emulated observations and the official selection produced 37. Each separately reported WEB-09 blocked. The MP4 checks succeeded, including three seeks. The guest had no usable WebGL 2 context. Chromium also logged a GPU process exit with code 5 during the starter console check. The guest completed with status zero. The kernel logged two virtio-fs request failures while shutting down after that status. The driver and physical graphics checks remain open.

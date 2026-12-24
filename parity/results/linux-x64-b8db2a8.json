@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "b8db2a8540ca2d703f61635f469c5ce2607f16c3",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-02",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The test reached Add Game at the end of a long shelf, moved down to Controllers and returned to the first cover. Check physical pad navigation separately."
+    },
+    {
+      "id": "HOME-06",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Synthetic wheel input on two dominant axes moved focus between the last game and Add Game. Check dwell and momentum with real devices."
+    },
+    {
+      "id": "HOME-10",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The library action sheet focused Play and showed the last play date and Go To hint. The log opened from the sheet. Check refresh with real folder changes separately."
+    },
+    {
+      "id": "HOME-11",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A long details page scrolled both ways. Removing an external reference preserved the file. Adding it back restored the test score with the updated content. File manager responses were simulated."
+    },
+    {
+      "id": "HOME-13",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Add Manually led to a simulated file choice and a separate folder selection. Review opened on Cancel and a changed project required another decision. Real desktop pickers remain open."
+    },
+    {
+      "id": "HOST-01",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The interactive view fixture reported 640 by 360 CSS pixels at 1.5x on its first script. TV scaling changed without replacing a game. Test physical displays and native frames separately."
+    },
+    {
+      "id": "HOST-02",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Simulated full-screen changes dismissed Power and prevented capture. The suspended game received the transition, full-screen and windowed states. Native window manager behavior remains open."
+    },
+    {
+      "id": "HOST-03",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A simulated display change interrupted a file choice. The same document and its viewport were checked. The hidden window moved into the simulated work area. Physical hot unplug, sound routing and latency remain open."
+    },
+    {
+      "id": "HOST-05",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Power ignored an open panel and file sheet. A pointer opened the prompt with Cancel selected. A keyboard confirmation sent game close before pagehide. No system shutdown or hardware command ran."
+    },
+    {
+      "id": "HOST-07",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Simulated charge readings showed amber at 15 percent, a red warning at 14 and a reset on external power. The system battery reader was off."
+    },
+    {
+      "id": "PAD-09",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. npm run console:smoke -- --bundle official --theme --orbit --virtual-controllers VIRTUAL_ID --power POWER_ID --channels CHANNEL_ID linux-x64",
+      "observed": "A virtual second player outside a one-player session saw the hint. Home suspended the game and selected the matching seat. Return restored the same game. No physical controller or Bluetooth was involved."
+    },
+    {
+      "id": "CART-01",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Two personal projects were offered for review. A selection launched and its files remained after removal. A separate folder choice opened a list of candidates. Check source precedence and links separately."
+    },
+    {
+      "id": "WEB-06",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Two bridge traces verified full-screen events, restricted controls, download links and restoration of disabled state. Hidden window checks used simulated display transitions."
+    },
+    {
+      "id": "WEB-09",
+      "status": "blocked",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Probe WebGL 2 unavailable. Game shader unavailable. Reported backend unavailable. MP4 pixels verified after three seeks. The audio gesture, resize and emulated 2x checks ran. Offscreen median 16.7 ms, p95 16.8 ms, maximum 16.8 ms, 0 of 30 intervals over 34 ms. Visible pacing, hardware acceleration and audible output require separate checks. Chromium also logged a GPU process exit with code 5 during the separate starter console test."
+    },
+    {
+      "id": "LOG-02",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The reader loaded source HTML and a mounted asset on first open and reload. A second matching bundle selected the compiled log. The game received 404 responses for reader-only files. Check visible link handling separately."
+    },
+    {
+      "id": "STAT-01",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "A launch that lost focus stayed unplayed. A sheet interrupted the foreground counter without adding time and the game later resumed. Check long sessions and sleep separately."
+    },
+    {
+      "id": "STAT-02",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The synthetic timeline split twenty minutes evenly across two local dates ending on leap day. Rankings retained a removed title. Time zone changes remain open."
+    },
+    {
+      "id": "PHOTO-02",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "An interrupted Home capture left the album empty. A saved image produced a bounded thumbnail and an accessible receipt that cleared on dismissal. File sheets and display transitions blocked capture. Check physical pointer input and audio separately."
+    },
+    {
+      "id": "PHOTO-05",
+      "status": "emulated",
+      "method": "Debian 13.8 amd64 user space, Rosetta for Linux, ARM64 kernel, Apple M5, Apple Virtualization, ext4, Xvfb and no GPU. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The gallery displayed eight filter previews. The test compared the original and saved a Twilight copy with its original ID. Compare colors with the reference host."
+    }
+  ]
+}
