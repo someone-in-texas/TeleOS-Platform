@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "fd63dafd431b63375fd952dd6fcff1df544c6b7d",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-11",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64",
+      "observed": "Details removed an approved personal reference after a fresh launch and close. Both discovered projects remained on disk and could be reviewed again. The earlier external game retained its save. Native file manager handoff was simulated."
+    },
+    {
+      "id": "HOME-13",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "The hidden desktop used a substitute picker to find a collection, select one game and review just its contents. Desktop focus and Cancel were checked. A raw path stayed outside the Home presentation. Native selectors on the three desktops remain unverified."
+    },
+    {
+      "id": "CART-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "Refresh listed two new games in MyCartridges. Neither appeared on the playable shelf before review. Cancel left the first game unavailable. The second launched with its own ID. Node tests covered direct manifests, folder order, hidden folders, duplicate IDs and reopening. The host only checks its own library and player-selected projects."
+    },
+    {
+      "id": "CART-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "Explicit refresh discovered a new folder. In another game an entry edit required a fresh review. Resuming the older page preserved its unread indicator. Closing and reopening displayed the edited page with the previous score."
+    },
+    {
+      "id": "SHOP-07",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A public shop displayed folder install review for a game and controller. A trusted game offered controller confirmation after the source check. The folder controller had no individual pad approval. Public responses and devices were simulated."
+    },
+    {
+      "id": "SHOP-11",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A synthetic public folder game required an unchecked desktop decision before trust. Trust shortened the game confirmation. A controller still required separate desktop consent. Live public transport and gated offers remain open."
+    },
+    {
+      "id": "SHOP-13",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A virtual controller canceled a trusted folder game and then accepted a new confirmation. The installed title opened independently. Physical inputs and full-screen hardware transitions remain unverified."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A shop folder came from its reviewed catalog revision. The hidden console copied the selected game and its notice, imported only Controller.xml for the mapping and launched the game independently. The synthetic upstream stayed separate. Real public transfers and interrupted filesystem recovery need further trials."
+    }
+  ]
+}
