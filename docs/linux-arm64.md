@@ -195,6 +195,12 @@ The shortcut editor identified a conflict with Home and reserved Ctrl+Q for Quit
 
 The guest checked the offline inputs, created a game, controller and shop in a disposable workspace and refused a second creation at each path. The payloads matched the same revision built on Apple Silicon. The [development checkpoint](universal-progress.md) separates the desktop checks from the portable tests and the direct Swift comparisons. The 103 virtualized results accumulated across builds leave eleven requirements blocked. All 114 still need native verification.
 
+## Build 44
+
+[Build 44](../parity/results/linux-arm64-bf15e1b.json) at `bf15e1b02337378bc73f73826e0de1ecf050b64b` passed 874 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop reports contained 64 and 68 observations. Both marked WebGL 2 blocked on the virtual display. The two builds matched the application files and notice indexes checked on Apple Silicon.
+
+Chromium opened a game with a percent sign in its entry name. The guest read distinct files for a space and the literal characters `%20`. See the [reader comparisons](universal-progress.md#literal-filenames-and-release-metadata). The combined virtual controller, power and channel check reached shutdown in 74.6 seconds. A second run with channels alone reached shutdown in 27.9 seconds.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

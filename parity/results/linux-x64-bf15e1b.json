@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "bf15e1b02337378bc73f73826e0de1ecf050b64b",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "CART-02",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "All 167 synthetic packages matched the Mac fields and acceptance decisions. Both readers accepted 83 games and rejected 84 invalid packages."
+    },
+    {
+      "id": "CART-03",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. npm test with tests/project.test.cjs and tests/cartridge.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The readers accepted local paths with literal percent signs. A game entry named %20.html and a log named 100%.html opened under an offline declaration. An HTTPS declaration still required separate approval."
+    },
+    {
+      "id": "CART-04",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. npm test with tests/project.test.cjs and tests/cartridge.test.cjs.",
+      "observed": "A literal percent sign stayed in the project filename. Encoded separators, control characters and a double-encoded slash were refused. The same local example remained ineligible for a shop listing and public export."
+    },
+    {
+      "id": "CART-05",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. The hidden Chromium test ran src/checks/source-log.cjs. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The page path was /%2520.html. Fetching /A%20B.txt returned the file with a space. Fetching /A%2520B.txt returned the file with a literal percent sequence. All 152 recorded response comparisons matched."
+    },
+    {
+      "id": "LOG-02",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Also exercised the literal import and preview names in tests/cartridge.test.cjs.",
+      "observed": "The reader loaded source HTML and a mounted asset on first open and reload. A second matching bundle selected the compiled log. The game received 404 responses for reader-only files. Check visible link handling separately. The compiled and source presentations both used /100%25.html. The synthetic import selected a compiled file with a literal %20 in the name and the space spelling returned 404."
+    },
+    {
+      "id": "UPD-06",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs and tests/project.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "Compared ID, title, version, minimum, policy, network mode, digest and upstream URL. Both implementations accepted 560 synthetic declarations and rejected 3,274. The offline and HTTPS cases with %20.html now agree."
+    },
+    {
+      "id": "UPD-09",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The simulated game offer remained visible with a TeleOS 2.2 requirement and a disabled Install action. The installed version 1 resumed and the library still opened it. The recorded comparison covered 3,834 release declarations with default, valid, invalid and repeated fields."
+    }
+  ]
+}

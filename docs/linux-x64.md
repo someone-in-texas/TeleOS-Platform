@@ -159,3 +159,11 @@ The starter desktop check completed. The official game step exceeded its 60-seco
 The combined virtual controller, power and channel check exceeded its 90-second limit after reaching Public Shops in 77.9 seconds. The channels-only run reached shutdown at 72.8 seconds. The starter and official desktop reports validated with 64 and 68 observations. WebGL 2 remained blocked in both.
 
 A fresh guest repeated the combined check on the same revision with the original limit and no concurrent comparison run. It reached Public Shops in 66.6 seconds and shutdown in 78.3 seconds. The final report passed. These measurements apply to the translated test workload only.
+
+## Build 44
+
+[Build 44](../parity/results/linux-x64-bf15e1b.json) at `bf15e1b02337378bc73f73826e0de1ecf050b64b` passed 874 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop reports contained 64 and 68 observations. Both marked WebGL 2 blocked on the virtual display. The two builds matched the application files and notice indexes checked on Apple Silicon.
+
+The translated guest ran the official desktop check before the starter. Chromium distinguished a filename containing `%20` from one containing a space. Both the source and compiled log opened and reloaded with a literal percent sign in the path.
+
+A separate timing experiment instrumented a disposable copy to count controller and game update checks. The channels-only run logged a graphics process exit and reached Public Shops at 78.4 seconds. It exceeded the existing 90-second guard. The instrumented run provided no desktop result.
