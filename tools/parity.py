@@ -15,8 +15,11 @@ DASHBOARD = ROOT / "parity/README.md"
 RESULTS = ROOT / "parity/results"
 TARGETS = ["mac", "windows-x64", "windows-arm64", "linux-x64", "linux-arm64",
            "macos-x64", "macos-arm64"]
-STATES = {"inspected": "S", "untested": "–", "blocked": "B", "automated": "A",
+STATES = {"inspected": "S", "untested": "–", "blocked": "B", "partial": "P", "automated": "A",
           "manual": "M", "failed": "F"}
+CONFIRMED = {"manual", "automated"}
+MEASURED = CONFIRMED | {"partial"}
+NATIVE_CLAIMS = MEASURED | {"failed"}
 CLASSES = {"identical", "equivalent", "hardware", "decision"}
 
 
@@ -59,9 +62,9 @@ def items(data=None, *, evidence=None):
     reports = {}
     for item in rows:
         for target, state in item["status"].items():
-            if state in ("manual", "automated", "failed") or target in item.get("results", {}):
+            if state in NATIVE_CLAIMS or target in item.get("results", {}):
                 revision = check_claim(item, target, state, seen, reports)
-                if evidence is not None and state in ("manual", "automated"):
+                if evidence is not None and state in CONFIRMED:
                     evidence[target, item["id"]] = revision
         yield item
 
@@ -80,7 +83,7 @@ def evidence_file(name, allowed, reports):
 def check_claim(item, target, state, allowed, reports):
     data = evidence_file(item.get("results", {}).get(target), allowed, reports)
     require(data["target"] == target and
-            (state not in ("manual", "automated", "failed") or data["execution"] == "native") and
+            (state not in NATIVE_CLAIMS or data["execution"] == "native") and
             any(o["id"] == item["id"] and o["status"] == state for o in data["observations"]),
             "result must match the claim")
     return data["revision"]
@@ -131,8 +134,8 @@ def validate_result(data, allowed=None):
                 "incomplete observation")
         require(obs["id"] not in seen and obs["id"] in allowed, "duplicate or unknown ID")
         seen.add(obs["id"])
-        require(data["execution"] == "native" or obs["status"] not in ("manual", "automated"),
-                "only native execution can confirm a target")
+        require(data["execution"] == "native" or obs["status"] not in MEASURED,
+                "partial and confirmed observations require native execution")
     return len(seen)
 
 
@@ -155,11 +158,12 @@ def dashboard(data=None):
         "Generated from [inventory.json](inventory.json). See [gaps](../reference/gaps.md) and "
         "[evidence policy](../docs/parity.md). The source and check links describe the Mac reference. "
         "A linked check may still need to be ported or run.", "",
-        "S = source inspection only · – = untested · B = blocked · A = automated native pass · "
-        "M = manual native confirmation · F = failure. Mac is the official reference. "
+        "S = source inspection only · – = untested · B = blocked · P = partial native evidence · "
+        "A = automated native pass · M = manual native confirmation · F = failure. "
+        "Partial evidence earns no release credit. Linked cells open observations. Mac is the official reference. "
         "The last two columns cover voluntary Universal development on macOS.", "",
-        "| Target | Inspected | Untested | Blocked | Automated | Manual | Failed |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"
+        "| Target | " + " | ".join(s.title() for s in STATES) + " |",
+        "| --- |" + " ---: |" * len(STATES)
     ]
     for target in TARGETS:
         counts = [str(sum(r["status"][target] == state for r in rows)) for state in STATES]
@@ -169,7 +173,11 @@ def dashboard(data=None):
                   "| ID / class | Acceptance and test | Mac | Win x64 | Win ARM | Linux x64 | Linux ARM | Mac x64 dev | Mac ARM dev |",
                   "| --- | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |"]
         for row in group["items"]:
-            cells = [STATES[row["status"][t]] for t in TARGETS]
+            cells = []
+            for target in TARGETS:
+                value = STATES[row["status"][target]]
+                name = row.get("results", {}).get(target)
+                cells.append(f"[{value}](results/{name})" if name else value)
             evidence = ", ".join(link(e) for e in row["evidence"])
             checks = ", ".join(link(e) for e in row["checks"])
             content = (row["acceptance"] + "<br>**Test** · " + row["method"] +
@@ -210,6 +218,13 @@ def report(args):
         for key in ("evidence", "checks"):
             print(key, *row[key], sep="\n  ")
         print(row["status"])
+        reports = {}
+        for target, name in row.get("results", {}).items():
+            data = evidence_file(name, {r["id"] for r in rows}, reports)
+            observation = next(o for o in data["observations"] if o["id"] == row["id"])
+            print(target, data["date"], data["execution"], data["os"], data["arch"], data["revision"])
+            print("Method —", observation["method"])
+            print("Observed —", observation["observed"])
         return
     print(f'Mac {MAC["version"]} build {MAC["build"]} at {MAC["revision"]}')
     print("Published", MAC["release"]["tag"], MAC["release"]["revision"])

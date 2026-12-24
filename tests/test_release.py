@@ -71,6 +71,9 @@ class CoordinationTests(unittest.TestCase):
             directory = Path(folder)
             inventory = read_json(parity.INVENTORY)
             rows = [r for g in inventory["groups"] for r in g["items"]]
+            for row in rows:
+                row.pop("results", None)
+                row["status"] = dict.fromkeys(parity.TARGETS, "untested")
             self.host.update(state="candidate", **self.record["product"])
             for name, host in self.record["implementations"].items():
                 for target, status in host["targets"].items():
@@ -104,6 +107,16 @@ class CoordinationTests(unittest.TestCase):
                 for target in ("linux-arm64", "windows-arm64"):
                     path = directory / (target + ".json")
                     before = path.read_text()
+                    report = json.loads(before)
+                    report["observations"][0]["status"] = "partial"
+                    rows[0]["status"][target] = "partial"
+                    filename.write_text(json.dumps(inventory))
+                    path.write_text(json.dumps(report))
+                    with self.assertRaisesRegex(Problem, "lacks complete native evidence"):
+                        release.assess(self.record)
+                    rows[0]["status"][target] = "automated"
+                    filename.write_text(json.dumps(inventory))
+                    path.write_text(before)
                     for edit in ({"revision": "c" * 40}, {"execution": "emulated"}):
                         path.write_text(json.dumps({**json.loads(before), **edit}))
                         with self.assertRaises(Problem):

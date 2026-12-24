@@ -4,17 +4,17 @@
 
 Generated from [inventory.json](inventory.json). See [gaps](../reference/gaps.md) and [evidence policy](../docs/parity.md). The source and check links describe the Mac reference. A linked check may still need to be ported or run.
 
-S = source inspection only · – = untested · B = blocked · A = automated native pass · M = manual native confirmation · F = failure. Mac is the official reference. The last two columns cover voluntary Universal development on macOS.
+S = source inspection only · – = untested · B = blocked · P = partial native evidence · A = automated native pass · M = manual native confirmation · F = failure. Partial evidence earns no release credit. Linked cells open observations. Mac is the official reference. The last two columns cover voluntary Universal development on macOS.
 
-| Target | Inspected | Untested | Blocked | Automated | Manual | Failed |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| mac | 114 | 0 | 0 | 0 | 0 | 0 |
-| windows-x64 | 0 | 100 | 14 | 0 | 0 | 0 |
-| windows-arm64 | 0 | 100 | 14 | 0 | 0 | 0 |
-| linux-x64 | 0 | 100 | 14 | 0 | 0 | 0 |
-| linux-arm64 | 0 | 100 | 14 | 0 | 0 | 0 |
-| macos-x64 | 0 | 100 | 14 | 0 | 0 | 0 |
-| macos-arm64 | 0 | 100 | 14 | 0 | 0 | 0 |
+| Target | Inspected | Untested | Blocked | Partial | Automated | Manual | Failed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| mac | 114 | 0 | 0 | 0 | 0 | 0 | 0 |
+| windows-x64 | 0 | 100 | 14 | 0 | 0 | 0 | 0 |
+| windows-arm64 | 0 | 100 | 14 | 0 | 0 | 0 | 0 |
+| linux-x64 | 0 | 100 | 14 | 0 | 0 | 0 | 0 |
+| linux-arm64 | 0 | 100 | 14 | 0 | 0 | 0 | 0 |
+| macos-x64 | 0 | 100 | 14 | 0 | 0 | 0 | 0 |
+| macos-arm64 | 0 | 100 | 14 | 0 | 0 | 0 | 0 |
 
 ## Home and navigation
 

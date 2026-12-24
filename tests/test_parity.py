@@ -1,8 +1,12 @@
 from copy import deepcopy
+from contextlib import redirect_stdout
+from io import StringIO
+import json
 import os
 from pathlib import Path
 import re
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -103,6 +107,48 @@ class InventoryTests(unittest.TestCase):
             report["observations"][0].update(edit)
             with self.subTest(edit=edit), self.assertRaises(Problem):
                 parity.validate_result(report)
+
+    def test_partial_observations_require_a_native_report_and_earn_no_credit(self):
+        data = read_json(parity.INVENTORY)
+        data["groups"] = data["groups"][:1]
+        row = data["groups"][0]["items"][0]
+        data["groups"][0]["items"] = [row]
+        row["status"] = dict.fromkeys(parity.TARGETS, "untested")
+        row.pop("results", None)
+        row["status"]["linux-arm64"] = "partial"
+        with self.assertRaises(Problem):
+            list(parity.items(data))
+        row["results"] = {"linux-arm64": "example.json"}
+        sample = read_json(ROOT / "parity/example-result.json")
+        sample.update(target="linux-arm64", os="Linux 6.8", revision="d" * 40)
+        observation = {"id": row["id"], "status": "partial", "method": "synthetic input",
+                       "observed": "one size only"}
+        sample["observations"] = [observation]
+        for mode in ["static", "cross-build", "emulated", "browser"]:
+            with self.assertRaises(Problem):
+                parity.validate_result({**sample, "execution": mode}, {row["id"]})
+        sample["execution"] = "native"
+        with tempfile.TemporaryDirectory(dir=scratch()) as folder:
+            root = Path(folder)
+            inventory, dashboard = root / "input.json", root / "dashboard.md"
+            inventory.write_text(json.dumps(data))
+            report = root / "example.json"
+            report.write_text(json.dumps(sample))
+            with patch.object(parity, "RESULTS", root), patch.object(parity, "INVENTORY", inventory), \
+                    patch.object(parity, "DASHBOARD", dashboard):
+                credit = {}
+                self.assertEqual(len(list(parity.items(evidence=credit))), 1)
+                self.assertEqual(credit, {})
+                output = StringIO()
+                with redirect_stdout(output):
+                    parity.report(SimpleNamespace(write=True, id=row["id"]))
+                self.assertIn("[P](results/example.json)", dashboard.read_text(encoding="utf-8"))
+                for expected in ("synthetic input", "one size only", "d" * 40):
+                    self.assertIn(expected, output.getvalue())
+                observation["status"] = "automated"
+                report.write_text(json.dumps(sample))
+                with self.assertRaises(Problem):
+                    list(parity.items())
 
     def test_internal_link_and_heading_checks(self):
         with patch.object(baseline, "blob", return_value=b"## Known\n"):
