@@ -107,10 +107,15 @@ def policy(root, version, policy):
               and not match[2].endswith((".", ".git")), "invalid GitHub repository")
 
 
+def parse_number(value, name):
+    # ControllerProfile reads the sign after the optional radix prefix.
+    # Cartridge callers separately require decimal digits.
+    check(re.fullmatch(r"[+-]?[0-9]{1,8}|0[xX][+-]?[A-Fa-f0-9]{1,6}", value), "invalid number " + name)
+    return int(value[2:], 16) if value[:2].lower() == "0x" else int(value, 10)
+
+
 def number(node, name, low, high, default=None):
-    value = node.get(name, str(default))
-    check(re.fullmatch(r"-?[0-9]{1,8}|0x[A-Fa-f0-9]{1,6}", value), "invalid number " + name)
-    n = int(value, 16 if value.startswith("0x") else 10)
+    n = parse_number(node.get(name, str(default)), name)
     check(low <= n <= high, "out of range " + name)
     return n
 
@@ -231,11 +236,18 @@ def controller(root, files, identities):
           "match repository minimumTeleOSVersion " + controls, "match")
     policy(root, version, root.get("updatePolicy"))
     matches = root.findall("match")
+    count = sum(key[0] in ("vendor", "category") for key in identities)
+    check(count + len(matches) <= 256, "too many controller matches across profiles")
+    # Swift string equality treats canonically equivalent spellings as
+    # equal. Preserve the source bytes and normalize only comparison keys.
+    pending = set()
     for match in matches:
         shape(match, "vendor category")
-        key = tuple(match.attrib.items())
-        check(len(key) == 1 and len(key[0][1]) <= 120 and key not in identities, "ambiguous match")
-        identities.add(key)
+        check(len(match.attrib) == 1, "expected one vendor or category per match")
+        kind, value = next(iter(match.attrib.items()))
+        key = (kind, unicodedata.normalize("NFC", value))
+        check(len(value) <= 120 and key not in identities and key not in pending, "ambiguous match")
+        pending.add(key)
     if driver == "gamecontroller":
         check(matches, "missing controller match")
         for tag, labels in (("buttons", BUTTONS + ["capture"]), ("axes", AXES)):
@@ -257,15 +269,17 @@ def controller(root, files, identities):
         device = root.find("device")
         check(device is not None, "missing device")
         shape(device, "vendorID productID product transport usage")
+        product = device.get("product", "")
         key = (number(device, "vendorID", 1, 65535), number(device, "productID", 0, 65535),
-               device.get("product", ""), device.get("transport"))
-        check(0 < len(key[2]) <= 120 and key[3] in ("USB", "Bluetooth", "Bluetooth Low Energy")
+               unicodedata.normalize("NFC", product), device.get("transport"))
+        check(0 < len(product) <= 120 and key[3] in ("USB", "Bluetooth", "Bluetooth Low Energy")
               and device.get("usage") in ("gamepad", "joystick") and key not in identities,
               "invalid or duplicate device identity")
-        identities.add(key)
+        pending.add(key)
         if not builtin:
             check(root.find("report") is not None, "missing HID report")
             report(root.find("report"))
+    identities.update(pending)
     return identity, version
 
 

@@ -72,6 +72,45 @@ class ManifestTests(unittest.TestCase):
             (b"-leftY", b"leftX"), (b"<match ", b"<unknown "),
         ])
 
+    def test_controller_numbers_match_the_signed_hex_reader(self):
+        pad = files(FIXTURES / "Pad")["Controller.xml"]
+        xml = pad.replace(b"0xf00d", b"0X+F00D").replace(b"0x1234", b"0x-0").replace(
+            b'format="u8"', b'format="s8" min="0x-80" center="-0" max="0x+7f"')
+        self.assertEqual(m.validate("controller", {"Controller.xml": xml}), ("example.test-pad", "1.0"))
+        for value in (b"0x-81", b"0x+80", b"0x-0", b"0x-", b"-0x80", b"0x--4", b"0x5x", b"+1.0"):
+            with self.subTest(value=value), self.assertRaises(Invalid):
+                m.validate("controller", {"Controller.xml": xml.replace(b"0x-80", value)})
+        self.reject_changes("cartridge", "Bench", [
+            (b'max="4"', b'max="0x+4"'), (b'network=', b'viewportWidth="0x400" network='),
+        ])
+
+    def test_controller_match_conflicts_use_canonical_spelling_without_case_folding(self):
+        keys = files(FIXTURES / "Keys")["Controller.xml"].replace(b"Example Keys", b"Caf&#xe9;")
+        seen = set()
+        duplicate = keys.replace(b"<buttons", b'<match vendor="Cafe&#x301;"/><buttons')
+        with self.assertRaisesRegex(Invalid, "ambiguous match"):
+            m.validate("controller", {"Controller.xml": duplicate}, seen)
+        self.assertFalse(seen)
+        m.validate("controller", {"Controller.xml": keys}, seen)
+        other = keys.replace(b"example.keys", b"example.other").replace(b"Caf&#xe9;", b"Cafe&#x301;")
+        with self.assertRaisesRegex(Invalid, "ambiguous match"):
+            m.validate("controller", {"Controller.xml": other}, seen)
+        m.validate("controller", {"Controller.xml": other.replace(b"match vendor", b"match category")}, seen)
+        m.validate("controller", {"Controller.xml": other.replace(b"Cafe", b"cafe")}, seen)
+
+    def test_hid_identity_ignores_usage_and_compares_canonical_product_names(self):
+        seen = set()
+        xml = files(FIXTURES / "Pad")["Controller.xml"].replace(b'product="Example Test Pad"', b'product="D&#xfa;o"')
+        with self.assertRaises(Invalid):
+            m.validate("controller", {"Controller.xml": xml.replace(b'bytes="4"', b'bytes="2"')}, seen)
+        self.assertFalse(seen)
+        m.validate("controller", {"Controller.xml": xml}, seen)
+        second = xml.replace(b"example.test-pad", b"example.other").replace(b"Example Test Pad", b"Other")
+        second = second.replace(b"D&#xfa;o", b"Du&#x301;o").replace(b"gamepad", b"joystick")
+        with self.assertRaisesRegex(Invalid, "duplicate device"):
+            m.validate("controller", {"Controller.xml": second}, seen)
+        m.validate("controller", {"Controller.xml": second.replace(b"USB", b"Bluetooth")}, seen)
+
     def test_invalid_shops(self):
         self.reject_changes("shop", ".", [
             (b'version="1.0"', b'version="1.1"'),

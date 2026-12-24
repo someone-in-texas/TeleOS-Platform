@@ -62,6 +62,27 @@ class BundleTests(unittest.TestCase):
         local = bundle.roots(["local=" + str(self.source)])
         self.assertEqual(len(bundle.plan(bundle.profile(str(file)), local).files), 9)
 
+    def test_controller_matches_share_one_limit_across_the_bundle(self):
+        item = bundle.profile("minimal")["resources"][0]
+        self.profile["resources"].append(item)
+        file = self.source / "Keys/Controller.xml"
+        original = file.read_text(encoding="utf-8")
+
+        def with_matches(count):
+            matches = "".join(f'<match vendor="Keys {i}"/>' for i in range(count))
+            data = original.replace('<match vendor="Example Keys"/>', matches).encode()
+            file.write_bytes(data)
+            item["files"]["Controller.xml"] = sha(data)
+            return data
+
+        # Test Pad contributes one vendor match to both selections.
+        allowed = with_matches(255)
+        self.assertEqual(self.stage().files["Controllers/Keys/Controller.xml"], allowed)
+        with_matches(256)
+        with self.assertRaisesRegex(Invalid, "too many controller matches"):
+            self.stage("oversized")
+        self.assertFalse((self.work / "oversized").exists())
+
     def test_output_must_be_fresh_and_disjoint(self):
         good = self.stage()
         with self.assertRaises(Invalid):
