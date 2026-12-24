@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "6c7fbf0cb5c15ad17fd5594a7fb1f7a36f4ce41c",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The test navigated Home and a long shelf, checked layout and resumed a game. Compare visible layout and artwork with the reference host."
+    },
+    {
+      "id": "HOME-05",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used."
+    },
+    {
+      "id": "PAD-04",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/check-pads.cjs BUILD_ID",
+      "observed": "The SDL virtual helper read USB report fixtures with saved profiles and checked decoding and reconnects. No HID endpoint was present."
+    },
+    {
+      "id": "PAD-13",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Synthetic sparse inputs, connection edges and frozen snapshots reached the game API. No physical device was used."
+    },
+    {
+      "id": "CART-06",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The disposable probe denied popups and location requests and exposed no Node globals. The game used an isolated view and simulated network requests. No live endpoint was tested."
+    },
+    {
+      "id": "WEB-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The first script observed the version 1 page API. Launch and reload saw the current display and gated seat state. Compare with the reference host."
+    },
+    {
+      "id": "WEB-02",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/run.cjs --smoke --play --bundle official linux-x64",
+      "observed": "Page tests verified the controller picker action, replacement of dynamic content and invalid selector fallback. The parent received bounded host messages."
+    },
+    {
+      "id": "WEB-03",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Managed timers and frames waited for resume. Lifecycle events ran in order once. The media clock paused. Compare actual system activation and audible playback separately."
+    },
+    {
+      "id": "WEB-04",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The cooperative test received callbacks while suspended. In both modes two dedicated workers replied, a promise resolved and canceled timers and frames stayed silent. These checks used hidden Chromium views."
+    },
+    {
+      "id": "WEB-05",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The close and pagehide sequence ran. A separate paused listener triggered one fallback after 1506 ms. Its final test write was observed on reopen. Power loss remains open."
+    },
+    {
+      "id": "WEB-07",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/run.cjs --smoke --play --bundle official linux-x64",
+      "observed": "The hidden renderer requested file inputs and local and blob downloads. Disposable file choices exercised cancel, snapshot isolation, name conflicts, reload and mode changes. No live file portal was opened."
+    },
+    {
+      "id": "WEB-08",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Different IDs were isolated. Three new processes shared a temporary test store. IndexedDB updates and a local storage close marker survived restarts. No existing library was involved."
+    },
+    {
+      "id": "WEB-09",
+      "status": "blocked",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Probe WebGL 2 unavailable. Game shader unavailable. Reported backend unavailable. MP4 pixels verified after three seeks. The audio gesture, resize and emulated 2x checks ran. Offscreen median 16.7 ms, p95 16.7 ms, maximum 16.8 ms, 0 of 30 intervals over 34 ms. Visible pacing, hardware acceleration and audible output require separate checks. No hardware GPU was attached to the guest."
+    },
+    {
+      "id": "LOG-01",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The game resumed after testing its separate developer log, navigation and storage isolation. Compare the visible reader and controls separately."
+    },
+    {
+      "id": "UPD-01",
+      "status": "blocked",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "The separate interruption cases stopped before reaching the requested checkpoints. The translated Node process created a cache in the supposedly empty test directory. The same cases passed on the native Mac."
+    },
+    {
+      "id": "UPD-11",
+      "status": "blocked",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID",
+      "observed": "A separate Git run stopped when the translator created a cache in the empty scratch location. Independent Node and Git version checks reproduced the cache creation."
+    },
+    {
+      "id": "BUILD-04",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. npm test",
+      "observed": "The offline developer installer rejected same-size changes to test images and their index as well as unlisted entries. The guest used temporary keys and simulated signing policy. No signed publisher build or system installer ran."
+    },
+    {
+      "id": "BUILD-05",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Comet Run 4.0.1 used a pointer and synthetic players. Normal motion median 16.7 ms, p95 33.3 ms, maximum 50 ms, 1 of 120 intervals over 34 ms. Reduced motion median 16.7 ms, p95 33.4 ms, maximum 50 ms, 1 of 120 intervals over 34 ms. Under simulated frame pressure the 2304 x 1296 image returned to 3840 x 2160 on pause. Physical display and controllers remain open."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "emulated",
+      "method": "Apple M5, Apple Virtualization, ARM64 Linux kernel, Rosetta for Linux, 4 vCPUs, x64 user space, Debian 13.8, ext4, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "The accelerated pilot earned 42 stars on 14 courses, bought 12 upgrades and matched 9875 ghost samples. A sixth flight resumed beside damaged and earlier records. The quota warning appeared and existing stored strings survived. No installed host comparison ran."
+    }
+  ]
+}

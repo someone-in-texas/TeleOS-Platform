@@ -62,3 +62,14 @@ npm run console:smoke -- linux-x64
 ```
 
 These four commands completed within the standard limits. The final Comet Run process reopened six pilots and showed its storage warning. The 9,875 lane and score samples matched the [Mac trace](universal-progress.md). The starter console navigated Home, checked accessibility and resumed a suspended game. WebGL 2 was unavailable. Audio had no physical output. Native Linux x64 testing still needs a real desktop, its graphics stack and devices.
+
+## Build 28
+
+[Build 28](../parity/results/linux-x64-6c7fbf0.json) at `6c7fbf0cb5c15ad17fd5594a7fb1f7a36f4ce41c` added an explicit mode for CPU emulation. On the Rosetta guest, the full 731-test suite and both desktop reports completed. Platform validated their 11 and 13 observations. WebGL 2 remained blocked.
+
+```sh
+npm run desktop:check -- --emulated linux-x64
+npm run desktop:check -- --emulated linux-x64 --bundle official
+```
+
+The separate virtual controller helper verified input reports. The longer console run with optional screenshots, the updated Home theme, Orbit Arcade, virtual controllers, power and channel helpers reached its time limit after a GPU process exit. The installation and Git checks also exposed a difference from QEMU. On this guest, starting either Node or Git with an empty temporary home created `.cache/rosetta`. The installation child required an empty fixture and the Git review required an empty scratch directory. Both stopped before the intended checks.

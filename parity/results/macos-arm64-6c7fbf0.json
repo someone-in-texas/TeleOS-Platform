@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "6c7fbf0cb5c15ad17fd5594a7fb1f7a36f4ce41c",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "CART-04",
+      "status": "partial",
+      "observed": "Both readers handled a single decoding step, literal percent signs, missing files and the exact entry path. Requests with a port, user information, another ID or HTTPS origin failed. Directory replacement and live game requests need comparison on the reference app.",
+      "method": "Apple M5, Node 24.24.0 and the pinned Mac asset and cartridge readers compiled in isolation. node tests/mac-assets.cjs and npm test"
+    },
+    {
+      "id": "CART-05",
+      "status": "partial",
+      "observed": "The standalone comparison covered 152 requests. Of these, 69 returned 200, 18 returned 206, 58 returned 416 and 7 were refused or missing. Compared bodies, range and cache headers, and types including extensionless files. Chromium uses audio/wav for WAVE. Further system type associations remain open.",
+      "method": "Apple M5, Node 24.24.0 and the pinned Mac asset and cartridge readers compiled in isolation. node tests/mac-assets.cjs and npm test"
+    },
+    {
+      "id": "CART-06",
+      "status": "partial",
+      "observed": "The HTML response matched the reference content policy with additional restrictions on ancestors and workers. POST and cross-origin requests were denied. Actual browser navigation needs separate comparison.",
+      "method": "Apple M5, Node 24.24.0 and the pinned Mac asset and cartridge readers compiled in isolation. node tests/mac-assets.cjs and npm test"
+    }
+  ]
+}
