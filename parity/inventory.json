@@ -254,7 +254,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-a97aa75.json",
+            "macos-arm64": "macos-arm64-938f77b.json",
             "linux-arm64": "linux-arm64-a97aa75.json",
             "linux-x64": "linux-x64-403883a.json"
           }
@@ -505,7 +505,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-d770832.json"
+            "macos-arm64": "macos-arm64-938f77b.json"
           }
         },
         {
@@ -531,7 +531,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-1f90a2e.json"
+            "macos-arm64": "macos-arm64-938f77b.json"
           }
         },
         {
@@ -686,14 +686,14 @@
             "windows-x64": "blocked",
             "windows-arm64": "blocked",
             "linux-x64": "emulated",
-            "linux-arm64": "blocked",
+            "linux-arm64": "virtualized",
             "macos-x64": "blocked",
             "macos-arm64": "partial"
           },
           "results": {
             "macos-arm64": "macos-arm64-b8db2a8.json",
             "linux-x64": "linux-x64-b8db2a8.json",
-            "linux-arm64": "linux-arm64-b8db2a8.json"
+            "linux-arm64": "linux-arm64-938f77b.json"
           }
         },
         {
@@ -798,7 +798,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-79e9ec7.json",
+            "macos-arm64": "macos-arm64-938f77b.json",
             "linux-x64": "linux-x64-b8db2a8.json",
             "linux-arm64": "linux-arm64-b8db2a8.json"
           }
@@ -827,7 +827,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-617b02d.json"
+            "macos-arm64": "macos-arm64-938f77b.json"
           }
         }
       ]
@@ -990,7 +990,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-8adcf6c.json"
+            "macos-arm64": "macos-arm64-938f77b.json"
           }
         },
         {
@@ -1016,7 +1016,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-d770832.json"
+            "macos-arm64": "macos-arm64-938f77b.json"
           }
         },
         {
@@ -1042,7 +1042,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-1f90a2e.json",
+            "macos-arm64": "macos-arm64-938f77b.json",
             "linux-arm64": "linux-arm64-99f0fd3.json",
             "linux-x64": "linux-x64-403883a.json"
           }
@@ -1152,7 +1152,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-617b02d.json"
+            "macos-arm64": "macos-arm64-938f77b.json"
           }
         },
         {
@@ -1257,7 +1257,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-183e062.json"
+            "macos-arm64": "macos-arm64-938f77b.json"
           }
         },
         {
@@ -1284,7 +1284,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-8adcf6c.json"
+            "macos-arm64": "macos-arm64-938f77b.json"
           }
         },
         {
@@ -1865,7 +1865,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-1f90a2e.json",
+            "macos-arm64": "macos-arm64-938f77b.json",
             "linux-x64": "linux-x64-b8db2a8.json",
             "linux-arm64": "linux-arm64-b8db2a8.json"
           }
@@ -1893,7 +1893,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-8adcf6c.json",
+            "macos-arm64": "macos-arm64-938f77b.json",
             "linux-x64": "linux-x64-b8db2a8.json",
             "linux-arm64": "linux-arm64-b8db2a8.json"
           }
@@ -1922,7 +1922,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-79e9ec7.json",
+            "macos-arm64": "macos-arm64-938f77b.json",
             "linux-arm64": "linux-arm64-99f0fd3.json",
             "linux-x64": "linux-x64-403883a.json"
           }

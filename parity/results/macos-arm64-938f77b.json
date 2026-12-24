@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "938f77bdae8c47084cd73e1883956f897c233933",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-09",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-history.cjs and npm test",
+      "observed": "Eight synthetic games produced the same ID sequence as Mac in all eight orders. Fixtures include tied times, changed titles and unknown dates. The local month heading followed a time zone change without shifting stored play days. A live shelf comparison remains open."
+    },
+    {
+      "id": "MENU-05",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-shortcuts.cjs and npm test",
+      "observed": "The six default action names, titles and chord labels matched the Mac implementation. Tests also cover fixed commands and their host equivalents. Native menu focus and conflicts with system shortcuts still need desktop checks."
+    },
+    {
+      "id": "MENU-06",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-shortcuts.cjs and npm test",
+      "observed": "10,944 assignments matched Mac for validation, resulting label and ownership, including a single combining mark. Composing keyboard events no longer clear or cancel a recording in the test. Physical keyboards and input methods remain open."
+    },
+    {
+      "id": "HOST-07",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-power.cjs and npm test",
+      "observed": "847 readings matched source, percentage, charging state, severity and all 22 emitted warnings. Cases included missing packs, UPS, AC resets, inactive periods and rounding. Real discharge and wake remain untested."
+    },
+    {
+      "id": "HOST-08",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-power.cjs and npm test",
+      "observed": "All 256 Switch status bytes agreed on bars, charging state, invalid values and low charge decisions. Synthetic queue tests cover priority and stale readings. Physical charge changes and accessible alerts need device checks."
+    },
+    {
+      "id": "PAD-06",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-switch.cjs and npm test",
+      "observed": "Both profiles matched 1,801 reports each including exact Float axes, buttons, malformed input and factory and per-stick user calibration. Separate tests changed each descriptor byte. No USB or Bluetooth report was read."
+    },
+    {
+      "id": "PAD-07",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-input.cjs and npm test",
+      "observed": "3,010 synthetic traces matched Mac actions, repeat ticks, neutral and new-press decisions across both layouts. Comparing single-precision thresholds removed an extra move at 0.46. Physical wake and capture remain open."
+    },
+    {
+      "id": "PAD-08",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-input.cjs and npm test",
+      "observed": "300 synthetic seat changes matched Mac, including disconnects and waiting players. The visibility check matched all 64 combinations of sparse seats and player limits. Real hotplug order remains open."
+    },
+    {
+      "id": "PAD-12",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-switch.cjs and npm test",
+      "observed": "The packet comparison agreed with Mac for every steady player mask, invalid player, status request and sleep command for both profiles. Simulated replies exercise readback. No command reached a controller."
+    },
+    {
+      "id": "PAD-16",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-input.cjs and npm test",
+      "observed": "The Mac visibility comparison matched all 16 connection masks for each player count from one to four. Scripted checks also cover invalid counts. A hardware multiplayer comparison remains open."
+    },
+    {
+      "id": "PAD-17",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-switch.cjs and npm test",
+      "observed": "For each Switch profile all 1,117 command decisions agreed with Mac, including 1,105 rumble effects, counter rollover, both motor bands, stop and unsupported HORIPAD requests. Real vibration timing and strength remain open."
+    },
+    {
+      "id": "STAT-01",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-history.cjs and npm test",
+      "observed": "Nine synthetic sessions agreed with Mac on accumulated records and titles, including repeated checkpoints and a backwards wall-clock adjustment. Activity gating was tested separately. A live timed session on both hosts remains open."
+    },
+    {
+      "id": "STAT-02",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-history.cjs and npm test",
+      "observed": "Mac and Universal agreed on daily splits, totals, first and last play and peak days across a leap day, year and time zone changes, 23, 25 and 24.5 hour days and renamed or removed games. Native time zone changes during play remain open."
+    },
+    {
+      "id": "STAT-03",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-history.cjs",
+      "observed": "70 calendar grids, 210 day, month and lifetime summaries with rankings, and 22 duration labels agreed with Mac. The grids span all seven choices of first weekday. Side-by-side navigation and visual comparison remain open."
+    }
+  ]
+}

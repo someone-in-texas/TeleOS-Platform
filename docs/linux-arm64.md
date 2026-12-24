@@ -57,9 +57,19 @@ Start the reviewed selection with `npm run console -- --bundle official --theme`
 
 On X11, one second of 48 kHz signed 16-bit stereo at each step yielded an RMS amplitude of 2356.7 in flight, zero while minimized, 520.8 at Home after reactivation and 2533.7 after resume. These are raw sample units at the virtual sink. No listening test ran. Cancel preserved the flight. Both the original 1408 × 819 window and a custom 1000 × 610 window survived relaunch.
 
-The reopened grid on each desktop showed both images, newest first. PNG metadata attributed the game to Comet Run 4.0.1 and the shelf to TeleOS Home. X11 captured the game at 1408 × 792 and Home at 1600 × 973. The window manager reported 1600 × 1000 in full screen, leaving a **27-pixel discrepancy**. HOST-03 stays blocked here. Wayland captured the game at 1304 × 734 and Home at the full 1536 × 864.
+The reopened grid on each desktop showed both images, newest first. PNG metadata attributed the game to Comet Run 4.0.1 and the shelf to TeleOS Home. X11 captured the game at 1408 × 792 and Home at 1600 × 973. The window manager reported 1600 × 1000 in full screen, leaving a **27-pixel discrepancy**. That run left HOST-03 blocked. Wayland captured the game at 1304 × 734 and Home at the full 1536 × 864.
 
 Earlier trials found a stale game view and lost keyboard focus on X11 restore, a window that grew by one menu bar per launch and a Wayland receipt that suspended play. The corrected X11 window retained focus on an unrelated active window in a separate background restore test. Wayland now presents notices inside the window, away from a moving pointer. Check touch, simultaneous clicks, native menus and real display changes separately.
+
+## Build 32
+
+[Build 32](../parity/results/linux-arm64-938f77b.json) at `938f77bdae8c47084cd73e1883956f897c233933` ran 757 unit tests, 48 installation and replacement checks and 16 Git checks. The starter and official reports returned 36 and 38 observations respectively. WebGL 2 remained blocked in each.
+
+### Full-screen captures
+
+A repeat at `86f33eed52a6f5b2230f5c8e7697c3e694d6be23` reproduced the 27-pixel error in both the game and Home. The window changed size before its menu bar disappeared. The second change reached the content view. Universal now listens to that event and lays out the child views again.
+
+Use the same X11 setup as build 31. Launch Comet Run, press F11 and confirm the full-screen flag through the window manager. Capture the game with Ctrl+Shift+S. Go Home with Ctrl+H and take a second photo. Leave full screen, resume the game with Ctrl+Enter, repeat the full-screen cycle and close the console. Both resulting PNGs measured 1600 × 1000. One identified Comet Run 4.0.1, the other Home. This still leaves physical displays, scale changes, external speakers and independent Mac comparison open.
 
 ## A failure found on ext4
 

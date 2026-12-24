@@ -1,12 +1,14 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `b8db2a8540ca2d703f61635f469c5ce2607f16c3` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `938f77bdae8c47084cd73e1883956f897c233933` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
-A separate [ARM64 Linux guest run](linux-arm64.md) produced 54 virtualized observations. Both X11 and Wayland ran the visible console. An X11 full-screen size discrepancy remains recorded under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
+A separate [ARM64 Linux guest run](linux-arm64.md) produced 55 virtualized observations. Both X11 and Wayland ran the visible console. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
 
 The [emulated Linux x64 runs](linux-x64.md) cover 56 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. Neither method counts toward native coverage.
+
+[Windows development checks](windows-checks.md) cover cross-built helpers and experiments under Wine on translated Linux. Neither Windows target has a native result.
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
@@ -49,6 +51,8 @@ The [emulated Linux x64 runs](linux-x64.md) cover 56 requirements. Three checks 
 | [31 · b8db2a8](../parity/results/macos-arm64-b8db2a8.json) | 7 | Desktop reports, viewport sizes and WebKit comparison |
 | [31 · Linux ARM64 guest](../parity/results/linux-arm64-b8db2a8.json) | 24 | X11 and Wayland, stored captures and a full-screen height discrepancy |
 | [31 · Linux x64](../parity/results/linux-x64-b8db2a8.json) | 19 | Expanded reports, controller hints and blocked graphics under Rosetta |
+| [32 · 938f77b](../parity/results/macos-arm64-938f77b.json) | 14 | Mac comparisons for library order, history, shortcuts, power and controller reports |
+| [32 · Linux ARM64 guest](../parity/results/linux-arm64-938f77b.json) | 1 | X11 full-screen captures after the menu height change |
 
 ## Reproduce
 
@@ -81,7 +85,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 31 ran 753 tests without failures or skips. The separate native installation and exchange suite ran 48 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 338 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 32 ran 757 tests without failures or skips. The separate native installation and exchange suite ran 48 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 338 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -116,9 +120,21 @@ In Universal, preview the steps with `npm run desktop:check -- --plan windows-ar
 
 On macOS ARM64 the starter produced 36 valid partial observations and the official selection produced 38. These runs used temporary storage. Neither command changes this inventory. Native Windows and Linux checks still need their own hardware.
 
+Build 32 used a separate export of the pinned Mac sources to check five more behaviors. Follow Universal’s `docs/resources.md` to stage those sources. Run the following commands on a Mac with Swift and a matching Node architecture. These checks compile the comparison code in disposable directories. They use synthetic data and never open a controller or a player library.
+
+```sh
+node tests/mac-history.cjs
+node tests/mac-shortcuts.cjs
+node tests/mac-input.cjs
+node tests/mac-power.cjs
+node tests/mac-switch.cjs
+```
+
+The results matched for eight game orders, 70 calendar grids, 210 play summaries, 10,944 shortcut assignments, 3,010 input traces, 300 seat changes, 64 player masks, 847 host readings and 256 Switch battery bytes. Each Switch profile agreed on 1,801 reports and 1,117 output decisions. The earlier comparisons exposed a combining accent rejection and a single-precision stick threshold. A grouped test also found that the Home calendar could keep an old time zone. The corrected cases are covered in Universal.
+
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms normally and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms normally and 16.8 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

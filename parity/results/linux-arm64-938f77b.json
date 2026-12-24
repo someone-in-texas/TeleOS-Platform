@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "938f77bdae8c47084cd73e1883956f897c233933",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOST-03",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization, ext4, Xvfb, Openbox and no GPU. Synthetic keyboard. npm run console -- --bundle official --theme. Read both PNG dimensions after F11.",
+      "observed": "Comet Run 4.0.1 and TeleOS Home both saved the full 1600 × 1000. Another full-screen cycle and return to the window worked. The child views now recover the 27 missing pixels when the menu disappears. Physical displays and audio routing remain open."
+    }
+  ]
+}
