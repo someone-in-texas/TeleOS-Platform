@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "87b4354a0b4dd2100ea356626d253d76b3fdc63f",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "BUILD-04",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and 22.12.0. node --test \"tests/system-*.test.cjs\"",
+      "observed": "A disposable installer required a new folder, a trusted signed HTTPS release record, the matching CPU and an exact INSTALL response. It rejected unavailable host tools, changed archives, unapproved signers, competing launches and edited files. Synthetic extraction and native policy were test doubles. No production key, network install, real shortcut or system installer was used."
+    },
+    {
+      "id": "UPD-12",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and 22.12.0. node --test \"tests/system-*.test.cjs\"",
+      "observed": "The original selection and disposable library survived interruption, early exit and a changed replacement. A simulated slow process kept its reservation at 20 seconds. A real Node child held the selected store and answered over private IPC. A second child exited early and the old selection remained. Native trust checks, launching a signed packaged application and recovery after a real crash remain open."
+    }
+  ]
+}
