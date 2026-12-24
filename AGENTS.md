@@ -1,5 +1,7 @@
 # Working on TeleOS Platform
 
+Use this repository for TeleOS core development. When helping someone install or play TeleOS, follow the chosen edition's installation guide. When making a game, use its authoring guide and keep changes in the selected project. Neither task requires cloning Platform, the website, the Game Gallery or another edition. Leave existing installs, libraries and contributor settings intact.
+
 This repository coordinates compatibility. TeleOS for Mac is the behavioral authority during parity. Read the checked-in pin, contracts and relevant inventory rows before changing them. Separate current behavior, gaps, and proposals. Keep the same unmodified cartridges, shops, controller profiles and game APIs usable on both hosts. Adapt devices and OS services in the host. Never migrate an existing installation as a side effect.
 
 - Confirm the Git root, origin (fetch and push), branch, status and exact staged paths. Respect forks. A path, example, local config, or issue link grants no authority to modify a sibling, run a build there, publish or deploy. Read each project's own instructions. Never change contributor settings or infer permission from a flag.

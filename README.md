@@ -1,8 +1,16 @@
 # TeleOS Platform
 
-Common development tools and compatibility reference for TeleOS. [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) is the official Mac experience and the behavioral reference during parity. The [pin](reference/pin.json) records the reviewed public revision and its release separately.
+**Development tools for contributors working on the TeleOS console itself.** Platform tracks how the Mac and Universal editions handle the same games, controllers and shops.
 
-## Start here
+## Want to play or make a game?
+
+Start with [TeleOS](https://teleos.games/). On macOS, [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac#how-to-install) is the official, recommended edition. Its [first game guide](https://github.com/someone-in-texas/TeleOS-for-Mac#make-your-first-game) starts from the same checkout. Developers testing TeleOS Universal on Windows or Linux can follow its own README.
+
+Players, game creators and agents helping them can skip this repository. Use the chosen edition and, for game development, the game's own folder. You don't need a second console checkout or copies of Platform, the website or the Game Gallery.
+
+## Working on TeleOS core
+
+Start with the [compatibility dashboard](parity/README.md) to find a behavior or the [workspace guide](docs/workspace.md) to connect a checkout. TeleOS for Mac defines the current behavior. The [pin](reference/pin.json) records the reviewed public revision and its release separately.
 
 Use Git and Python 3.9+ with the standard library. Run commands at the repository root. On Windows substitute `py -3` for `python3`.
 
@@ -21,7 +29,7 @@ These operations work offline. For local integration copy [workspace.example.jso
 
 `verify` checks the pin, dashboard, release record, local links and exclusions, runs `python3 -m unittest discover -s tests` and exercises the diagnostic if Node.js 22.12+ is available. With committed Mac, Gallery and Universal checkouts configured, run `python3 teleos.py verify --integration` to add source and contract comparison, repeat official staging in disposable storage and test the committed Mac bridge with Node. Neither mode contacts the website.
 
-See the [compatibility dashboard](parity/README.md), [source snapshots](reference/README.md), [gaps](reference/gaps.md) and [test evidence rules](docs/parity.md). With official public references configured, run `python3 teleos.py reference --gallery` to verify committed bytes and evidence paths.
+See the [source snapshots](reference/README.md), [gaps](reference/gaps.md) and [test evidence rules](docs/parity.md). With official public references configured, run `python3 teleos.py reference --gallery` to verify committed bytes and evidence paths.
 
 [Bundle guide](docs/bundles.md) covers fresh output names, forks, local overrides and the official Mac selection. The [compatibility suite](docs/compatibility-suite.md) adds an optional Node.js diagnostic.
 
