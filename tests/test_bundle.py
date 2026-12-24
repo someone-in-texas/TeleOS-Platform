@@ -1,4 +1,4 @@
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from copy import deepcopy
 from io import StringIO
 import json
@@ -7,10 +7,10 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from contract import bundle
-from contract.safety import Invalid, read_json, sha
+from contract.safety import Invalid, read_json, regular_file, sha
 from tools.core import ROOT, scratch
 
 
@@ -85,6 +85,33 @@ class BundleTests(unittest.TestCase):
         self.assertEqual((self.work / "good/manifest.json").read_bytes(), good.content)
         self.assertFalse((self.work / "next").exists())
         self.assertFalse(list(self.work.glob(".staging-*")))
+
+    def test_read_size_follows_the_file_and_still_detects_changes(self):
+        file = self.work / "tiny.txt"
+        fdopen = os.fdopen
+
+        @contextmanager
+        def observe(*args):
+            with fdopen(*args) as source:
+                reader = Mock(wraps=source)
+                if change is not None:
+                    reader.read.side_effect = change
+                yield reader
+                reads.extend(call.args[0] for call in reader.read.call_args_list)
+
+        with patch("contract.safety.os.fdopen", observe):
+            change = None
+            for data in (b"", b"x", b"small file"):
+                reads = []
+                file.write_bytes(data)
+                self.assertEqual(regular_file(file), data)
+                self.assertLessEqual(max(reads), len(data) + 1)
+            self.assertEqual(regular_file(file, len(data)), data)
+            with self.assertRaises(Invalid):
+                regular_file(file, len(data) - 1)
+            for change in ([data[:-1]], [data, b"!"]):
+                with self.assertRaisesRegex(Invalid, "changed during read"):
+                    regular_file(file)
 
     def test_changed_deleted_extra_and_empty_unapproved_directory(self):
         first = self.stage()
