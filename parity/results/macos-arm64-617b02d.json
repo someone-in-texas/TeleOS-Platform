@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "617b02d7f153253259d3b78946a15dafdc42bcf7",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "PAD-11",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and python3 -I tests/bluez.py and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A simulated service checked the 25-second timeout, connection arrival and permission errors. Home listed two eligible pads and hid a keyboard. It refreshed the list, rejected stale actions and issued one connect on a double click. A mock bus exercised the C reader on macOS. No actual Bluetooth service, system settings panel or controller was used. Physical discovery, seat matching and the 16-minute reconnect remain open."
+    },
+    {
+      "id": "PAD-10",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The hidden console used Join and Stop searching with a simulated service. It tested virtual SDL input, held Back, reordered players and used the rendered light and sleep actions for the second simulated Switch controller. Removal returned focus to Back. Hardware support and native assistive technology remain unverified."
+    },
+    {
+      "id": "PAD-12",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "On synthetic Bluetooth links, a delayed Pro readback during a swap left the current light masks at 1 and 3. A manual request for Player 2 emitted mask 3. A sleep reply kept both connections live until actual removal of the simulated endpoint. Unit tests checked timeouts and stale actions. Physical output, retry and disconnect behavior still need testing."
+    },
+    {
+      "id": "PAD-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A synthetic picker opened from Controller Types and from Controllers. The console rejected an interrupted review, copied only the approved XML, displayed skipped and duplicate profiles and showed the imported USB report ID, size and capture mapping. Real picker and OS permission behavior remain open."
+    },
+    {
+      "id": "HOST-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The hidden console canceled synthetic discovery at a display transition and on loss of focus. It blocked paired-device actions in the full-screen layout, cleared the list during a sheet or controller takeover, blocked TeleOS photo capture and delivered the changed display mode to a suspended game. Visible window manager behavior and actual OS prompts remain open."
+    },
+    {
+      "id": "HOST-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The rendered controller row showed a one-bar critical warning, two seat lights and the transition to charging. The Pro row reported vibration support. A virtual 9 percent device preceded a synthetic host warning. Unit checks covered percentage rounding and all five bar values. Hardware readings, alert audibility and assistive technology remain open."
+    }
+  ]
+}

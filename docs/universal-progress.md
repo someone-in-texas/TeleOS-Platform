@@ -1,8 +1,8 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `b96cab3f9755fb028717e8b79d604b1664a938b7` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `617b02d7f153253259d3b78946a15dafdc42bcf7` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
-The observations cover 113 distinct requirements on the voluntary macOS ARM64 target. There are 112 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
+The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
@@ -16,6 +16,7 @@ The observations cover 113 distinct requirements on the voluntary macOS ARM64 ta
 | [10 · dcde8fe](../parity/results/macos-arm64-dcde8fe.json) | 7 | Personal projects, player settings, notices, Git and standalone previews |
 | [11 · 87b4354](../parity/results/macos-arm64-87b4354.json) | 2 | Installation review, application storage and restart checks |
 | [12 · b96cab3](../parity/results/macos-arm64-b96cab3.json) | 3 | Battery status, first layout and return from a simulated secondary display |
+| [13 · 617b02d](../parity/results/macos-arm64-617b02d.json) | 6 | Controller import, simulated pairing, player commands and status |
 
 ## Reproduce
 
@@ -27,6 +28,8 @@ npm test
 node tools/check-pads.cjs BUILD_ID
 node tools/check-power.cjs POWER_ID
 python3 -I tests/power_sources.py
+python3 -I tests/bluez.py
+python3 -I tools/bluetooth.py
 node tools/check-channels.cjs CHANNEL_ID
 node tests/replace-export.test.cjs --channels CHANNEL_ID
 npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID
@@ -41,7 +44,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 12 ran 511 tests without failures or skips. The separate native exchange suite ran eight checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 301 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 13 ran 526 tests without failures or skips. The separate native exchange suite ran eight checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 305 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -50,6 +53,12 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes across multiple public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Controller connections
+
+The hidden console used a simulated pairing service and a settings stand-in. It checked desktop transitions, a double click, a stale action, player labels, a long device name and protected photo capture. Two simulated Switch links checked manual lights and sleep through the player panel. Only device removal ended the second connection.
+
+Four C service tests used an in-memory BlueZ substitute on Apple Silicon. The optional Bluetooth helper compiled for all six targets. Its native device paths were never run. The Windows adapter leaves connection changes to Bluetooth Settings. The SDL helper has no device identity match for real paired seat labels. Actual discovery, permission prompts, connection changes, the 16-minute idle check and native desktop handoff remain open.
 
 ## Display and power checks
 
