@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "183e0625aeb3088e933d2010ea6f9c374ca3bf8d",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "PAD-13",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "The same synthetic page in Chromium and a separate WebKit 22625.2.8.11.9 view reported four sparse seats, 17 standard buttons, a neutral Home button, frozen controls and the same connection edges. A single-seat change preserved the other pad object. The test supplied frames without using hardware."
+    },
+    {
+      "id": "PAD-14",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "A supplied verified HORIPAD frame exposed the empty mapping with 16 buttons, five axes and a neutral hat during suspension in both engines. The Universal session check also used simulated Switch reports and a standard lookalike. Hardware matching remains open."
+    },
+    {
+      "id": "PAD-15",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "With a controlled page clock, released taps at ages 0, 79 and 80 ms appeared on one poll. A tap at 81 ms was absent. Instantaneous buttons were up and the latest stick value survived. Chromium and WebKit traces agreed. Delivery latency on physical devices remains open."
+    },
+    {
+      "id": "PAD-16",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "Both engines rejected invalid counts and hid excluded players immediately. In Universal a reload while suspended restored the manifest maximum, moved the visible pad to the new seat and presented a neutral held input on launch. The hardware route and official app remain unverified."
+    },
+    {
+      "id": "WEB-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "Two synthetic pages gave identical traces in Chromium 156.0.8078.159 and a separate WebKit 22625.2.8.11.9 view running the pinned bridge. Both observed the version 1 keys, property descriptors and expected host messages. The first inline script in Universal also saw current display and input state. This did not launch the official app."
+    },
+    {
+      "id": "WEB-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "An inserted picker, changed children and replacement element each showed one controller action. An unrelated binding survived. A malformed selector left the picker alone. The same two traces and messages were observed in both engines. Native Controllers navigation in the Mac app remains open."
+    },
+    {
+      "id": "WEB-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and npm run play:smoke -- --bundle official macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "Synthetic blur and suspend preceded focus and resume once in both engines. Universal also retained the existing game, neutralized pads and suspended its timers and media clocks. A replacement page loaded while suspended observed suspension in the first script. Actual system activation and audio routing remain open."
+    },
+    {
+      "id": "WEB-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "Normal closure delivered teleos:close then pagehide. A local debugger held the close listener in a separate page. The single fallback fired at 1503 and 1502 ms. Both fresh documents saw the earlier save and a synchronous write made as the debugger detached. Late host commands were ignored. This does not guarantee a final write after a stall or power loss."
+    },
+    {
+      "id": "WEB-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "The two engines agreed on declared and malformed selectors, download links, input type changes, the fullscreen attribute and restoration of controls. Universal also launched directly into simulated fullscreen and reloaded windowed. Physical window changes remain unverified."
+    },
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run storage:smoke -- macos-arm64 and npm run storage:smoke -- --bundle official macos-arm64",
+      "observed": "The starter and official bundles each ran in three separate native processes sharing a temporary store per test. IndexedDB writes on the first and second launches reached the next process. A synchronous local storage close marker survived both restarts. Only synthetic stores were opened."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64 and npm run storage:smoke -- --bundle official macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "Comet Run 4.0.1 earned 42 stars and bought 12 upgrades on an accelerated tour. Chromium and standalone WebKit produced identical scores and 9875 ghost samples across 14 courses. Three Universal launches retained a live flight and champion beside damaged, future and earlier 12-course records. Pilot six resumed independently. A quota failure showed a warning and preserved all six strings. Official app and sudden power loss tests remain open."
+    }
+  ]
+}

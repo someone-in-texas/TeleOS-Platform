@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `74fc5536f5a91b3a1fb0ff4c8ed58e5c12a034cf` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `183e0625aeb3088e933d2010ea6f9c374ca3bf8d` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -24,6 +24,7 @@ The observations cover all 114 requirements on the voluntary macOS ARM64 target.
 | [18 · 8182154](../parity/results/macos-arm64-8182154.json) | 8 | Shared games and mappings, source review, recovery and reminder continuity |
 | [19 · a925823](../parity/results/macos-arm64-a925823.json) | 3 | Local Mac app assembly, strict verification and isolated launch |
 | [20 · 74fc553](../parity/results/macos-arm64-74fc553.json) | 8 | Game Internet access, offline play and access changes on update |
+| [21 · 183e062](../parity/results/macos-arm64-183e062.json) | 11 | Cross-engine API and Comet Run comparisons, close timeout and six pilot files |
 
 ## Reproduce
 
@@ -45,13 +46,15 @@ npm run build -- all --bundle official --theme --orbit
 npm run smoke -- --built macos-arm64
 npm run play:smoke -- macos-arm64
 npm run play:smoke -- --bundle official macos-arm64
+node tests/webkit.cjs --bundle official
+npm run storage:smoke -- macos-arm64
 npm run storage:smoke -- --bundle official macos-arm64
 npm run console:smoke -- macos-arm64
 npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 20 ran 658 tests without failures or skips. The separate native exchange suite ran 20 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 325 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 21 ran 660 tests without failures or skips. The separate native exchange suite ran 20 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 328 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -60,6 +63,16 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Compare game behavior in WebKit and Chromium
+
+Build 21 used the original public bridge in a standalone WebKit 22625.2.8.11.9 view with a memory-only store. Two synthetic pages produced the same traces in WebKit and Universal. The tests covered API shape, dynamic controller buttons, malformed selectors, fullscreen controls and tap retention through 80 ms. A Universal reload during suspension observed the updated controller and current window mode before the first cartridge script.
+
+Comet Run 4.0.1 loaded from the same verified package in each engine. An accelerated pilot cleared 14 courses, earned 42 stars and bought all 12 upgrades. Both engines produced the same final scores and 9,875 lane and score samples. The trace SHA-256 was `657ef45126cccde1dbb3d78ef2c15457f8b2c0296be824b8ef968723e17a3110`. The pilot calls the game's simulation with steering and boost inputs. The check does not measure drawing 14 courses in real time.
+
+Three Universal processes shared a new test store. Flight progress, bests and ghosts survived a restart alongside damaged, future and earlier 12-course examples. A sixth pilot continued independently. The browser's quota warning appeared on a failed save while all six stored strings remained unchanged. A separate paused close handler triggered one fallback after about 1.5 seconds. A synchronous write finished during teardown on this run. Completion of a final write after an interruption remains uncertain.
+
+No Mac installation or player records were used. The standalone WebKit check covers page behavior only. Repeat these scenarios on the official reference host and on each native Universal target.
 
 ## Game Internet access
 
