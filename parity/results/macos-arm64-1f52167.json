@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "1f521674a2076426532bd5b0dda16a9e2894e63f",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm test",
+      "observed": "A synthetic public recommendation established missing package and numeric repository IDs only after explicit review. A later branch change left the earlier preview usable. Node checks also rejected changed owners and a reused tag. Live GitHub responses remain unverified here."
+    },
+    {
+      "id": "SHOP-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64",
+      "observed": "The console returned to the original shelf position after resolving an unknown game ID. Reopening the same position with an empty display cache showed the verified game title."
+    },
+    {
+      "id": "SHOP-07",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A preview on an installed game offered the next eligible commit and an Updates shelf. The desktop and virtual controller reviews showed distinct revisions for the same version. Completing the update removed the offer."
+    },
+    {
+      "id": "SHOP-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64",
+      "observed": "A bookmark created before the package ID was known still matched the same source after verification. The saved listing could be removed from Wishlist. Cancellation made no package request."
+    },
+    {
+      "id": "SHOP-11",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "An untrusted recommendation needed a separate desktop checkbox. After explicit trust a virtual controller could accept a compatible game and a same-channel update. Moved revisions failed before the first game download. No physical controller was used."
+    },
+    {
+      "id": "SHOP-13",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A virtual controller canceled a trusted recommendation and accepted a new prompt after neutral, Right and a fresh press. A second confirmation updated the game. Native device timing remains open."
+    },
+    {
+      "id": "SHOP-16",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm test",
+      "observed": "An unpinned listing stayed outside daily checks. A manually verified pin with resolved IDs joined the review list. A simulated settings failure during refresh left the old preview and identity intact. The next revision reopened offline."
+    },
+    {
+      "id": "UPD-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "An unpinned recommendation created a direct repository receipt. Removing the synthetic shop preserved the installed source in Settings. The updated game reopened with its original score. Personal project promotion and live sources need independent checks."
+    },
+    {
+      "id": "UPD-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and npm test",
+      "observed": "A commit-policy game advanced to a new revision at the same displayed version, keeping the previous copy in recovery. Unit checks rejected that version for an installed version-policy copy. Transport responses were simulated."
+    }
+  ]
+}
