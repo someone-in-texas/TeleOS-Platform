@@ -167,3 +167,9 @@ A fresh guest repeated the combined check on the same revision with the original
 The translated guest ran the official desktop check before the starter. Chromium distinguished a filename containing `%20` from one containing a space. Both the source and compiled log opened and reloaded with a literal percent sign in the path.
 
 A separate timing experiment instrumented a disposable copy to count controller and game update checks. The channels-only run logged a graphics process exit and reached Public Shops at 78.4 seconds. It exceeded the existing 90-second guard. The instrumented run provided no desktop result.
+
+## Build 45
+
+[Build 45](../parity/results/linux-x64-c2561c1.json) at `c2561c1b0fc16c51a37e503b2a172e20a3d68bc0` passed 881 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop checks recorded 64 and 68 observations. WebGL 2 remained unavailable on the virtual display. All 251 starter files and 340 official files matched the corresponding Linux output built on Apple Silicon.
+
+The [controller and review checks](universal-progress.md#controller-rounding-and-update-review) included two motor step boundaries sent through the game bridge. A separate 64-item update review used the compiled channel helper. Marking the last controller folder as pinned and putting the same XML back invalidated approval before any network request. The combined controller, power and channel check reached shutdown in 82.8 seconds. The run with channels alone reached shutdown in 57.8 seconds.

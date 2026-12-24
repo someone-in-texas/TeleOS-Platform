@@ -201,6 +201,12 @@ The guest checked the offline inputs, created a game, controller and shop in a d
 
 Chromium opened a game with a percent sign in its entry name. The guest read distinct files for a space and the literal characters `%20`. See the [reader comparisons](universal-progress.md#literal-filenames-and-release-metadata). The combined virtual controller, power and channel check reached shutdown in 74.6 seconds. A second run with channels alone reached shutdown in 27.9 seconds.
 
+## Build 45
+
+[Build 45](../parity/results/linux-arm64-c2561c1.json) at `c2561c1b0fc16c51a37e503b2a172e20a3d68bc0` passed 881 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop checks recorded 64 and 68 observations. WebGL 2 remained unavailable on the virtual display. All 251 starter files and 340 official files matched the corresponding Linux output built on Apple Silicon.
+
+The [controller and review checks](universal-progress.md#controller-rounding-and-update-review) included two motor step boundaries sent through the game bridge. A separate 64-item update review used the compiled channel helper. Marking the last controller folder as pinned and putting the same XML back invalidated approval before any network request. The combined controller, power and channel check reached shutdown in 72.5 seconds. The run with channels alone reached shutdown in 24.9 seconds.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

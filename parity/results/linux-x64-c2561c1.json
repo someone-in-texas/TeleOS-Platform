@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "c2561c1b0fc16c51a37e503b2a172e20a3d68bc0",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "MENU-05",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The primary modifier with comma opened Settings, with Shift and S captured Home, and with Return suspended a running game. Check system shortcuts and other keyboard layouts on a visible desktop. All six Mac defaults matched in the logical shortcut comparison. OS ownership of physical keys needs a separate interactive check."
+    },
+    {
+      "id": "MENU-06",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The recorder rejected a bare key, a duplicate and Quit. Escape canceled, Backspace cleared Home and the freed shortcut opened Controllers. Separate and full resets restored the displayed defaults. The comparison matched display, validity and conflict results for 10,944 logical Mac assignments."
+    },
+    {
+      "id": "HOST-07",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "Simulated charge readings showed amber at 15 percent, a red warning at 14 and a reset on external power. The system battery reader was off. Matched the Mac severity and warning sequence for 847 synthetic power samples, including 22 warnings. A real battery and wake transition remain untested."
+    },
+    {
+      "id": "HOST-08",
+      "status": "blocked",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "Compared the low controller battery decision on all 256 synthetic status bytes. Real discharge, wake and charging alerts require hardware."
+    },
+    {
+      "id": "PAD-06",
+      "status": "blocked",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "Matched 1,801 synthetic reports per driver, including input rejection and calibrated values. Physical Bluetooth identity and input reports still need both models."
+    },
+    {
+      "id": "PAD-12",
+      "status": "blocked",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The recorded sequence included light and sleep commands as part of 1,411 output decisions per driver. Real LED readback and actual disconnect remain untested."
+    },
+    {
+      "id": "PAD-17",
+      "status": "blocked",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers. Ran the hidden game bridge with simulated controllers.",
+      "observed": "The comparison agreed for all 100 advertised Pro levels and all 98 internal boundaries with adjacent floating point values. The bridge exercised two of these boundaries and a stop on both simulated handles. A physical motor test remains outstanding."
+    },
+    {
+      "id": "STAT-01",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "A launch that lost focus stayed unplayed. A sheet interrupted the foreground counter without adding time and the game later resumed. Check long sessions and sleep separately. The nine synthetic sessions and 22 duration labels matched the recorded results."
+    },
+    {
+      "id": "STAT-02",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The synthetic timeline split twenty minutes evenly across two local dates ending on leap day. Rankings retained a removed title. Time zone changes remain open. Matched the recorded day splits, peak dates and eight library orders, including changes to the local clock."
+    },
+    {
+      "id": "STAT-03",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The calendar showed 42 dates. A game record opened on leap day. The test selected a removed title, changed periods, reached an empty month and returned to Today. Check more locales. All 70 calendar grids and 210 play summaries agreed with the Mac results."
+    },
+    {
+      "id": "UPD-02",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Ran a disposable library with one game and 63 controller packages using the compiled channel helper. Changed the last controller folder marker after review and restored the same XML.",
+      "observed": "Daily checks started off. Stop canceled the first simulated check without recording a completion. With a suspended game a later check found two updates. Hiding one left a single Settings badge. The original approval stopped before any network request. A new group review declined the changed library while the unaffected game still had an individual review."
+    },
+    {
+      "id": "UPD-04",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. Ran a disposable library with one game and 63 controller packages using the compiled channel helper. Changed the last controller folder marker after review and restored the same XML.",
+      "observed": "Each full review used one grouped channel scan for 64 items. Pinned status took precedence over the restored source declaration."
+    },
+    {
+      "id": "UPD-08",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. Ran a disposable library with one game and 63 controller packages using the compiled channel helper. Changed the last controller folder marker after review and restored the same XML.",
+      "observed": "The newly marked package with no matching receipt blocked both the pending approval and another group review. No direct fallback or network request occurred."
+    }
+  ]
+}

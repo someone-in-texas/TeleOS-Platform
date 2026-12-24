@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `bf15e1b02337378bc73f73826e0de1ecf050b64b` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `c2561c1b0fc16c51a37e503b2a172e20a3d68bc0` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -87,6 +87,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [44 · bf15e1b](../parity/results/macos-arm64-bf15e1b.json) | 7 | Local game paths, log imports and release declarations compared with Swift |
 | [44 · Linux ARM64 guest](../parity/results/linux-arm64-bf15e1b.json) | 7 | Literal filenames in Chromium and recorded reader comparisons |
 | [44 · Linux x64](../parity/results/linux-x64-bf15e1b.json) | 7 | The same cases under Rosetta for Linux |
+| [45 · c2561c1](../parity/results/macos-arm64-c2561c1.json) | 13 | Controller packets, shortcut conflicts, play history and pinned update review |
+| [45 · Linux ARM64 guest](../parity/results/linux-arm64-c2561c1.json) | 13 | Recorded comparisons, simulated inputs and a changed channel marker |
+| [45 · Linux x64](../parity/results/linux-x64-c2561c1.json) | 13 | The same checks under Rosetta for Linux |
 
 ## Reproduce
 
@@ -120,7 +123,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 44 ran 874 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 45 ran 881 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -129,6 +132,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Controller rounding and update review
+
+Build 45 compared every advertised Pro Controller level at full precision. On Node 22.12.0 the previous calculation differed from the Mac reader in the last bit of 21 levels. On Node 24.24.0 the same calculation already matched. The difference changed 15 synthetic output packets at the boundaries between steps. With the corrected table, the readers agreed at all 100 levels, all 98 internal midpoints and the representable values just above and below each midpoint. The hidden game also sent two boundary values through Chromium, the bridge and the host. Physical motor response remains untested.
+
+The offline comparisons in `node --test tests/recorded.test.cjs` now include controller reports and packets, host power, shortcuts and Play Stats. Both Node 22.12 and 24.24 ran the full suite on Apple Silicon. The recorded comparisons also ran under four locales with the test environment set to Kathmandu time. The live reference checks use the pinned Swift readers.
+
+A disposable library contained one game and 63 controller packages. A full update review used one grouped marker scan. After the review, the test placed a pinned channel marker on the last mapping and restored the original XML. Both approval and a second group review stopped without a network request. The unaffected game was still eligible for individual review. Each system used its own compiled helper.
 
 ## Literal filenames and release metadata
 
@@ -203,7 +214,7 @@ node tests/mac-switch.cjs
 node tests/mac-identity.cjs
 ```
 
-The results matched for eight game orders, 70 calendar grids, 210 play summaries, 10,944 shortcut assignments, 3,010 input traces, 300 seat changes, 64 player masks, 847 host readings and 256 Switch battery bytes. Each Switch profile agreed on 1,801 reports and 1,117 output decisions. The earlier comparisons exposed a combining accent rejection and a single-precision stick threshold. A grouped test also found that the Home calendar could keep an old time zone. The corrected cases are covered in Universal.
+The results matched for eight game orders, 70 calendar grids, 210 play summaries, 10,944 shortcut assignments, 3,010 input traces, 300 seat changes, 64 player masks, 847 host readings and 256 Switch battery bytes. Each Switch profile agreed on 1,801 reports and 1,411 output decisions. The earlier comparisons exposed a combining accent rejection and a single-precision stick threshold. A grouped test also found that the Home calendar could keep an old time zone. The corrected cases are covered in Universal.
 
 Repository readers agreed on 1,028 address cases and 156 branch names after a correction to whitespace handling. The tests also matched 120 update trailer messages, 137 version inputs, 14,400 order comparisons and 2,466 tag comparisons. They used no remote account or live tags.
 
