@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "409ee00d82a4ba9fe68fe7c778ad0c3adfff2f8c",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, Electron 45.8.2. npm run console:smoke -- macos-arm64 with disposable offscreen content.",
+      "observed": "Chromium exposed the selected cover inside the Games toolbar. A simulated desktop focus change updated the highlighted row and aria-current for both Cancel and Close Game. VoiceOver remains untested."
+    },
+    {
+      "id": "HOME-12",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, Electron 45.8.2. npm run console:smoke -- macos-arm64 with disposable offscreen content.",
+      "observed": "Cancel had initial focus. Return on Cancel and the title bar dismiss control kept the same game suspended, even after selecting Close Game. Space on the focused Close Game row ended the session. No real input device was used."
+    },
+    {
+      "id": "MENU-04",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, Electron 45.8.2. npm run console:smoke -- macos-arm64 with disposable offscreen content.",
+      "observed": "The hidden window accepted Return and Space on controls focused independently of arrow navigation. A title bar dismiss action overrode an earlier row choice. Full keyboard and input method coverage remains open."
+    },
+    {
+      "id": "PHOTO-02",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0, Electron 45.8.2. npm run console:smoke -- macos-arm64 with disposable offscreen content. Also ran the official selection with controllers, power, channels, theme, Orbit Arcade and snapshots.",
+      "observed": "The simulated Linux reader path kept focus on the cover. A marker pixel on the screenshot notice disappeared during both overlapping captures and stayed hidden until the last restoration. The first combined run missed a controller panel screenshot. A repeat passed."
+    }
+  ]
+}

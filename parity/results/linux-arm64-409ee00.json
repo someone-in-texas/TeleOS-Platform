@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "409ee00d82a4ba9fe68fe7c778ad0c3adfff2f8c",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization. Electron 45.8.2 and Signal Bench in a disposable profile. Orca 48.1 on X11 and nested Weston Wayland, simulated keyboard, AT-SPI focus and speech output log.",
+      "observed": "Orca announced title, player count and New on Home. Only the selected game held focus. The reader entered focus mode and announced Suspended after returning from the game. Actual audio output was muted."
+    },
+    {
+      "id": "HOME-10",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization. Electron 45.8.2 and Signal Bench in a disposable profile. X11 window with synthetic keyboard and pointer input, desktop accessibility actions and screenshots.",
+      "observed": "Shift+F10 opened the selected cover menu. Game Details focused Play Game. The Show in Folder action selected the correct cartridge.xml in Thunar. Other file managers remain untested."
+    },
+    {
+      "id": "HOME-12",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization. Electron 45.8.2 and Signal Bench in a disposable profile. Orca 48.1 on X11 and nested Weston Wayland, simulated keyboard, AT-SPI focus and speech output log.",
+      "observed": "Backspace selected Cancel. Escape kept the game suspended. After resuming, Signal Bench advanced to Pulse 2. On the second close attempt the spoken name and highlight both changed to Close Game. Return removed the suspended state."
+    },
+    {
+      "id": "MENU-03",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization. Electron 45.8.2 and Signal Bench in a disposable profile. X11 window with synthetic keyboard and pointer input, desktop accessibility actions and screenshots.",
+      "observed": "All six desktop menus opened. Launch initially showed Home and Signal Bench. After suspension it offered Resume Game. Selecting Resume returned to the running counter. Other platforms and the full enablement matrix need checks."
+    },
+    {
+      "id": "MENU-04",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization. Electron 45.8.2 and Signal Bench in a disposable profile. Orca 48.1 on X11 and nested Weston Wayland, simulated keyboard, AT-SPI focus and speech output log.",
+      "observed": "I reached Play Game in Details. Escape returned to the selected cover, V opened Gallery, L opened the game log and Tab announced its link. The separate X11 check used P to open Power and Return on Cancel to keep the console open."
+    },
+    {
+      "id": "LOG-01",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization. Electron 45.8.2 and Signal Bench in a disposable profile. Orca 48.1 on X11 and nested Weston Wayland, simulated keyboard, AT-SPI focus and speech output log.",
+      "observed": "Tab announced the Start the check link. Escape returned to the same suspended game. AT-SPI reported focus in both the reader and its separate toolbar. Navigation between these documents needs review."
+    },
+    {
+      "id": "PHOTO-02",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization. Electron 45.8.2 and Signal Bench in a disposable profile. Orca 48.1 on X11 and nested Weston Wayland, simulated keyboard, AT-SPI focus and speech output log.",
+      "observed": "Ctrl+Shift+S displayed the Home screenshot thumbnail and Orca announced Screenshot saved. The next V opened Gallery without a manual focus change. Notice timing and shutter audio need independent checks."
+    },
+    {
+      "id": "PHOTO-04",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 under Apple Virtualization. Electron 45.8.2 and Signal Bench in a disposable profile. Orca 48.1 on X11 and nested Weston Wayland, simulated keyboard, AT-SPI focus and speech output log.",
+      "observed": "With one saved picture the focused photo announced the Home source, timestamp and Original effect. Escape returned to the same game card. This run did not compare sorting or paging with a larger library."
+    }
+  ]
+}

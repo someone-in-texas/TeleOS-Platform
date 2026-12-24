@@ -39,3 +39,9 @@ These diagnostics provide no native Windows observations. Repeat installation, i
 At `5406c68fb366e83e3414ac045c6e193db4aeb45e` the normal Windows x64 build command with the official bundle completed in 18 seconds under QEMU and Wine. The input scanner uses bounded, overlapping blocks to locate case-insensitive prefixes. It applies each matching rule to the original bytes, including matches that extend beyond a block. No build timeout changed. This was one emulated measurement.
 
 The combined Node check returned a failure. Wine reported ENOTSUP when the validator test tried to create a Windows junction. Comet Run reached its load deadline and the outer smoke guard reported a timeout. The launcher exited with status 1. The VM then ran out of memory during a probe, before storage could run. A separate ARM64 QEMU guest booted Linux but Wine startup did not complete within the 70-second observation window. Neither result establishes native compatibility.
+
+### Build 37
+
+Two fresh QEMU guests used Wine 10, Windows x64 Node 24.24.0, Python 3.13.12 and Electron 45.8.2 at `409ee00d82a4ba9fe68fe7c778ad0c3adfff2f8c`. The Windows smoke probe and the official storage check each reached the launcher deadline and returned status 1. The surrounding diagnostics completed. Neither run establishes that the desktop or game storage works on Windows.
+
+Of 30 targeted Node tests, 29 passed. A check of invalid screen reader flags expected exit code 1 but received no status within its five-second child process limit. A separate diagnostic allowed up to 30 seconds for each of those four invalid invocations. Each rejected the arguments with usage text and code 1, taking 2.48 to 5.88 seconds. The original failure remains recorded. No launcher deadlines changed. Native Windows testing is still required.

@@ -121,6 +121,24 @@ Both **Shift+F10** and right-click opened the cover menu. Down and Enter opened 
 
 The starter and official desktop checks produced 36 and 38 valid observations. Both kept WEB-09 blocked. The console tests used hidden surfaces. The validator accepted signed zero and the single-digit positive forms used by the pinned Mac command. Actual controller input, a physical display and audible sound remain open.
 
+## Build 37
+
+[Build 37](../parity/results/linux-arm64-409ee00.json) at `409ee00d82a4ba9fe68fe7c778ad0c3adfff2f8c` passed 807 unit, 50 installation and 16 Git checks. The two hidden desktop runs produced 36 and 38 valid observations, both with WEB-09 blocked. Both SDL helpers compiled. The combined check with snapshots, virtual controllers, power and channels reached shutdown after 65.6 seconds. A second run with channels reached shutdown after 21.1 seconds.
+
+### Focus and screen reader checks
+
+A disposable Debian 13.8 ARM64 guest ran Orca 48.1 and Speech Dispatcher with output routed to a null sink. The checks compared Orca’s requested speech with desktop focus, screenshots and the resulting game state. Speaker output, braille and a physical session still need review.
+
+Start the screen reader before opening Universal. Use the starter selection and a fresh profile. The X11 run used `npm run console`. The Wayland run used a nested Weston compositor and `node tools/run.cjs --console linux-arm64` with the X11 display removed from the app environment. Both runs used the session preference for automatic detection.
+
+1. Focus Signal Bench and press **I**. Orca announced Play Game. **Escape** returned focus to the same cover.
+2. Press **Ctrl+Shift+S**. Orca announced “Screenshot saved.” **V** opened Gallery and announced the photo. **Escape** returned to Home.
+3. Press **Enter** to play, then **Enter** to send a test pulse. **Ctrl+Enter** suspended the game. **Backspace** focused Cancel. **Escape** preserved the session.
+4. Press **L** for the Developer Log and **Tab**. Orca announced “Start the check link.” The accessibility tree reported focus in both the log and its separate toolbar. **Escape** returned to the suspended cover.
+5. Resume and send another pulse. The counter read 2. Suspend again and press **Backspace**, **Down**, **Enter**. Both the highlight and speech identified Close Game. The cover lost its Suspended label.
+
+A separate X11 run used the desktop accessibility actions and simulated input. All six native menus opened. The selected game’s context menu opened with **Shift+F10**. Show in Folder selected `cartridge.xml` in Thunar. The Launch menu gained Resume Game after suspension and returned to the same session. Cancel dismissed the Power dialog.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
