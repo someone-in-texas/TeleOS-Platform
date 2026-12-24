@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "ae0eb780dd5e94f8c69fc8e307e5ccb4ea06b107",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "partial",
+      "method": "Apple M5, macOS. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "Five window sizes from 850 × 510 through 1530 × 590 included a tall viewport and a wide one. The focused tile measured 275 reference units after rounding. The focus ring cleared the heading and shortcuts. No physical display comparison."
+    },
+    {
+      "id": "HOME-05",
+      "status": "partial",
+      "method": "Apple M5, macOS. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "An overwide title shrank to fit. The long, wide and accented examples kept the full title text. Truncation was allowed only at 59 percent size. Selecting the short title restored its original size. The player count stayed within the window."
+    },
+    {
+      "id": "STAT-03",
+      "status": "partial",
+      "method": "Apple M5, macOS. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels. Compared a synthetic history in a hidden copy of the pinned Mac statistics view.",
+      "observed": "February 2024 showed nine active days, 5h 48m and eight ranked games. Month to All Time and back kept the scroll position. Selecting a removed game and clearing the filter restored the top of the list. A separate SwiftUI check reproduced both scroll behaviors."
+    },
+    {
+      "id": "PHOTO-01",
+      "status": "partial",
+      "method": "Apple M5, macOS. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "With the screen reader setting simulated, the test first observed a green thumbnail. Two overlapping Home captures excluded it. Releasing just one capture left it hidden. This verifies a sampled location in Chromium."
+    },
+    {
+      "id": "UPD-01",
+      "status": "partial",
+      "method": "Apple M5, macOS. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels. Also ran node tools/check-channels.cjs with the native helper on a temporary volume.",
+      "observed": "The helper returned the expected markers across 35 test folders. A Git folder was excluded on a subsequent scan and a replaced folder lost its prior marker. Selected packages were rechecked during installation. No migration was attempted."
+    },
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5, macOS. npm run storage:smoke, npm run desktop:check -- --native macos-arm64 and file identity tests. Both bundle selections.",
+      "observed": "The starter and Comet Run each retained DOM storage and IndexedDB across processes. A disappearing temporary LevelDB file no longer blocked startup. Link and file replacement checks remained active. No existing player data was used."
+    },
+    {
+      "id": "PHOTO-04",
+      "status": "partial",
+      "method": "Apple M5, macOS. node tests/mac-photos.cjs with the pinned Mac PhotoStore in an isolated test directory.",
+      "observed": "Both readers returned the same 137 photo IDs in each of six orders. Test data included four opaque and four translucent originals, edited copies and nested edits. This comparison did not drive the Gallery with a physical controller."
+    },
+    {
+      "id": "PHOTO-05",
+      "status": "partial",
+      "method": "Apple M5, macOS. node tests/mac-photos.cjs. Compared displayed color over black and white against the pinned Mac filters.",
+      "observed": "Each of eight filters processed 1,028,802 opaque and 207,854 translucent pixels. Alpha differed by at most one step. Composited color error peaked at 25.8 for Neon Glow on translucent inputs. The filters remain approximations."
+    }
+  ]
+}

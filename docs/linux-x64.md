@@ -125,3 +125,9 @@ The first starter desktop check completed. The official game check timed out wit
 [Build 38](../parity/results/linux-x64-99ad80e.json) at `99ad80eb9453db81120965d835df534225933aba` completed 813 unit, 50 installation and 16 Git checks under Rosetta for Linux. A local game with inline title markup, a CDATA version and two 4,097-byte selectors passed review, launch, full-screen control checks and removal. The separate channels run reached shutdown at 78.0 seconds. The combined virtual controller, power and channels check entered public shops at 83.8 seconds and exceeded the 90-second limit. That failure left the run at status 1.
 
 The starter and official desktop checks both completed with 36 and 38 observations. The video checks verified three seeks in each run. Chromium logged GPU process exits with code 5. WebGL 2 remained blocked in both checks.
+
+## Build 39
+
+[Build 39](../parity/results/linux-x64-ae0eb78.json) at `ae0eb780dd5e94f8c69fc8e307e5ccb4ea06b107` ran on the translated x86-64 guest. With default concurrency, two runs stopped on the synthetic Bluetooth discovery test. Closing the panel immediately gave the child 400 ms to start Node, process the message and exit. The helper reached the forced shutdown limit. There was no radio or paired hardware.
+
+The same revision passed all 827 tests with `node --test --test-concurrency=2 "tests/*.test.cjs"`. All 50 installation and 16 Git checks passed. The combined virtual controller, power and channels check reached shutdown at 81.3 seconds, inside the 90-second limit. The separate channels check and both desktop checks completed, with 36 and 38 desktop observations. Each desktop result blocked WEB-09 for unavailable WebGL 2. The translated timing is sensitive to workload.

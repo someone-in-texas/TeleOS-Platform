@@ -1,12 +1,12 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `99ad80eb9453db81120965d835df534225933aba` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `ae0eb780dd5e94f8c69fc8e307e5ccb4ea06b107` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
 A separate [ARM64 Linux guest run](linux-arm64.md) produced 65 virtualized observations. On both X11 and nested Wayland, Orca announced Details, Gallery, the log link and the highlighted Close Game choice. The desktop accessibility tree reported focus in two documents during log review. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
 
-The [emulated Linux x64 runs](linux-x64.md) cover 58 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. In build 35 a separate combined check with controllers, power and channels timed out under Rosetta. Both desktop checks completed. In build 36 the combined check completed. The first desktop run stopped on a video seek. Both desktop checks completed on a separate run at the same revision. In build 37 both the combined check and the official game check timed out. The two desktop checks completed on a separate run at the same revision. In build 38 the combined check exceeded 90 seconds. The channels and desktop checks completed. Neither method counts toward native coverage.
+The [emulated Linux x64 runs](linux-x64.md) cover 58 requirements. In build 39 the combined controller, power and channels check reached shutdown after 81 seconds under Rosetta for Linux. Builds 35, 37 and 38 exceeded the 90-second limit. The translated checks and earlier QEMU runs cannot establish native performance or count toward native coverage.
 
 [Windows development checks](windows-checks.md) cover cross-built helpers and experiments under Wine on translated Linux. Neither Windows target has a native result.
 
@@ -69,6 +69,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 58 requirements. Three checks 
 | [38 · 99ad80e](../parity/results/macos-arm64-99ad80e.json) | 6 | Installed XML, controller selectors, desktop capture, profile recovery and MP4 seeks |
 | [38 · Linux ARM64 guest](../parity/results/linux-arm64-99ad80e.json) | 5 | Installed games, controller and window selectors, audio capture and MP4 seeks |
 | [38 · Linux x64](../parity/results/linux-x64-99ad80e.json) | 4 | Local game review, both input selectors and MP4 seeks |
+| [39 · ae0eb78](../parity/results/macos-arm64-ae0eb78.json) | 8 | Home layout, Stats, screen reader captures, profile recovery, photo orders, filters and installation markers |
+| [39 · Linux ARM64 guest](../parity/results/linux-arm64-ae0eb78.json) | 6 | Home, Stats, overlapping captures, installation markers and recorded audio |
+| [39 · Linux x64](../parity/results/linux-x64-ae0eb78.json) | 5 | Home, Stats, overlapping captures and installation markers |
 
 ## Reproduce
 
@@ -101,7 +104,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 38 ran 813 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 39 ran 827 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -113,9 +116,9 @@ The hidden console used simulated responses to exercise Gallery review, four fea
 
 ## Compare captures and filters
 
-Follow the section “Compare the Gallery with Mac PhotoStore” in Universal’s `docs/console.md` to prepare the two reviewed Swift source files. On macOS with the developer tools, run `node tests/mac-photos.cjs`. The program builds only the pinned photo code and its test driver. It creates four opaque sRGB inputs and a disposable catalog. The two implementations agreed on all 69 photo IDs in each of six orders. The test also checked a title with combining accents and family emoji, saved times, original images, nested copies and rejection of an invalid image.
+Follow the section “Compare the Gallery with Mac PhotoStore” in Universal’s `docs/console.md` to prepare the two reviewed Swift source files. On macOS with the developer tools, run `node tests/mac-photos.cjs`. The program builds only the pinned photo code and its test driver. It creates four opaque and four translucent inputs in sRGB and a disposable catalog. The two implementations agreed on all 137 photo IDs in each of six orders. The test also checked a title with combining accents and family emoji, saved times, original images, nested copies and rejection of an invalid image.
 
-The following errors are absolute differences per RGB channel on a 0–255 scale. Each filter used 1,028,802 pixels. The sample covers synthetic images on one Apple Silicon machine. Neon Glow and Instant had the largest differences. Test real display profiles and transparent pixels separately.
+The following errors are absolute differences per RGB channel on a 0–255 scale. Each filter used 1,028,802 opaque pixels. The sample covers synthetic images on one Apple Silicon machine. Neon Glow and Instant had the largest differences. Display profiles still need testing on other hardware.
 
 | Filter | Mean difference | Maximum |
 | --- | ---: | ---: |
@@ -127,6 +130,19 @@ The following errors are absolute differences per RGB channel on a 0–255 scale
 | Twilight | 0.0086 | 1 |
 | Halftone | 0.0092 | 2 |
 | Instant | 2.3414 | 23 |
+
+The translucent sample used 207,854 pixels per filter. For each color channel the test compared its visible contribution over black and white. Opacity differed by at most one step out of 255. The remaining differences matter near sharp edges and in the Instant tone curve.
+
+| Filter | Mean difference | Maximum | Largest opacity difference |
+| --- | ---: | ---: | ---: |
+| Sepia | 0.1329 | 1 | 0 |
+| B&W | 0.1202 | 1 | 0 |
+| Wireframe | 0.1064 | 1 | 0 |
+| Neon Glow | 0.1462 | 25.8 | 1 |
+| Pixel | 0.1828 | 1.4 | 1 |
+| Twilight | 0.1224 | 1 | 0 |
+| Halftone | 0.1055 | 2 | 0 |
+| Instant | 0.8378 | 9 | 0 |
 
 The hidden desktop captured Home, games, panels and the Developer Log with its toolbar. A canceled capture wrote no photo. A saved shot displayed a thumbnail on a separate click-through surface and cleared the canvas on dismissal. The desktop opened the MyPhotos folder through a substitute file manager. Verify shutter sound, receipt placement on real displays and file manager behavior on each target.
 
@@ -153,7 +169,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms normally and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms in both samples. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 
@@ -183,9 +199,13 @@ The native helper tried all nine marker pairs for each of three operations. A sh
 
 Build 24 interrupted a game update and a mapping update in separate Node processes at five steps each. Before the new receipt was saved, the host withheld the item until it could verify and restore the registered version. After that write the new version stayed active. The saved turn survived all ten cases. In Settings → Updates → Review Interrupted Update, cancel left both folders intact. Restoring a shared copy kept its original channel. The helper also checked 54 marker and folder combinations for interrupted moves using temporary directories on macOS. See Universal’s `docs/updates.md` for the limits of automatic detection.
 
+Build 39 tested labels in five Home window sizes. The title now shrinks to fit before it truncates at 59 percent. Two overlapping captures excluded the screen reader thumbnail. The ranked games list retained its position between Month and All Time and reset on a game filter change, matching the pinned Mac statistics view with synthetic sessions.
+
+A disappearing LevelDB manifest had caused a startup failure in build 38. Startup now rechecks a removed file while still rejecting links and replacements. The channel helper reads groups of folders for the initial list. Installation still rechecks the individual selection. Launch and resume sounds reached the Linux ARM64 audio monitor in [a second test](linux-arm64.md#audio-after-the-launch-fix).
+
 Build 38 compared 163 manifests. The pinned Swift reader and the installed Universal reader agreed on 79 sets of fields and 84 rejections. This closes the five differences seen in build 35. Installed selectors share the 8 MiB manifest budget. Catalog and release declarations retain a 1,024-byte limit per selector. A local game exercised both controller and window selectors at 4,097 bytes each.
 
-The starter console initially refused a disposable browser profile during relaunch. A fresh repeat and both desktop checks completed. The combined controller check also completed with the screenshot fix. The video check now waits for a presented frame and a completed seek before it samples pixels. On the Linux ARM64 guest, captures from a PulseAudio null sink contained Home music, the shutter cue and shop music. Launch and resume were silent with sounds enabled.
+The starter console initially refused a disposable browser profile during relaunch. A fresh repeat and both desktop checks completed. The combined controller check also completed with the screenshot fix. The video check now waits for a presented frame and a completed seek before it samples pixels. On the Linux ARM64 guest, captures from a PulseAudio null sink contained Home music, the shutter cue and shop music. Launch and resume were silent with sounds enabled in that build.
 
 Build 37 checked focus on Cancel, Close Game and the title bar dismiss control. Enter and Space followed the focused button. A photo marker disappeared during two overlapping Home captures and returned after both completed. In the first combined Mac run the controller test missed a screenshot. A repeat at the same commit passed.
 

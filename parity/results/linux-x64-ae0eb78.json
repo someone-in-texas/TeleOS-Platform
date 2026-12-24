@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "ae0eb780dd5e94f8c69fc8e307e5ccb4ea06b107",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "emulated",
+      "method": "Debian x86-64 userspace under Rosetta for Linux in an ARM64 guest with Xvfb. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "Five window sizes from 850 × 510 through 1530 × 590 included a tall viewport and a wide one. The focused tile measured 275 reference units after rounding. The focus ring cleared the heading and shortcuts. No physical display comparison."
+    },
+    {
+      "id": "HOME-05",
+      "status": "emulated",
+      "method": "Debian x86-64 userspace under Rosetta for Linux in an ARM64 guest with Xvfb. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "An overwide title shrank to fit. The long, wide and accented examples kept the full title text. Truncation was allowed only at 59 percent size. Selecting the short title restored its original size. The player count stayed within the window."
+    },
+    {
+      "id": "STAT-03",
+      "status": "emulated",
+      "method": "Debian x86-64 userspace under Rosetta for Linux in an ARM64 guest with Xvfb. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "February 2024 showed nine active days, 5h 48m and eight ranked games. Month to All Time and back kept the scroll position. Selecting a removed game and clearing the filter restored the top of the list."
+    },
+    {
+      "id": "PHOTO-01",
+      "status": "emulated",
+      "method": "Debian x86-64 userspace under Rosetta for Linux in an ARM64 guest with Xvfb. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels.",
+      "observed": "With the screen reader setting simulated, the test first observed a green thumbnail. Two overlapping Home captures excluded it. Releasing just one capture left it hidden. This verifies a sampled location in Chromium."
+    },
+    {
+      "id": "UPD-01",
+      "status": "emulated",
+      "method": "Debian x86-64 userspace under Rosetta for Linux in an ARM64 guest with Xvfb. Electron 45.8.2. npm run console:smoke with the official bundle, theme, Orbit Arcade and channels. Also ran node tools/check-channels.cjs with the native helper on a temporary volume.",
+      "observed": "The helper returned the expected markers across 35 test folders. A Git folder was excluded on a subsequent scan and a replaced folder lost its prior marker. Selected packages were rechecked during installation. No migration was attempted."
+    }
+  ]
+}

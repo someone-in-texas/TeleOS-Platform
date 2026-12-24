@@ -151,6 +151,14 @@ A separate X11 run used Signal Bench with the official theme and Orbit Arcade. R
 
 Home music, the screenshot cue and shop audio reached the sink. Both launch and resume were silent with sounds on. The test observed samples from a virtual device. Speaker routing, latency and perceived quality require physical testing.
 
+## Build 39
+
+[Build 39](../parity/results/linux-arm64-ae0eb78.json) at `ae0eb780dd5e94f8c69fc8e307e5ccb4ea06b107` passed 827 unit, 50 installation and 16 Git checks under X11. The desktop checks produced 36 and 38 observations. The official console ran both with the channels helper alone and with virtual controllers, power and channels together. The five window sizes included an 860 × 708 case where an earlier font calculation clipped wide letters. A second capture request kept the inline thumbnail hidden when the first request ended.
+
+### Audio after the launch fix
+
+With the same null sink and demo as build 38, the test captured 20 intervals. With Home music off and sound effects on, launch, resume, shutter and return to Home all produced samples. The silent demo returned to zero. Turning effects off silenced those actions. Turning Home music back on restored the loop after a restart. Muting and unmuting the selected shop silenced and restored its music. A physical route, headset switch and perceived latency still need a listener.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
