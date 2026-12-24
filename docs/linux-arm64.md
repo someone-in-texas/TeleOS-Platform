@@ -71,6 +71,18 @@ A repeat at `86f33eed52a6f5b2230f5c8e7697c3e694d6be23` reproduced the 27-pixel e
 
 Use the same X11 setup as build 31. Launch Comet Run, press F11 and confirm the full-screen flag through the window manager. Capture the game with Ctrl+Shift+S. Go Home with Ctrl+H and take a second photo. Leave full screen, resume the game with Ctrl+Enter, repeat the full-screen cycle and close the console. Both resulting PNGs measured 1600 × 1000. One identified Comet Run 4.0.1, the other Home. This still leaves physical displays, scale changes, external speakers and independent Mac comparison open.
 
+## Build 33
+
+[Build 33](../parity/results/linux-arm64-7766a49.json) at `7766a497de00c03137189e7c1201855a3cc1a490` exercised the native GTK dialogs. An earlier X11 trial selected a valid file but focus returned to the parent just after the dialog completed. Universal now waits up to 250 ms for the parent to regain focus and rechecks the desktop state before using the result.
+
+Use the two display setups from build 31 with `npm run console -- --bundle official --theme linux-arm64`. Make a disposable copy of the Signal Bench fixture outside the checkout in a folder containing spaces. Record the checksums of every file.
+
+1. On Weston, press Ctrl+O, choose **Add Manually** and select the local option. Use Ctrl+L to enter the path to `cartridge.xml` and Alt+O to open it. The review identified Signal Bench and selected **Cancel**. Pressing Enter kept the library unchanged. Repeat the selection, approve the addition and quit. Exactly one local registration remained and all checksums matched.
+2. On Openbox, use a separate test game containing a file input and a download link backed by a text Blob. Have it show the selected name and text, then prepend `echo ` to the selected text for export. Use a clean folder with one file named `Lake test.txt` containing `evening tide` without a newline.
+3. Use the pointer to open the manifest, approve the game and select the input file inside it. Both the name and text reached the game. Save to `Result Log.txt` and verify the 17 output bytes. Try a second export to the existing input name. The host refused the transfer. The two files still contained the expected data after quit and the test game’s files matched the original checksums.
+
+The guest had no external filesystem access. Repeat with physical keyboards, accessibility tools and other desktop file pickers before relying on those paths.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

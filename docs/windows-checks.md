@@ -12,4 +12,12 @@ A separate experiment used Windows x64 Node 24.24.0 with Wine 10 in a disposable
 - A process could exit before its temporary executable could be deleted. Bounded cleanup retries removed all eight temporary directories in a repeat check. Running multiple test files together also exposed a stale local time zone in a calendar heading. Both orders of the affected tests then passed.
 - At `8dafb905f6ed0a66a7e98111bd2b7078f39cd5c9` Windows Node tried 133 test files in groups with `--test-isolation=none`. Of 728 reported tests, 703 passed, 24 failed and one was skipped. One file failed during loading. The result cannot be compared directly with the normal isolated suite. A test misread another filename as a native helper parameter. That regression was reproduced and fixed on Mac. The other failures involved junction creation and cleanup, missing Windows Python, and child processes ending unexpectedly. An ARM64 Wine bootstrap failed before Node could run.
 
+## Follow-up diagnostics
+
+On the same Wine and Rosetta setup, ten selected checks at `de58b127559146b26a6561073a5d8f118c8f9bf8` passed using the [Python 3.13.12](https://www.python.org/downloads/release/python-31312/) embedded distribution for Windows x64 and a disposable launcher supporting the test suite’s isolated invocation. These covered payload staging for all six targets, adapter, preview and resource checks.
+
+At `055bed35ada5aadf2ebaaf0d6b5dc446ef39fcec` all 30 portable replacement checks passed. Seven of ten storage tests passed. Wine rejected junction creation in the other three. The initial interruption scenario completed. Rosetta reported a selector error during each of the three remaining recovery tests.
+
+At `7766a497de00c03137189e7c1201855a3cc1a490` a Debian x64 guest under QEMU 10.0.13 ran Wine using software CPU emulation. The first three recovery scenarios completed. The suite reached its 510-second deadline before the fourth finished. The power check received two reports. The channel helper declined the volume and the virtual controller check stopped during device handoff. Separately, on the translated system, the Windows Electron binary reported 45.8.2. The sandboxed application probe exited with a Rosetta selector error.
+
 These diagnostics provide no native Windows observations. Repeat installation, interrupted update and recovery tests on NTFS. Exercise the chooser, focus changes, controller pairing, graphics, audio and a moved standalone preview on each desktop. Verify signing and removal before distribution.

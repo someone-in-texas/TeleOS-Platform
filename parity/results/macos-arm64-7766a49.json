@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "7766a497de00c03137189e7c1201855a3cc1a490",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "UPD-04",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-identity.cjs and npm test and npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID",
+      "observed": "GitHub normalization agreed for 1,028 cases across declaration and clone forms and 156 branch names. Universal now trims the same surrounding characters. Local Git and installed-source tests ran separately. No live upstream changed."
+    },
+    {
+      "id": "UPD-05",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-identity.cjs and npm test",
+      "observed": "Both readers returned the same result for 120 synthetic messages including malformed trailers. Tests also modelled first-parent paging and an earlier regular reminder. No live commit chain was requested."
+    },
+    {
+      "id": "UPD-06",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-identity.cjs and npm test",
+      "observed": "All 137 version inputs agreed on rejection or normalization and all 14,400 ordered pairs of valid versions agreed. Tested build metadata, numeric parts above the safe integer limit, text and prereleases. No real installation was upgraded."
+    },
+    {
+      "id": "UPD-07",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and pinned CartridgeKit with synthetic inputs. node tests/mac-identity.cjs and npm test",
+      "observed": "Both implementations agreed on 2,466 tag and version combinations. The unit suite exercised candidate selection, annotated tags and movement using fixtures. Remote publication and a real tag change remain open."
+    }
+  ]
+}

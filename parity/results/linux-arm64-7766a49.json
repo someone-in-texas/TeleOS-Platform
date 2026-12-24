@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "7766a497de00c03137189e7c1201855a3cc1a490",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-13",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization without a GPU. Run the Linux ARM64 console with the official bundle and theme. Use a GTK chooser on Weston 14 and Openbox, as in docs/linux-arm64.md.",
+      "observed": "On Wayland, Ctrl+O, Add Manually and Choose Local opened a native chooser. A manifest in a path containing spaces reached the Cancel-first review twice. Cancel kept zero registrations. Approval saved one Signal Bench entry. A separate X11 selection worked with a pointer. The source checksums stayed identical."
+    },
+    {
+      "id": "WEB-07",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5 using Apple Virtualization. On Openbox with a 1600 by 1000 Xvfb display, open a synthetic cartridge with a file input and a text Blob download. Use both GTK dialogs and try the original path for a second export.",
+      "observed": "The game received Lake test.txt through the native file input. The save sheet created Result Log.txt with 17 matching bytes. A second export to the original file failed and preserved its contents. Only those two files remained. No real user files or other desktop backends were tested."
+    }
+  ]
+}
