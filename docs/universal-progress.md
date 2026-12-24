@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `183e0625aeb3088e933d2010ea6f9c374ca3bf8d` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `79e9ec70d08da82e0314287dc09333e3b2f88d25` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -25,6 +25,7 @@ The observations cover all 114 requirements on the voluntary macOS ARM64 target.
 | [19 · a925823](../parity/results/macos-arm64-a925823.json) | 3 | Local Mac app assembly, strict verification and isolated launch |
 | [20 · 74fc553](../parity/results/macos-arm64-74fc553.json) | 8 | Game Internet access, offline play and access changes on update |
 | [21 · 183e062](../parity/results/macos-arm64-183e062.json) | 11 | Cross-engine API and Comet Run comparisons, close timeout and six pilot files |
+| [22 · 79e9ec7](../parity/results/macos-arm64-79e9ec7.json) | 10 | Home, accessibility, power indicators, game menus and frame intervals |
 
 ## Reproduce
 
@@ -54,7 +55,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 21 ran 660 tests without failures or skips. The separate native exchange suite ran 20 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 328 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 22 ran 674 tests without failures or skips. The separate native exchange suite ran 20 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 331 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -63,6 +64,16 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Check the desktop on a native machine
+
+In Universal, preview the steps with `npm run desktop:check -- --plan windows-arm64`. Substitute the target you intend to test. On the matching desktop use a clean checkout and follow Universal's `docs/targets.md`. Run with `--native` in place of `--plan`. Repeat with `--bundle official` for the reviewed game. Check the resulting local files in Platform using `python3 teleos.py results FILE`.
+
+On macOS ARM64 the starter produced 9 valid partial observations and the official selection produced 11. These runs used temporary storage. Neither command changes this inventory. Native Windows and Linux checks still need their own hardware.
+
+In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
+
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms normally and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 ## Compare game behavior in WebKit and Chromium
 
@@ -160,6 +171,6 @@ Universal’s `docs/installation.md` describes an offline developer check. Run `
 The latest run covered all eight library orders, a session crossing midnight into leap day, an imported 11-byte controller mapping and the two bundled Switch profiles. The virtual helper cannot operate physical devices. Bluetooth input reports and output packets were simulated in memory. Hardware requirements with partial observations still need real controllers and native drivers on each target.
 
 - The hidden window exercised the game, log and Home renderer. Dialog answers, focus changes, controllers, battery levels and some display changes were simulated. The test used a synthetic pilot in Comet Run 4.0.1, disposable local projects and the reviewed example shop. No other console or existing progress was involved.
-- WebGL pixels and local media checks ran with the compositor enabled. The sample measured offscreen scheduling. The graphics backend and physical display were not independently identified. Audio output was muted. Hardware latency, speakers, screen readers, all target-specific file dialogs and visual equivalence remain open.
+- WebGL pixels and local media checks ran with the compositor enabled. The sample measured offscreen scheduling. The backend came from Chromium. Independent hardware and display checks remain open. Audio output was muted. Hardware latency, speakers, screen readers, all target-specific file dialogs and visual equivalence remain open.
 - The desktop check registered a disposable local shop, rejected edits during review, installed a game and a controller mapping and exercised the game after removing the subscription. Settings used simulated public metadata and clipboard responses. The interactive build can check approved public sources. Live package downloads, authentication, Git checkout updates, crash recovery and the native file manager still need separate review. Keep the release review pending.
 - Run the same selection natively on each of the four primary desktops and both voluntary Mac targets. Use independent synthetic data on the official reference host for comparison. Review device evidence separately. See the [remaining slices](next/01-universal-parity.md) and [evidence rules](parity.md).

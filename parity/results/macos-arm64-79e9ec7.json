@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "79e9ec70d08da82e0314287dc09333e3b2f88d25",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Home used four window shapes including 850 × 510. A scaled 264-unit cover and its focus ring cleared the title and tools. The full shelf, shortcut palette and status bar were compared visually with pinned Mac screenshots. Actual Mac window and physical display comparisons remain open."
+    },
+    {
+      "id": "HOME-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Simulated Down twice focused All Games. Back restored the prior shortcut. Controller focus skipped Full Screen. Add Game showed Discover for a controller and Add after pointer motion. Physical handoff remains open."
+    },
+    {
+      "id": "HOME-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Synthetic 15 and 14 percent readings changed the meter from amber to red. Charging, external power without a percentage and unknown supply used distinct presentations. The controller footer used round prompts. Compare the minute change and desktop status with a live Mac."
+    },
+    {
+      "id": "HOME-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "Chromium reported a focused game button with new, suspended and updated states. Hidden panels exposed one named focused action and removed the shelf from the accessibility tree. A refresh left unchanged live text alone. Simulated contrast modes kept solid selection indicators. Screen reader output remains open."
+    },
+    {
+      "id": "HOME-12",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "A right click on the suspended cover built a native menu. Calling Close Game on its menu item chose Cancel first. Cancel preserved the session and a second close from Home waited for teardown. Native popup interaction remains open."
+    },
+    {
+      "id": "MENU-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "The hidden view received right clicks on two distinct covers. The menu targeted the clicked game even when the other had focus. It opened Details and Log, marked one game unread and rejected a stale choice. The test invoked real menu items without displaying a popup or installing a Dock menu."
+    },
+    {
+      "id": "HOST-07",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The opt-in native reader reported whether a level was available. Simulated AC showed a plug and charging showed a bolt. Battery fill used the nearest quarter with exact text. Unknown or absent packs showed no percentage. Additional native providers, actual low power and wake remain open."
+    },
+    {
+      "id": "STAT-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The leap-day and ranking cases ran with a 42-cell grid. In separate views, simulated increased contrast and forced colors kept an outline on the focused day and hid the Home background. Visible assistive software and regional desktop comparisons remain open."
+    },
+    {
+      "id": "WEB-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "The WebGL 2 shader returned the expected pixels. The browser reported Metal. Three MP4 seeks resumed with checked frames and an audio gesture ran muted. Thirty offscreen frame intervals had median and p95 of 16.7 ms. No physical display, hardware acceleration or audio comparison ran."
+    },
+    {
+      "id": "BUILD-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "Comet Run 4.0.1 took pointer and synthetic four-player input. Across 120 intervals per mode the median was 16.7 ms. The p95 was 16.8 ms with normal motion and 16.7 ms with reduced motion. With simulated 20 Hz pressure at 2× scale the moving image was 2918 × 1642 and paused at 3840 × 2160. Visible pacing and hardware input remain open."
+    }
+  ]
+}
