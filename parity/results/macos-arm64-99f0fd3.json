@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "99f0fd3fcdc7a481fcf867898cba80b4426d68c9",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "WEB-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "The page received blur and suspend once, then focus and resume once. Managed frame order, a paused animation and the media clock passed in Chromium. The detached WebKit comparison used synthetic frame delivery with real timers. Visible frames and physical audio routing remain open."
+    },
+    {
+      "id": "WEB-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- --bundle official macos-arm64 and node tests/webkit.cjs --bundle official",
+      "observed": "In both engines, cooperative callbacks ran during suspension while managed callbacks waited. A promise resolved and both a local script worker and a blob worker replied during suspension. Canceled frame callbacks and intervals stayed silent. WebKit used a controlled frame queue and Chromium used offscreen frames."
+    },
+    {
+      "id": "SHOP-12",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and Electron 45.8.2. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A late file in the controller destination stopped publication and left the file untouched. Virtual players exercised an approved mapping install. Physical input, production services and the reference host remain open."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and Electron 45.8.2. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A fixed timestamp and directory size did not hide an extra file or a same-size edit in the source or staged tree. A changed shop image blocked the previous authorization. Desktop tests used independent copies of a game and a mapping."
+    },
+    {
+      "id": "UPD-04",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. npm test and node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "A new runtime resource or same-length asset edit invalidated a linked project review, including when timestamps matched. Local and direct sources remained distinct. Transfers used synthetic data."
+    },
+    {
+      "id": "UPD-08",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. npm test, node tools/check-channels.cjs CHANNEL_ID and node tests/replace-export.test.cjs --channels CHANNEL_ID",
+      "observed": "An added mapping file stopped replacement before the recovery copy was activated. Marker and directory checks used the native host helper. Folder checks now compare the exact membership and file hashes. Native Windows and physical Linux volumes remain open."
+    },
+    {
+      "id": "BUILD-04",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0. npm test",
+      "observed": "In the isolated development installer a fixture changed the application notice, the signed inventory or the folder contents after the first read. A second check rejected all three even when a test held timestamps fixed. These tests used disposable keys and synthetic images. Publisher trust remains open."
+    }
+  ]
+}

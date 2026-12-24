@@ -1,8 +1,10 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `4dfaa1423f122e377ee83155f6f7e48b45ef74ec` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `99f0fd3fcdc7a481fcf867898cba80b4426d68c9` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
+
+A separate [ARM64 Linux guest run](linux-arm64.md) produced 34 virtualized observations. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
@@ -28,6 +30,8 @@ The observations cover all 114 requirements on the voluntary macOS ARM64 target.
 | [22 · 79e9ec7](../parity/results/macos-arm64-79e9ec7.json) | 10 | Home, accessibility, power indicators, game menus and frame intervals |
 | [23 · aa32d41](../parity/results/macos-arm64-aa32d41.json) | 5 | Capture, Gallery, filters and Mac PNG exchange |
 | [24 · 4dfaa14](../parity/results/macos-arm64-4dfaa14.json) | 5 | Interrupted updates, recovery and installer restarts |
+| [25 · 99f0fd3](../parity/results/macos-arm64-99f0fd3.json) | 7 | Mac page scheduling, package and installation checks |
+| [25 · Linux ARM64 guest](../parity/results/linux-arm64-99f0fd3.json) | 35 | Linux kernel, software display, ext4 and virtual controllers |
 
 ## Reproduce
 
@@ -57,7 +61,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 24 ran 706 tests without failures or skips. The separate native exchange suite ran 40 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 334 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 25 ran 713 tests without failures or skips. The separate native exchange suite ran 40 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 335 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -90,7 +94,7 @@ The hidden desktop captured Home, games, panels and the Developer Log with its t
 
 In Universal, preview the steps with `npm run desktop:check -- --plan windows-arm64`. Substitute the target you intend to test. On the matching desktop use a clean checkout and follow Universal's `docs/targets.md`. Run with `--native` in place of `--plan`. Repeat with `--bundle official` for the reviewed game. Check the resulting local files in Platform using `python3 teleos.py results FILE`.
 
-On macOS ARM64 the starter produced 9 valid partial observations and the official selection produced 11. These runs used temporary storage. Neither command changes this inventory. Native Windows and Linux checks still need their own hardware.
+On macOS ARM64 the starter produced 11 valid partial observations and the official selection produced 13. These runs used temporary storage. Neither command changes this inventory. Native Windows and Linux checks still need their own hardware.
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
@@ -103,6 +107,8 @@ Build 21 used the original public bridge in a standalone WebKit 22625.2.8.11.9 v
 Comet Run 4.0.1 loaded from the same verified package in each engine. An accelerated pilot cleared 14 courses, earned 42 stars and bought all 12 upgrades. Both engines produced the same final scores and 9,875 lane and score samples. The trace SHA-256 was `657ef45126cccde1dbb3d78ef2c15457f8b2c0296be824b8ef968723e17a3110`. The pilot calls the game's simulation with steering and boost inputs. The check does not measure drawing 14 courses in real time.
 
 Three Universal processes shared a new test store. Flight progress, bests and ghosts survived a restart alongside damaged, future and earlier 12-course examples. A sixth pilot continued independently. The browser's quota warning appeared on a failed save while all six stored strings remained unchanged. A separate paused close handler triggered one fallback after about 1.5 seconds. A synchronous write finished during teardown on this run. Completion of a final write after an interruption remains uncertain.
+
+Build 25 compared both scheduling modes using two more pages. A worker from a local script, a blob worker and a promise remained active during suspension. Managed timers and frames waited for resume. Cooperative callbacks ran while suspended. Both engines agreed on cancellations, callback order and a nested frame. The detached WebKit view needed synthetic frame delivery for these two tests. Its timers and workers were real. Chromium used offscreen frames.
 
 No Mac installation or player records were used. The standalone WebKit check covers page behavior only. Repeat these scenarios on the official reference host and on each native Universal target.
 
@@ -187,7 +193,7 @@ The same Mac built Intel apps with `macos-x64` and no `--smoke`. All four repeat
 
 ## Installation in development
 
-Universal’s `docs/installation.md` describes an offline developer check. Run `node --test "tests/system-*.test.cjs"` in Universal to repeat all 30 tests on a matching desktop. The checks passed with Node 22.12.0 and 24.24.0. Disposable keys, archives and a substitute native policy exercised approval, preservation of the previous selection, verification failure and delayed restart. A fixed Node script held and released a synthetic library in a separate process. No package supplied executable code to the test.
+Universal’s `docs/installation.md` describes an offline developer check. Run `node --test "tests/system-*.test.cjs"` in Universal to repeat all 31 tests on a matching desktop. The checks passed with Node 22.12.0 and 24.24.0. The development image reader also detected edits to regular files, the inventory and the directory membership after an initial read. Disposable keys, archives and a substitute native policy exercised approval, preservation of the previous selection, verification failure and delayed restart. A fixed Node script held and released a synthetic library in a separate process. No package supplied executable code to the test.
 
 An installer child also exited without cleanup on both sides of the selection change. After a new process verified both versions and confirmed the previous installer had stopped, an explicit request kept the committed selection. Both versions remained available for inspection. A live owner, a changed image or an uncertain launch blocked further work. This test used development images and a simulated desktop policy.
 
@@ -196,6 +202,6 @@ An installer child also exited without cleanup on both sides of the selection ch
 The latest run covered all eight library orders, a session crossing midnight into leap day, an imported 11-byte controller mapping and the two bundled Switch profiles. The virtual helper cannot operate physical devices. Bluetooth input reports and output packets were simulated in memory. Hardware requirements with partial observations still need real controllers and native drivers on each target.
 
 - The hidden window exercised the game, log and Home renderer. Dialog answers, focus changes, controllers, battery levels and some display changes were simulated. The test used a synthetic pilot in Comet Run 4.0.1, disposable local projects and the reviewed example shop. No other console or existing progress was involved.
-- WebGL pixels and local media checks ran with the compositor enabled. The sample measured offscreen scheduling. The backend came from Chromium. Independent hardware and display checks remain open. Audio output was muted. Hardware latency, speakers, screen readers, all target-specific file dialogs and visual equivalence remain open.
+- On macOS ARM64, WebGL pixels and local media checks ran with the compositor enabled. The sample measured offscreen scheduling. The backend came from Chromium. Independent hardware and display checks remain open. Audio output was muted. Hardware latency, speakers, screen readers, all target-specific file dialogs and visual equivalence remain open.
 - The desktop check registered a disposable local shop, rejected edits during review, installed a game and a controller mapping and exercised the game after removing the subscription. Settings used simulated public metadata and clipboard responses. The interactive build can check approved public sources. Live package downloads, authentication, Git checkout updates, crash recovery and the native file manager still need separate review. Keep the release review pending.
 - Run the same selection natively on each of the four primary desktops and both voluntary Mac targets. Use independent synthetic data on the official reference host for comparison. Review device evidence separately. See the [remaining slices](next/01-universal-parity.md) and [evidence rules](parity.md).
