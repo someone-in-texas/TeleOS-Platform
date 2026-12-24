@@ -169,6 +169,14 @@ Two separate sessions ran the visible console with the official bundle and Orbit
 
 I inspected 20 frames per session and checked saved preferences between launches. Both sessions reopened on Orbit Arcade with its reminder and mute saved and notifications off. Wishlist retained Sustain and Orbit Pad. Visiting each listing cleared the reminder. Removing the controller bookmark left Sustain in place. These checks used a virtual keyboard. They do not establish physical controller or display behavior.
 
+## Build 41
+
+[Build 41](../parity/results/linux-arm64-2cf8c9a.json) at `2cf8c9a2df372a6591d5a229ec712200f8916778` passed 850 unit, 50 installation and 16 Git checks in the isolated guest. Both desktop reports validated with 44 and 48 observations. WebGL 2 remains blocked on the virtual display.
+
+I also ran the visible application with fresh libraries in X11 and nested Weston, with only loopback networking. Each session captured 25 frames with a recorded digest. An earlier run had clipped the unread control in X11 and the notification label on Wayland. Both full labels fit in the revised selector.
+
+Backspace on the Gallery shelf opened its checks. Escape returned to the shelf. Moving to a different collection and back restored Sustain. The fourth thumbnail, Check Preview action, second page of About for Orbit Relay and wraparound previews were all reachable. The Home reminder, muted Orbit Arcade and saved wishlist survived a restart. Both saved items opened. Removing Sustain left Orbit Pad, and visiting the shop cleared its reminder. No physical pad, speaker or display was tested here.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

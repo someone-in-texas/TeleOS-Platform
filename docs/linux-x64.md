@@ -139,3 +139,9 @@ The same revision passed all 827 tests with `node --test --test-concurrency=2 "t
 The Gallery, example, local fixture and a generated shop passed offline validation. An unknown option, a missing argument, two paths, format 2 and a missing folder each returned 64. Both desktop checks completed with 44 and 48 observations. They still blocked WebGL 2.
 
 The first combined virtual controller, power and channels run reached public shops at 76.5 seconds and exceeded the 90-second guard. The channels-only run reached shutdown at 51.7 seconds. A separate boot repeated just the combined console check with freshly built helpers and no concurrent Mac desktop test. It reached public shops at 72.4 seconds and shutdown at 84.7 seconds. The process timed out before returning its final report. The guard remains unchanged. These runs do not establish a native Linux timing.
+
+## Build 41
+
+[Build 41](../parity/results/linux-x64-2cf8c9a.json) at `2cf8c9a2df372a6591d5a229ec712200f8916778` passed 850 unit tests, 50 installation checks and 16 Git checks in the translated guest. The offline command accepted four shop inputs and rejected five invalid invocations or manifests with status 64. The desktop reports validated with 44 and 48 observations. WebGL 2 is still blocked in this environment.
+
+The combined power, virtual controller and channels run reached public shops after 81.6 seconds and exceeded the 90-second limit. The channels-only run reached shutdown at 80.7 seconds. A fresh boot reran the combined check alone on the same revision. It reached shutdown at 75.8 seconds and exited successfully with the original limit. The guest used synthetic controllers and reported no host battery. These timings cannot predict native performance.
