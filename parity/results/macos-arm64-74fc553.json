@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "74fc5536f5a91b3a1fb0ff4c8ed58e5c12a034cf",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "CART-03",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- macos-arm64",
+      "observed": "A local project with a network declaration reached file review. Changing an approved declaration in either direction required fresh review. The game started offline or with a new one-use decision. A future minimum stayed blocked in the package review tests."
+    },
+    {
+      "id": "CART-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run play:smoke -- macos-arm64 and npm run play:smoke -- --bundle official macos-arm64",
+      "observed": "With DNS disabled, an opted-in game fetched an intercepted HTTPS reply and rejected private and loopback requests. A WSS attempt reached the guard and stopped before connecting. The isolated log and three subsequent views on the same game partition stayed offline. Live endpoints remain unverified."
+    },
+    {
+      "id": "HOME-12",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64",
+      "observed": "During a switch, canceling an Internet request retained the suspended game. Repeating the switch and choosing offline play retired it. A separate launch kept its one-use decision on Resume and asked again after Close."
+    },
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "A game changing from offline to HTTPS kept a previously saved turn after an approved update into a new library copy. Choosing offline play read the turn in the new version. The original project and its draft retained their bytes."
+    },
+    {
+      "id": "SHOP-13",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "The trusted game update warned of a new Internet request before a virtual player confirmed. The resulting launch still offered Cancel and offline play, and did not grant connectivity based on controller consent. Physical devices remain open."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64",
+      "observed": "A local shop preview disclosed a network request before copying. An edit stopped the first copy. After review and shop removal the game launched offline. A later update to offline-only kept a recovery tree matching the reviewed original."
+    },
+    {
+      "id": "UPD-06",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Desktop reviews showed access changes in both directions. An external project kept its source. The update of a personal copy showed the previous network choice and kept an independent recovery copy. Sources were simulated."
+    },
+    {
+      "id": "UPD-09",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "An update to a game requesting HTTPS retained its prior progress. A later release requiring TeleOS 9 remained visible and locked. The current version opened offline and read the original score after the player declined Internet access."
+    }
+  ]
+}
