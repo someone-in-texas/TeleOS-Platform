@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `79e9ec70d08da82e0314287dc09333e3b2f88d25` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `aa32d41e43a935dcd32575797f71950d5f20334f` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -26,6 +26,7 @@ The observations cover all 114 requirements on the voluntary macOS ARM64 target.
 | [20 · 74fc553](../parity/results/macos-arm64-74fc553.json) | 8 | Game Internet access, offline play and access changes on update |
 | [21 · 183e062](../parity/results/macos-arm64-183e062.json) | 11 | Cross-engine API and Comet Run comparisons, close timeout and six pilot files |
 | [22 · 79e9ec7](../parity/results/macos-arm64-79e9ec7.json) | 10 | Home, accessibility, power indicators, game menus and frame intervals |
+| [23 · aa32d41](../parity/results/macos-arm64-aa32d41.json) | 5 | Capture, Gallery, filters and Mac PNG exchange |
 
 ## Reproduce
 
@@ -55,7 +56,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 22 ran 674 tests without failures or skips. The separate native exchange suite ran 20 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 331 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 23 ran 690 tests without failures or skips. The separate native exchange suite ran 20 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 332 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 14 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -64,6 +65,25 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Compare captures and filters
+
+Follow the section “Compare the Gallery with Mac PhotoStore” in Universal’s `docs/console.md` to prepare the two reviewed Swift source files. On macOS with the developer tools, run `node tests/mac-photos.cjs`. The program builds only the pinned photo code and its test driver. It creates four opaque sRGB inputs and a disposable catalog. The two implementations agreed on all 69 photo IDs in each of six orders. The test also checked saved times, original images, nested copies and rejection of an invalid image.
+
+The following errors are absolute differences per RGB channel on a 0–255 scale. Each filter used 1,028,802 pixels. The sample covers synthetic images on one Apple Silicon machine. Neon Glow and Instant had the largest differences. Test real display profiles and transparent pixels separately.
+
+| Filter | Mean difference | Maximum |
+| --- | ---: | ---: |
+| Sepia | 0.0779 | 2 |
+| B&W | 0.0142 | 1 |
+| Wireframe | 0.0121 | 1 |
+| Neon Glow | 0.2184 | 33 |
+| Pixel | 0.1109 | 1 |
+| Twilight | 0.0086 | 1 |
+| Halftone | 0.0092 | 2 |
+| Instant | 2.3414 | 23 |
+
+The hidden desktop captured Home, games, panels and the Developer Log with its toolbar. A canceled capture wrote no photo. A saved shot displayed a thumbnail on a separate click-through surface and cleared the canvas on dismissal. The desktop opened the MyPhotos folder through a substitute file manager. Verify shutter sound, receipt placement on real displays and file manager behavior on each target.
 
 ## Check the desktop on a native machine
 

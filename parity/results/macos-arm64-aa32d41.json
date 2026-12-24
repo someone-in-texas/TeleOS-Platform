@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "aa32d41e43a935dcd32575797f71950d5f20334f",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "PHOTO-01",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- macos-arm64 and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Game shots kept the active ID and version. Home over a suspended game had no game ID. The reader capture included its toolbar. Change Order, Player and Test Controls used fixed labels. A physical display and comparison with the actual Mac console remain open."
+    },
+    {
+      "id": "PHOTO-02",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm test and npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64",
+      "observed": "Leaving Gallery during capture wrote no file. A sheet and paired device review blocked shots. A click-through success receipt showed a bounded thumbnail then cleared its pixels. Tests covered three pending shots, stale replies, a failed write and the 300 ms delay. Actual sound and visible overlays need comparison."
+    },
+    {
+      "id": "PHOTO-03",
+      "status": "partial",
+      "method": "Apple M5, Node 24.24.0 and the pinned Swift PhotoStore. npm test and node tests/mac-photos.cjs",
+      "observed": "The pinned Swift PhotoStore and Universal read generated originals and copies in both directions. Capture time, offset, lineage and game metadata survived. A bad image was skipped. The index held 69 photos before the last nested copy. Power failure and other filesystem behavior remain open."
+    },
+    {
+      "id": "PHOTO-04",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and node tests/mac-photos.cjs",
+      "observed": "Both photo stores agreed on the order of all 69 IDs in six sorts. The desktop displayed a six-photo page, toggled viewer controls, kept a new copy selected and paged in both directions with controller commands. File manager access used a substitute. Real controllers and screen reader checks remain open."
+    },
+    {
+      "id": "PHOTO-05",
+      "status": "partial",
+      "method": "Apple M5, Electron 45.8.2, hidden window. npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64 and node tests/mac-photos.cjs",
+      "observed": "Across four synthetic opaque images and 1,028,802 pixels per effect, six filters differed from Swift by at most two levels per RGB channel. Neon Glow peaked at 33 and Instant at 23. Gallery compared a preview and saved a Twilight copy. Color profiles, transparency and visual review remain open."
+    }
+  ]
+}
