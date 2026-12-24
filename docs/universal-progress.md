@@ -1,10 +1,10 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `7766a497de00c03137189e7c1201855a3cc1a490` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-24 UTC, Universal `667d6a33a21bb63b45a48f04d7f16487ca4e842a` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
-A separate [ARM64 Linux guest run](linux-arm64.md) produced 55 virtualized observations. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
+A separate [ARM64 Linux guest run](linux-arm64.md) produced 58 virtualized observations. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
 
 The [emulated Linux x64 runs](linux-x64.md) cover 56 requirements. Three checks reached their deadlines on QEMU. All three later completed under Rosetta for Linux. Neither method counts toward native coverage.
 
@@ -55,6 +55,8 @@ The [emulated Linux x64 runs](linux-x64.md) cover 56 requirements. Three checks 
 | [32 · Linux ARM64 guest](../parity/results/linux-arm64-938f77b.json) | 1 | X11 full-screen captures after the menu height change |
 | [33 · 7766a49](../parity/results/macos-arm64-7766a49.json) | 4 | Pinned Swift checks for repository addresses, update rules and release tags |
 | [33 · Linux ARM64 guest](../parity/results/linux-arm64-7766a49.json) | 2 | GTK game selection, file input and download protection on Linux |
+| [34 · 667d6a3](../parity/results/macos-arm64-667d6a3.json) | 7 | Opt-in GitHub checks, public and private installation fixtures and recovery |
+| [34 · Linux ARM64 guest](../parity/results/linux-arm64-667d6a3.json) | 7 | Desktop login confirmation, separate shop checks and direct replacements on ext4 |
 
 ## Reproduce
 
@@ -87,7 +89,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 33 ran 760 tests without failures or skips. The separate native installation and exchange suite ran 48 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 338 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 34 ran 787 tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 339 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -139,7 +141,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms normally and 16.8 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms normally and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 
@@ -200,6 +202,12 @@ The official test build replayed the shipped Gallery files through the reader. T
 The hidden Home editor submitted synthetic GitHub addresses by keyboard and pointer. A source review preceded any metadata request. The test rejected a branch URL, stale clicks and an interrupted review. Repeating a confirmation left one installation. The test imported a game and a controller profile. Only the mapping XML went into the controller folder.
 
 The game declared a different upstream. Settings checked the original repository and applied a new commit at the same version. The updated entry page read a value written by its predecessor. A substitute file manager found the previous page in recovery. The native helper also rejected an exchange between a shop copy and a direct import. GitHub responses were simulated. No account, real package or existing library participated.
+
+### Account access
+
+Build 34 added optional GitHub CLI access to direct game and controller imports and checks. Access starts off at each launch. A native dialog defaults to Cancel. A reviewed source can be public or private. The helper checks the active login again before a transfer. Shops stay anonymous. See [the guest exercise](linux-arm64.md#session-access-on-the-desktop) for keyboard steps and the cancellation checks.
+
+Synthetic private installs preserved the original route, visibility and previous copy after reopening. With access off, the installed game still played and public checks skipped its private address. Fixtures exercised a revoked approval and a changed repository. This leaves real accounts, credential stores and service behavior unverified. Universal asks again at launch instead of remembering account access across sessions.
 
 ## Controller connections
 

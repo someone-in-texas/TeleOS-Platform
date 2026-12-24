@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "667d6a33a21bb63b45a48f04d7f16487ca4e842a",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-10",
+      "status": "partial",
+      "method": "Apple M5, Node.js 24.24.0. npm test. Isolated storage and simulated GitHub replies.",
+      "observed": "A synthetic public subscription stayed anonymous with GitHub CLI access on. Its address form still required a public source. Interrupted subscriptions and stale desktop removal confirmations were refused. Test a real subscription on a desktop."
+    },
+    {
+      "id": "UPD-01",
+      "status": "partial",
+      "method": "Apple M5, Node.js 24.24.0. npm test and node tests/replace-export.test.cjs --channels CHANNEL_ID. Isolated storage and simulated GitHub replies.",
+      "observed": "For game and mapping fixtures, public direct receipts kept format 3. Only a private source needed format 4. After reopening and replacement, the original channel, visibility and recovery copy survived. Legacy library migration remains open."
+    },
+    {
+      "id": "UPD-02",
+      "status": "partial",
+      "method": "Apple M5, Node.js 24.24.0. npm test. Isolated storage and simulated GitHub replies.",
+      "observed": "CLI access and daily checks started independently. After reopening, the private game stayed playable, the public source was checked and the locked private source received no request. No real login ran. Session consent differs from a remembered setting."
+    },
+    {
+      "id": "UPD-03",
+      "status": "partial",
+      "method": "Apple M5, Node.js 24.24.0. npm test. Isolated storage and simulated GitHub replies.",
+      "observed": "Source review displayed the visibility of a synthetic private import. A later update required a fresh login. Revocation invalidated pending work. Actual service responses and native confirmation still need comparison."
+    },
+    {
+      "id": "UPD-04",
+      "status": "partial",
+      "method": "Apple M5, Node.js 24.24.0. npm test and node tests/replace-export.test.cjs --channels CHANNEL_ID. Isolated storage and simulated GitHub replies.",
+      "observed": "Installed public and private game and controller fixtures followed the reviewed branch despite a different upstream declaration. A same-version commit changed the bytes, preserved progress and left the previous copy available. No real service was contacted."
+    },
+    {
+      "id": "UPD-08",
+      "status": "partial",
+      "method": "Apple M5, Node.js 24.24.0. npm test and node tests/replace-export.test.cjs --channels CHANNEL_ID. Isolated storage and simulated GitHub replies.",
+      "observed": "The direct route refused a change of visibility, a substituted source and divergent history. The native channel helper preserved the repository marker on the old copy after replacement. Compare real changes between private and public hosting separately."
+    },
+    {
+      "id": "UPD-10",
+      "status": "partial",
+      "method": "Apple M5, Node.js 24.24.0. npm test. Isolated storage and simulated GitHub replies.",
+      "observed": "A synthetic CLI returned a value only to the selected repository reader. A changed program, malformed reply, withdrawal or substituted blob stopped the operation. Reviews and saved records contained no credential. Compare the desktop trust flow on hardware."
+    }
+  ]
+}

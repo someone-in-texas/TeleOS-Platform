@@ -83,6 +83,19 @@ Use the two display setups from build 31 with `npm run console -- --bundle offic
 
 The guest had no external filesystem access. Repeat with physical keyboards, accessibility tools and other desktop file pickers before relying on those paths.
 
+## Build 34
+
+[Build 34](../parity/results/linux-arm64-667d6a3.json) at `667d6a33a21bb63b45a48f04d7f16487ca4e842a` passed 787 unit, 50 installation and 16 Git checks. The public and private repository fixtures used simulated GitHub responses on ext4. The desktop reports returned 35 and 37 virtualized observations, respectively, plus one blocked graphics check each.
+
+### Session access on the desktop
+
+Use the Openbox session above with the official bundle, the theme and the channel helper. Follow Universal’s account access instructions in `docs/updates.md`. In this isolated experiment, a substitute CLI and an empty configuration folder had paths containing spaces. The program accepted only the expected command and environment, counted calls and either waited or returned a synthetic value. No account, external filesystem or network was available.
+
+1. Open **Settings → Updates → GitHub CLI access**. Press Enter at the native dialog. Cancel had focus and the program received no call.
+2. Approve a delayed reply and press **Cancel login check**. A later approval switched access on. Automatic checks remained off. Turn access off, approve again and restart. Access returned to Off. Only the three deliberate approvals reached the program.
+3. In a fresh run, approve access once. Under **Add Game → Add Manually → From GitHub**, enter a sample address. The review explained use of the active login. Under **Manage Shops → Add Shop from GitHub**, the review specified a public repository. Both selected Cancel. Dismissing both left the call count at one.
+4. Check the saved preferences and console log for the fixture value and paths. Neither contained them. Inspect the exact command and environment separately in Universal’s `tests/github-cli.test.cjs`.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

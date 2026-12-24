@@ -20,4 +20,8 @@ At `055bed35ada5aadf2ebaaf0d6b5dc446ef39fcec` all 30 portable replacement checks
 
 At `7766a497de00c03137189e7c1201855a3cc1a490` a Debian x64 guest under QEMU 10.0.13 ran Wine using software CPU emulation. The first three recovery scenarios completed. The suite reached its 510-second deadline before the fourth finished. The power check received two reports. The channel helper declined the volume and the virtual controller check stopped during device handoff. Separately, on the translated system, the Windows Electron binary reported 45.8.2. The sandboxed application probe exited with a Rosetta selector error.
 
+At `afb7886f964b34df19b523bde546f70be813314c` the longer Wine run completed all four interrupted installer and recovery checks in 610 seconds. The final case refused changed files and selection data at confirmation. This used the x64 Node.js binary under software emulation. The normal Electron diagnostic still reached its 30-second deadline.
+
+At `667d6a33a21bb63b45a48f04d7f16487ca4e842a` a separate launcher experiment ran Electron 45.8.2 directly under Wine with the same disposable profile and sandbox settings and a longer observation window. The hidden diagnostic reached the host and exited successfully. The GPU process failed repeatedly and WebGL 2 was unavailable. The standard launcher still needs its own native check.
+
 These diagnostics provide no native Windows observations. Repeat installation, interrupted update and recovery tests on NTFS. Exercise the chooser, focus changes, controller pairing, graphics, audio and a moved standalone preview on each desktop. Verify signing and removal before distribution.

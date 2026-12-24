@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "667d6a33a21bb63b45a48f04d7f16487ca4e842a",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-24",
+  "observations": [
+    {
+      "id": "SHOP-10",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization without a GPU. Openbox, Xvfb and a synthetic CLI with no network. Enable session access, open Manage Shops, enter a sample GitHub URL and dismiss the review. Run npm test for the subscription checks.",
+      "observed": "The public label stayed visible. The preview described an anonymous check, highlighted Cancel and called no CLI. Unit checks kept a fresh subscription anonymous through confirmation. Actual subscriptions still need desktop review."
+    },
+    {
+      "id": "UPD-01",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization without a GPU. Run node tests/replace-export.test.cjs --channels CHANNEL_ID on ext4. Simulate public and private direct installs, replacement and a restart.",
+      "observed": "The reopened library identified the original direct channels. Private receipts retained visibility. Public fixtures still used format 3. Previous versions and test progress remained available. Check real legacy libraries separately."
+    },
+    {
+      "id": "UPD-02",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization without a GPU. Openbox, Xvfb and a synthetic CLI with no network. Use the official console and channel helper. Visit Settings, Updates and GitHub CLI access. Try Enter, explicit approval, cancellation, revocation and restart.",
+      "observed": "Enter from the native confirmation made zero calls. Canceling a delayed lookup restored Off. A successful approval left daily checks off. Access returned to Off at the next launch. Real accounts and scheduled service responses were outside this test."
+    },
+    {
+      "id": "UPD-03",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization without a GPU. Run npm test with synthetic GitHub replies and a disposable library. Check a private import, lock, fresh approval and update.",
+      "observed": "The review showed private access. The installed game remained playable with account access off. Reapproval allowed an update. Login revocation and a visibility change stopped pending work. Verify with a real CLI and desktop account separately."
+    },
+    {
+      "id": "UPD-04",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization without a GPU. Run node tests/replace-export.test.cjs --channels CHANNEL_ID on ext4 with simulated game and mapping repositories.",
+      "observed": "Both private and public direct copies used the chosen source despite the upstream field. A same-version update changed the commit, preserved stored progress and retained the previous files. No live GitHub traffic ran."
+    },
+    {
+      "id": "UPD-08",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization without a GPU. Run npm test and node tests/replace-export.test.cjs --channels CHANNEL_ID with the Linux marker helper on ext4.",
+      "observed": "Direct copies kept the original repository route and recovery marker. Simulated source or visibility substitutions stopped the transfer. Other filesystems and live changes still need tests."
+    },
+    {
+      "id": "UPD-10",
+      "status": "virtualized",
+      "method": "Debian 13.8 ARM64 on Apple M5, Apple Virtualization without a GPU. Openbox, Xvfb and a synthetic CLI with no network. Approve access once. Open Add Game from GitHub, enter a synthetic URL and cancel the source review. Inspect the calls, log and saved settings.",
+      "observed": "The editor offered public or private projects. The review named the repository and active login requirement, with Cancel selected. Only the initial login check reached the substitute program. No mock credential appeared in the log or settings. Test a signed build separately."
+    }
+  ]
+}
