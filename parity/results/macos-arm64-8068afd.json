@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "8068afd44038ddc7c7d186de6907e607002a09ed",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-03",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised the Updates list with simulated sources and a suspended game, src/checks/updates.cjs.",
+      "observed": "The header showed seats one and four and a minute clock alongside a simulated charge, update count and long message. Clicking the one-update badge opened Updates without starting a new check. The Add legend followed the input device. After muting the game, both offers stayed in Settings but only the controller contributed to the Home count. Opening the badge showed the suspended-game hint."
+    },
+    {
+      "id": "CART-08",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Ran tests/unread.test.cjs and the offline playtest command with temporary libraries.",
+      "observed": "After an entry edit and review, Resume used the old document and kept the unread update. Removing the reference kept the file. A fresh launch showed the edited text, restored score 19 and cleared the indicator. Suppressing the ready event and duplicating later events produced one change. An interrupted reply blocked a duplicate. The client withdrew unanswered notifications. An unknown ID returned 64. Only synthetic data was used."
+    },
+    {
+      "id": "UPD-02",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised the Updates list with simulated sources and a suspended game, src/checks/updates.cjs.",
+      "observed": "Daily checks started off. Stop canceled the first simulated check without recording a completion. With a suspended game a later check found two updates. Hiding one left a single Settings badge. The two items displayed installed versions 1 and 2.1 and offered 2.4 and 2.2 respectively. The automatic control described approved games and controllers. Catalog checks retained separate consent."
+    },
+    {
+      "id": "UPD-03",
+      "status": "partial",
+      "method": "Apple M5. Exercised the Updates list with simulated sources and a suspended game, src/checks/updates.cjs. Ran tests/repository-manager.test.cjs and tests/update-menu.test.cjs.",
+      "observed": "The muted game retained its offer and showed Muted next to its installed version. The private fixture displayed Login required after disabling access. A controller could manage reminders but could not start a check or copy an address."
+    },
+    {
+      "id": "UPD-09",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised the Updates list with simulated sources and a suspended game, src/checks/updates.cjs.",
+      "observed": "The simulated game offer remained visible with a TeleOS 2.2 requirement and a disabled Install action. The installed version 1 resumed and the library still opened it. The list showed the installed version and required console upgrade together. The controller row still offered version 2.2."
+    },
+    {
+      "id": "AGENT-02",
+      "status": "partial",
+      "method": "Apple M5. Ran tests/unread.test.cjs and the offline playtest command with temporary libraries.",
+      "observed": "A custom preview handled a request in its own library. An old session could not deliver a mark to a newer one. The offline command left an absent library absent. Real authoring sessions still need review."
+    }
+  ]
+}

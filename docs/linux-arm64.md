@@ -243,6 +243,12 @@ After the [badge command cleanup](universal-progress.md#controller-identities-an
 
 The [keyboard and controller checks](universal-progress.md#keyboard-and-controller-panels) covered shortcut spacing, focus on an imported profile, a virtual promotion to Player 1 and recovery when a controller joins or leaves. Battery and vibration labels used synthetic reports. Physical devices and WebGL 2 remain open.
 
+## Build 52
+
+[Build 52](../parity/results/linux-arm64-8068afd.json) at `8068afd44038ddc7c7d186de6907e607002a09ed` passed 931 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [update and playtest checks](universal-progress.md#update-reminders-and-playtest-requests) covered the installed and offered versions, a muted reminder and a lost notification from a temporary library. Physical hardware and WebGL 2 remain open.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

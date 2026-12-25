@@ -219,3 +219,9 @@ Both optional console checks and both desktop sequences completed under the orig
 [Build 51](../parity/results/linux-x64-a6b48d1.json) at `a6b48d1da5057bb530c27a432a57f9cbf4a0b7ef` passed 926 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [keyboard and controller checks](universal-progress.md#keyboard-and-controller-panels) covered shortcut spacing, focus on an imported profile, a virtual promotion to Player 1 and recovery when a controller joins or leaves. Battery and vibration labels used synthetic reports. Physical devices and WebGL 2 remain open.
+
+## Build 52
+
+[Build 52](../parity/results/linux-x64-8068afd.json) at `8068afd44038ddc7c7d186de6907e607002a09ed` passed 931 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [update and playtest checks](universal-progress.md#update-reminders-and-playtest-requests) covered the installed and offered versions, a muted reminder and a lost notification from a temporary library. Physical hardware and WebGL 2 remain open. The combined virtual controller, power and channel check exceeded its 90-second deadline three times. One run reached Shutdown, the others Catalog and Public shops. The independent channel run passed. A separate virtual controller and power run passed within the same limit. The combined case remains unresolved.
