@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `f1aa5d4677185caec14358efa02500131bfaaa3e` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `44ef1554304bbc2d05d7a1631720372d43d62daa` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -99,6 +99,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [48 · f1aa5d4](../parity/results/macos-arm64-f1aa5d4.json) | 6 | Saved catalogs, library focus, filter accuracy and linked input folders |
 | [48 · Linux ARM64 guest](../parity/results/linux-arm64-f1aa5d4.json) | 6 | Refresh and recovery, focus, filter tests and input validation in the guest |
 | [48 · Linux x64](../parity/results/linux-x64-f1aa5d4.json) | 6 | The same cases under Rosetta for Linux |
+| [49 · 44ef155](../parity/results/macos-arm64-44ef155.json) | 7 | Two opt-in Switch readers, game input, seat recovery and output limits |
+| [49 · Linux ARM64 guest](../parity/results/linux-arm64-44ef155.json) | 7 | Synthetic input and fallback in the guest. Physical checks remain blocked. |
+| [49 · Linux x64](../parity/results/linux-x64-44ef155.json) | 7 | The same cases under Rosetta for Linux |
 
 ## Reproduce
 
@@ -135,7 +138,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 48 ran 901 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 342 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 49 ran 907 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 343 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -260,7 +263,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms in both samples. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms at normal motion and 16.8 ms at reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 
@@ -345,6 +348,14 @@ The game declared a different upstream. Settings checked the original repository
 Build 34 added optional GitHub CLI access to direct game and controller imports and checks. Access starts off at each launch. A native dialog defaults to Cancel. A reviewed source can be public or private. The helper checks the active login again before a transfer. Shops stay anonymous. See [the guest exercise](linux-arm64.md#session-access-on-the-desktop) for keyboard steps and the cancellation checks.
 
 Synthetic private installs preserved the original route, visibility and previous copy after reopening. With access off, the installed game still played and public checks skipped its private address. Fixtures exercised a revoked approval and a changed repository. This leaves real accounts, credential stores and service behavior unverified. Universal asks again at launch instead of remembering account access across sessions.
+
+## Switch input checks
+
+Build 49 added an optional input reader for each of the bundled Nintendo Switch Pro and Wireless HORIPAD profiles. The hidden check used two synthetic devices. Both reached unchanged Comet Run 4.0.1 through the native helper with the expected ID, button, sticks and Switch layout. Disconnecting each device cleared the seat. The host displayed three bars. The game received no address, raw report, actuator or rumble capabilities.
+
+Tests changed individual descriptor bytes, sent partial input and replies, reused the same path index across readers and restored an OS alias after a disconnect. The input reader sends no commands. The separate Swift comparison in `tests/mac-switch.cjs` covered 1,801 synthetic reports for each model. The output exercises below still use simulation.
+
+The devices helper compiled for all six targets. The Windows builds used cross-compilation. No physical Bluetooth connection, radio setting, calibration read, light, vibration or sleep command was tested. On each native OS, confirm device permissions, delivery of reports without an initialization request, fallback timing and behavior when SDL groups different Bluetooth transports.
 
 ## Controller connections
 

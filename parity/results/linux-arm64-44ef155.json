@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "44ef1554304bbc2d05d7a1631720372d43d62daa",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "PAD-05",
+      "status": "blocked",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node --test tests/switch-input.test.cjs as part of npm test.",
+      "observed": "The OS mapping returned on a new handle after one direct reader closed. Its original motor token could not address the direct seat. The other player kept the same handle. Physical controller checks remain outstanding."
+    },
+    {
+      "id": "PAD-06",
+      "status": "blocked",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. The official console check with the virtual controller helper and Comet Run 4.0.1. node --test tests/switch-input.test.cjs as part of npm test.",
+      "observed": "The virtual Pro and HORIPAD readers accepted the approved identities, descriptors and 12- and 49-byte controls. Neither a status reply nor a short frame became a control. The display showed three bars. The input path requested no calibration and issued no output commands. Physical controller checks remain outstanding."
+    },
+    {
+      "id": "PAD-08",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node --test tests/switch-input.test.cjs as part of npm test.",
+      "observed": "Two readers used the same numeric path index. On disconnect and return they kept distinct seats and model identities."
+    },
+    {
+      "id": "PAD-13",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. The official console check with the virtual controller helper and Comet Run 4.0.1.",
+      "observed": "Synthetic sparse inputs, connection edges and frozen snapshots reached the game API. No physical device was used. Both readers presented their expected ID, Switch layout, button zero and two full-scale axes. The game saw neither addresses nor raw reports and each disconnect cleared the seat."
+    },
+    {
+      "id": "PAD-14",
+      "status": "blocked",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node --test tests/switch-input.test.cjs as part of npm test.",
+      "observed": "The HORIPAD identity remained on the second reader while the Pro reconnected. A name or a Pro frame alone did not select the alternate layout. Physical controller checks remain outstanding."
+    },
+    {
+      "id": "PAD-17",
+      "status": "blocked",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. The official console check with the virtual controller helper and Comet Run 4.0.1.",
+      "observed": "Both input-only controllers returned null for the gamepad actuator and TeleOS rumble capabilities. The host had no output link for either device. Physical controller checks remain outstanding."
+    },
+    {
+      "id": "PAD-18",
+      "status": "blocked",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node --test tests/switch-input.test.cjs as part of npm test.",
+      "observed": "An OS actuator became inaccessible when its matching direct reader took over. The stale input and mixed protocol tests rejected unexpected messages. Physical controller checks remain outstanding."
+    }
+  ]
+}

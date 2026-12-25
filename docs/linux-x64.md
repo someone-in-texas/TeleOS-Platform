@@ -197,3 +197,11 @@ The first combined console check reached Shutdown at 86.5 seconds and exceeded t
 The [catalog and library checks](universal-progress.md#catalog-refresh-and-library-focus) exercised saved catalogs after a simulated failure, badge recovery on the next successful check and keyboard focus after a change of order on three profiles. The filter checks used synthetic colors and line patterns. Only the Mac run compared rendered pixels against Core Image.
 
 Both optional console checks completed on the first run. The virtual filesystem logged two queue errors after the guest reported completion.
+
+## Build 49
+
+[Build 49](../parity/results/linux-x64-44ef155.json) at `44ef1554304bbc2d05d7a1631720372d43d62daa` passed 907 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop reports contained 64 and 68 observations. All 254 starter and 343 official file digests matched the cross-builds. WebGL 2 remained unavailable on the virtual display.
+
+The [controller check](universal-progress.md#switch-input-checks) drove two synthetic Switch devices through the virtual helper into unchanged Comet Run. Both reported the expected buttons and axes with no actuator. The OS devices helper built separately. Physical checks remain blocked.
+
+Both optional console checks finished. During the following desktop checks the starter completed, then the official game launch exceeded the 60-second limit. Both complete desktop reports came from a fresh guest at the same revision with the original limits. The virtual filesystem reported two queue errors after completion.

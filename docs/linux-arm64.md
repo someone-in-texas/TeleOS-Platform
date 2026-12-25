@@ -225,6 +225,12 @@ Three [profile previews](universal-progress.md#library-and-developer-profiles) u
 
 The [catalog and library checks](universal-progress.md#catalog-refresh-and-library-focus) exercised saved catalogs after a simulated failure, badge recovery on the next successful check and keyboard focus after a change of order on three profiles. The filter checks used synthetic colors and line patterns. Only the Mac run compared rendered pixels against Core Image.
 
+## Build 49
+
+[Build 49](../parity/results/linux-arm64-44ef155.json) at `44ef1554304bbc2d05d7a1631720372d43d62daa` passed 907 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop reports contained 64 and 68 observations. All 254 starter and 343 official file digests matched the cross-builds. WebGL 2 remained unavailable on the virtual display.
+
+The [controller check](universal-progress.md#switch-input-checks) drove two synthetic Switch devices through the virtual helper into unchanged Comet Run. Both reported the expected buttons and axes with no actuator. The OS devices helper built separately. Physical checks remain blocked.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
