@@ -8,7 +8,7 @@ A separate [ARM64 Linux guest run](linux-arm64.md) produced 103 virtualized obse
 
 The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux columns combine results across builds. The eleven blocked rows concern hardware, OS integration and WebGL 2. None of the Linux results count as native verification.
 
-[Windows development checks](windows-checks.md) cover cross-built helpers and experiments under Wine on translated Linux. Neither Windows target has a native result.
+[Windows development checks](windows-checks.md) cover both Windows helper architectures under Wine, including CPU emulation. A separate ARM64 diagnostic matched both staged build identifiers. The normal build timed out and the Electron probe exited 1. Neither Windows target has a native result.
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |

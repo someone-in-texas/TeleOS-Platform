@@ -68,3 +68,17 @@ Two runs at `1d6a413a5e27d0469f87dd77713bc15f90b29a35` used Windows x64 Node 24.
 - A further 25 display, window, art, shelf, music and dialog tests passed. The combined library and personal installation group reached its six-minute harness deadline after reporting case 26. It had no final test summary.
 
 A third run at the same revision split the unfinished group into two processes. All 23 review, local game and folder installation tests passed in 296 seconds. All eight personal installation tests passed in 463 seconds. Both used a 1,050-second outer limit with unchanged application deadlines. Neither group skipped a case. This is a Windows x64 Node diagnostic under Wine and CPU emulation. The desktop, NTFS and real hardware still require native Windows tests.
+
+### Windows ARM64 and x64 controller diagnostics
+
+At `44ef1554304bbc2d05d7a1631720372d43d62daa`, Windows Node 24.24.0 and the Windows helper ran on each CPU architecture under Wine 10 in separate Debian guests. Both used QEMU 10.0.13 CPU emulation on an Apple M5. The ARM64 guest used the Cortex-A72 CPU model. No real controllers or personal profiles were involved.
+
+- Each Windows helper read the virtual Pro Controller and HORIPAD in separate sessions. The pipe delivered connection, power, neutral state, power, pressed state and disconnect events in order for each profile. Both processes exited cleanly.
+- Both architectures passed 38 controller tests and 48 catalog, shop and photo tests. Of ten additional Switch and USB reader checks, x64 passed eight and ARM64 passed nine. The invalid USB launch check ran out of time on both guests. The Switch equivalent also ran out of time on x64.
+- In separate diagnostics, all ten invalid invocations on each architecture returned the expected usage error with status 1. Individual launches took 2.83–6.12 seconds on x64 and 2.28–3.21 seconds on ARM64. The four ARM64 USB checks passed on a repeat with the original five-second limit. These observations leave the initial failures in place.
+
+### Windows ARM64 staging and runtime
+
+At the same revision Windows ARM64 Electron reported 45.8.2. The sandboxed probe exited 1. Its log included a GPU process launch failure with error code 40. The normal build also failed. Node timed out waiting for the Python child at the 30-second build limit.
+
+A separate diagnostic used the ARM64 Python 3.13.12 embedded distribution with a local launcher for `py -3 -I`. The starter staging process finished in 32.83 seconds when timed separately under Windows Node. Direct official staging with Home and Orbit took 53.27 seconds. The respective output identifiers `a04c8b09b50a0cd5` and `053c58648dc57f8b` matched the macOS cross-build. The normal build stopped before game and storage tests. Repeat the standard launcher, full build, sandbox and hardware checks on native Windows. Neither architecture has a Windows desktop pass.
