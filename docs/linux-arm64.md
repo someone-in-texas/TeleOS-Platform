@@ -4,11 +4,11 @@
 
 The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux ARM64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [x64 translation results](linux-x64.md).
 
-## Build 72
+## Build 73
 
-[Build 72](../parity/results/linux-arm64-9f2cb96.json) at `9f2cb96733994a48db6c0cf007ae55866ba384c5` passed 985 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
+[Build 73](../parity/results/linux-arm64-96bc75b.json) at `96bc75b545c7164e239b4228f759bd5db95acc6b` passed 985 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
 
-The [Developer Log and USB checks](universal-progress.md#developer-log-links-and-usb-input) covered canceled links and focus in the log toolbar. Separate guest sessions used the devices helper with a simulated USB controller.
+The [Linux controller discovery checks](universal-progress.md#linux-controller-readers-without-udev) included a separate session with simulated USB reports on a system without udev. A fresh press after reconnect appeared in the first Signal Bench seat.
 
 ## Repeat the checks
 
@@ -381,6 +381,12 @@ The [Web Audio and frame timing checks](universal-progress.md#web-audio-on-home-
 [Build 71](../parity/results/linux-arm64-919198c.json) at `919198cbc1dfc958679622c6f1c9b1e07e7987f3` passed 984 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
 
 The [Home and shop music checks](universal-progress.md#home-and-shop-music) followed the actual loop players with the speaker output muted. Separate runs covered the theme and two shops. On the first attempt, the linked console check with virtual controllers began shutdown after 87.9 seconds and reached the 90-second limit before exit. Other test and packaging jobs ran at the same time. The same guest image passed on retry with the original time limit. Shutdown began after 78.7 seconds.
+
+## Build 72
+
+[Build 72](../parity/results/linux-arm64-9f2cb96.json) at `9f2cb96733994a48db6c0cf007ae55866ba384c5` passed 985 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
+
+The [Developer Log and USB checks](universal-progress.md#developer-log-links-and-usb-input) covered canceled links and focus in the log toolbar. Separate guest sessions used the devices helper with a simulated USB controller.
 
 ## A failure found on ext4
 
