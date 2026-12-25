@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "7a4e25271da357a13fcfbc4ff4c85e8717906723",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "MENU-04",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. Ran the console with Openbox in X11. Switched between US Dvorak and US QWERTY. Sent keyboard input with xdotool.",
+      "observed": "On Dvorak the physical P position generated L. The typed L opened Developer Log. P opened Power. Each action produced identical captures on both layouts. The console quit normally. Physical keyboard and input method checks remain open."
+    },
+    {
+      "id": "WEB-09",
+      "status": "blocked",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Probe WebGL 2 unavailable. Game shader unavailable. Reported backend unavailable. MP4 pixels verified after three seeks. The audio gesture, resize and emulated 2x checks ran. Offscreen median 16.7 ms, p95 16.8 ms, maximum 16.8 ms, 0 of 30 intervals over 34 ms. Visible pacing, hardware acceleration and audible output require separate checks. A separate Ubuntu 24.04 user space run with both selections also reported WebGL 2 unavailable and three verified MP4 seeks on a virtual display."
+    }
+  ]
+}

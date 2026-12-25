@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [73 · 96bc75b](../parity/results/macos-arm64-96bc75b.json) | 1 | Controller helper environment and synthetic inputs |
-| [73 · Linux ARM64 guest](../parity/results/linux-arm64-96bc75b.json) | 3 | Controller discovery and reconnect without udev |
-| [73 · Linux x64](../parity/results/linux-x64-96bc75b.json) | 3 | Controller discovery and reconnect without udev |
+| [74 · 7a4e252](../parity/results/macos-arm64-7a4e252.json) | 2 | Home characters and rendering diagnostics |
+| [74 · Linux ARM64 guest](../parity/results/linux-arm64-7a4e252.json) | 2 | Keyboard layouts and virtual display graphics |
+| [74 · Linux x64](../parity/results/linux-x64-7a4e252.json) | 2 | Keyboard layouts and graphics under translation |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -179,12 +179,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [72 · 9f2cb96](../parity/results/macos-arm64-9f2cb96.json) | 2 | Canceled log links and toolbar focus |
 | [72 · Linux ARM64 guest](../parity/results/linux-arm64-9f2cb96.json) | 3 | Log links, spoken controls and simulated USB input |
 | [72 · Linux x64](../parity/results/linux-x64-9f2cb96.json) | 3 | Log links, toolbar focus and simulated USB input |
+| [73 · 96bc75b](../parity/results/macos-arm64-96bc75b.json) | 1 | Controller helper environment and synthetic inputs |
+| [73 · Linux ARM64 guest](../parity/results/linux-arm64-96bc75b.json) | 3 | Controller discovery and reconnect without udev |
+| [73 · Linux x64](../parity/results/linux-x64-96bc75b.json) | 3 | Controller discovery and reconnect without udev |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `96bc75b545c7164e239b4228f759bd5db95acc6b` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `7a4e25271da357a13fcfbc4ff4c85e8717906723` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -229,7 +232,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 73 ran 985 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 348 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 74 ran 990 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 349 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -238,6 +241,28 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Keyboard layouts and graphics checks
+
+Build 74 follows the typed character on Home. Previously on US Dvorak, pressing L could open Power. With the same physical key held constant in a synthetic comparison, the pinned Mac window and Universal agreed on 104 characters across six menu contexts. On X11, L opened Developer Log and P opened Power on both US Dvorak and US QWERTY. The two layouts produced identical captures of each action within each Linux guest. Check physical keyboards, composition and shortcuts separately.
+
+The desktop check now names the last part of Home, game or Gallery it reached. If Electron reports an unexpected graphics process exit, the collector records a fixed warning and leaves WEB-09 blocked even if the process recovered. In separate tests on Ubuntu 24.04 user space, both architectures initialized Mesa EGL 1.5 after adding the desktop loaders. Chromium still reported WebGL disabled on the virtual display. Both starter and official reports confirmed MP4 pixels after three seeks.
+
+### Paired controller service
+
+In a disposable Linux guest on each architecture, a private bus supplied simulated BlueZ replies to the real controller helper. Two eligible paired Classic controllers appeared. Universal ignored an unpaired gamepad, mouse, headphones and devices without a supported class. A changed selection and a refused request left connections untouched. A subsequent connect and disconnect reached only the chosen controller. Leaving the panel canceled a delayed request. Repeat with physical devices, actual Bluetooth permissions and a real BlueZ service.
+
+### Host battery indicator
+
+In a separate session on each guest CPU architecture, the production Linux power helper read simulated power supply attributes from the guest's otherwise empty supply directory. We watched the unmodified console through ten captures per architecture. Its icon turned amber at 15% and red at 14%. The warning had cleared after four seconds. Moving back to 15% and returning to 14% did not repeat the warning. Dropping to 13% did. Connecting external power and returning to 14% reset it. Plugged in and charging used different symbols. An invalid discharging percentage hid the indicator. These are simulated readings. Suspend, resume and real batteries still need physical machines.
+
+### Bluetooth input through the Linux kernel
+
+On both guest CPUs we connected a software Pro Controller, then a software HORIPAD, then another Pro Controller through Linux UHID. Each used the 170-byte Bluetooth descriptor. The devices helper and controller hub received stick and button changes, updated from three bars to one and discarded the command reply. The guest recorded no output or device requests during any of those six reader connections. A physical radio, manufacturer driver and real input latency remain untested.
+
+### Controller changes in the console
+
+We also ran the official console on each guest with the power and controller helpers, Switch input and the Home theme. A simulated 14% host warning was followed by the Player 1 warning. X on the virtual Pro Controller opened Game Details. A launched Comet Run 4.0.1 and Home suspended it. After removal, a virtual HORIPAD took the same seat. The low warning cleared on recovery. A resumed the game and Home suspended it again. Neither helper connection sent output or made a device request.
 
 ## Linux controller readers without udev
 
@@ -547,7 +572,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms in normal motion and 16.8 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.8 ms in normal motion and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

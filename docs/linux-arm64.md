@@ -4,11 +4,11 @@
 
 The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux ARM64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [x64 translation results](linux-x64.md).
 
-## Build 73
+## Build 74
 
-[Build 73](../parity/results/linux-arm64-96bc75b.json) at `96bc75b545c7164e239b4228f759bd5db95acc6b` passed 985 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
+[Build 74](../parity/results/linux-arm64-7a4e252.json) at `7a4e25271da357a13fcfbc4ff4c85e8717906723` passed 990 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 260 starter and 349 official application files matched the cross-builds.
 
-The [Linux controller discovery checks](universal-progress.md#linux-controller-readers-without-udev) included a separate session with simulated USB reports on a system without udev. A fresh press after reconnect appeared in the first Signal Bench seat.
+The [keyboard and graphics checks](universal-progress.md#keyboard-layouts-and-graphics-checks) covered Developer Log and Power on two keyboard layouts. On the virtual display, MP4 seek checks passed while WebGL 2 remained unavailable.
 
 ## Repeat the checks
 
@@ -387,6 +387,12 @@ The [Home and shop music checks](universal-progress.md#home-and-shop-music) foll
 [Build 72](../parity/results/linux-arm64-9f2cb96.json) at `9f2cb96733994a48db6c0cf007ae55866ba384c5` passed 985 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
 
 The [Developer Log and USB checks](universal-progress.md#developer-log-links-and-usb-input) covered canceled links and focus in the log toolbar. Separate guest sessions used the devices helper with a simulated USB controller.
+
+## Build 73
+
+[Build 73](../parity/results/linux-arm64-96bc75b.json) at `96bc75b545c7164e239b4228f759bd5db95acc6b` passed 985 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
+
+The [Linux controller discovery checks](universal-progress.md#linux-controller-readers-without-udev) included a separate session with simulated USB reports on a system without udev. A fresh press after reconnect appeared in the first Signal Bench seat.
 
 ## A failure found on ext4
 

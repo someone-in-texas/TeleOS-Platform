@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "7a4e25271da357a13fcfbc4ff4c85e8717906723",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "MENU-04",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared the pinned Mac character switch with Universal using synthetic key events on Home and five panels.",
+      "observed": "Synthetic arrows reached the library. Escape returned to the shelf, I opened details and Space confirmed Close Game. Check the full shortcut set and layout on physical keyboards. Both primary modifier choices agreed on 624 outcomes. The physical key was held constant while the character changed. Check actual layouts with a keyboard separately."
+    },
+    {
+      "id": "WEB-09",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data.",
+      "observed": "Probe WebGL 2 pixel passed. Game shader pixels verified. Reported backend Metal. MP4 pixels verified after three seeks. The audio gesture, resize and emulated 2x checks ran. Offscreen median 16.7 ms, p95 16.7 ms, maximum 16.8 ms, 0 of 30 intervals over 34 ms. Visible pacing, hardware acceleration and audible output require separate checks."
+    }
+  ]
+}
