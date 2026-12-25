@@ -4,11 +4,11 @@
 
 The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux ARM64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [x64 translation results](linux-x64.md).
 
-## Build 69
+## Build 70
 
-[Build 69](../parity/results/linux-arm64-262b8af.json) at `262b8af62c4f4194bcc8d177b987e2a733fb4f03` passed 983 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
+[Build 70](../parity/results/linux-arm64-ee6cea4.json) at `ee6cea417fe31d6221da50c7a218de7625dae21b` passed 983 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
 
-The [controller discovery and playback checks](universal-progress.md#controller-discovery-and-playback) used generated profile inputs and silent audio players. Separate tests ran the SDL device reader in a minimal guest without a device manager.
+The [Web Audio and frame timing checks](universal-progress.md#web-audio-on-home-and-resume) used a managed game and the unchanged Comet Run cartridge. The sound check used silent players and the guest had a virtual display.
 
 ## Repeat the checks
 
@@ -363,6 +363,12 @@ The [Developer Log recovery and local shop workers](universal-progress.md#develo
 [Build 68](../parity/results/linux-arm64-efb2341.json) at `efb2341bcdf015cdb732773f2231880bd5301d96` passed 980 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
 
 The [Developer Log and controller checks](universal-progress.md#retry-focus-and-linux-controller-connections) covered Tab and Shift+Tab in the retry dialog. Separate X11 sessions used SDL and software controllers with the kernel input and force feedback interfaces. Real devices remain unverified. A graphics process exited unexpectedly during the combined controller check. Chromium continued and the console finished. Review the graphics warning separately.
+
+## Build 69
+
+[Build 69](../parity/results/linux-arm64-262b8af.json) at `262b8af62c4f4194bcc8d177b987e2a733fb4f03` passed 983 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
+
+The [controller discovery and playback checks](universal-progress.md#controller-discovery-and-playback) used generated profile inputs and silent audio players. Separate tests ran the SDL device reader in a minimal guest without a device manager.
 
 ## A failure found on ext4
 
