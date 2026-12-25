@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "867b829b9ca6a491b5cf00648fe304322429b098",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "PAD-02",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The personal reader agreed on all 2,151 controller declarations. It accepted 1,027 and rejected 1,124. The comparison used synthetic XML without a device."
+    },
+    {
+      "id": "PAD-03",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "A personal profile mapped a synthetic left X value from 0.75 to -0.75. The other three axes, Home and Capture stayed unchanged. Direct USB input remained off after a separate import. The readers also agreed on 2,314 synthetic button and axis mappings, including signed axis permutations."
+    },
+    {
+      "id": "PAD-04",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The controller readers agreed on 4,187 synthetic report decodes and rejections. This included signed bounds and incompatible report IDs. Physical devices were absent."
+    },
+    {
+      "id": "WEB-06",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared Chromium with recorded traces of the pinned bridge.",
+      "observed": "Two bridge traces verified full-screen events, restricted controls, download links and restoration of disabled state. Hidden window checks used simulated display transitions. A CSS class change alone left a new button enabled. Marking it with data-teleos-windowed disabled it. Reinserting a matching button refreshed its state."
+    },
+    {
+      "id": "WEB-07",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared Chromium with recorded traces of the pinned bridge.",
+      "observed": "Disposable file choices and cancellation reached a game input. Blob and local saves preserved the selected bytes. A refused replacement left the original file intact. Native sheets still need manual checks. The host separately refused restricted file requests. These checks cover test choices and cancellation without a physical dialog."
+    },
+    {
+      "id": "SHOP-01",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "The readers agreed on 509 synthetic catalogs. They accepted 254 and rejected 255. A catalog without collections was accepted. A supplied empty collection was rejected."
+    },
+    {
+      "id": "SHOP-02",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "Compared ordered shelf memberships, package identities, catalog metadata and revision digests across the accepted set. No shop was contacted."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. npm test with tests/resources.test.cjs. Compared the official payload and notices with the six target builds.",
+      "observed": "The bundle reader matched 1,019 personal controller declarations and excluded eight with padded attributes. The official selection retained 68 production files and two notices. This was an offline build check."
+    }
+  ]
+}

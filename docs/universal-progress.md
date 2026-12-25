@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-24 UTC, Universal `c2561c1b0fc16c51a37e503b2a172e20a3d68bc0` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `867b829b9ca6a491b5cf00648fe304322429b098` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -90,6 +90,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [45 · c2561c1](../parity/results/macos-arm64-c2561c1.json) | 13 | Controller packets, shortcut conflicts, play history and pinned update review |
 | [45 · Linux ARM64 guest](../parity/results/linux-arm64-c2561c1.json) | 13 | Recorded comparisons, simulated inputs and a changed channel marker |
 | [45 · Linux x64](../parity/results/linux-x64-c2561c1.json) | 13 | The same checks under Rosetta for Linux |
+| [46 · 867b829](../parity/results/macos-arm64-867b829.json) | 8 | Personal profiles, signed ranges, shop collection rules and dynamic controls |
+| [46 · Linux ARM64 guest](../parity/results/linux-arm64-867b829.json) | 8 | Recorded comparisons and file access in the guest |
+| [46 · Linux x64](../parity/results/linux-x64-867b829.json) | 8 | The same cases under Rosetta for Linux |
 
 ## Reproduce
 
@@ -112,6 +115,7 @@ npm run smoke -- --built macos-arm64
 npm run play:smoke -- macos-arm64
 npm run play:smoke -- --bundle official macos-arm64
 node tests/webkit.cjs --bundle official
+node tests/mac-profiles.cjs
 node tests/mac-shops.cjs
 node tests/mac-validation.cjs --bundled
 node tests/mac-assets.cjs
@@ -123,7 +127,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 45 ran 881 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 46 ran 886 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -132,6 +136,16 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Profiles and dynamic controls
+
+Build 46 compared 2,151 personal controller declarations with the pinned Swift reader. Both readers accepted 1,027 and rejected 1,124. Signed report bounds, including negative hexadecimal values, now work in the catalog compiler. The readers agreed on 2,314 mappings and 4,187 synthetic report decodes and refusals. These checks did not use physical controllers.
+
+The shared bundle tool accepted 1,019 of the personal declarations. The eight additional personal imports used attribute padding. Release resources still require exact spelling. Each accepted catalog entry matched the personal reader on its XML digest, fields and game-facing label. Canonically equivalent controller matches conflict even when two XML files use different accent encodings.
+
+The offline comparison suite also replays the 509 shop declarations described under Build 40. The pinned reader accepted a catalog with zero collections and rejected a supplied collection with no members. Authors should continue to provide at least one populated collection.
+
+WebKit and Chromium agreed on both dynamic control traces. Changing a button's CSS class alone left it enabled in full screen. Applying `data-teleos-windowed` disabled it. Removing the class alone could also leave stale state. A fresh insertion refreshed the restriction. The host checked file requests separately. Native file dialogs and physical display transitions still need a desktop review.
 
 ## Controller rounding and update review
 

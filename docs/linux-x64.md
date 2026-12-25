@@ -173,3 +173,11 @@ A separate timing experiment instrumented a disposable copy to count controller 
 [Build 45](../parity/results/linux-x64-c2561c1.json) at `c2561c1b0fc16c51a37e503b2a172e20a3d68bc0` passed 881 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop checks recorded 64 and 68 observations. WebGL 2 remained unavailable on the virtual display. All 251 starter files and 340 official files matched the corresponding Linux output built on Apple Silicon.
 
 The [controller and review checks](universal-progress.md#controller-rounding-and-update-review) included two motor step boundaries sent through the game bridge. A separate 64-item update review used the compiled channel helper. Marking the last controller folder as pinned and putting the same XML back invalidated approval before any network request. The combined controller, power and channel check reached shutdown in 82.8 seconds. The run with channels alone reached shutdown in 57.8 seconds.
+
+## Build 46
+
+[Build 46](../parity/results/linux-x64-867b829.json) at `867b829b9ca6a491b5cf00648fe304322429b098` passed 886 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop checks produced 64 and 68 observations. All 251 starter and 340 official file digests matched those built on Apple Silicon for this target. WebGL 2 remained unavailable on the virtual display.
+
+The [comparison suite](universal-progress.md#profiles-and-dynamic-controls) replayed 2,151 personal controller declarations and 509 shop catalogs. Chromium repeated the dynamic button cases with Signal Bench and Comet Run. Input reports and file choices were synthetic.
+
+The optional combined console run reached Shutdown after 84.2 seconds and printed its summary. The process still exceeded the 90-second deadline and was killed. A separate channels-only run and both desktop checks completed. A fresh guest repeated the combined run at the same revision with virtual controllers, USB reports, power and channel helpers. It reached Shutdown at 82.6 seconds and exited successfully within the original limit. The power reading was hidden. The kernel logged two virtio-fs errors after the successful guest result during teardown.

@@ -207,6 +207,12 @@ Chromium opened a game with a percent sign in its entry name. The guest read dis
 
 The [controller and review checks](universal-progress.md#controller-rounding-and-update-review) included two motor step boundaries sent through the game bridge. A separate 64-item update review used the compiled channel helper. Marking the last controller folder as pinned and putting the same XML back invalidated approval before any network request. The combined controller, power and channel check reached shutdown in 72.5 seconds. The run with channels alone reached shutdown in 24.9 seconds.
 
+## Build 46
+
+[Build 46](../parity/results/linux-arm64-867b829.json) at `867b829b9ca6a491b5cf00648fe304322429b098` passed 886 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop checks produced 64 and 68 observations. All 251 starter and 340 official file digests matched those built on Apple Silicon for this target. WebGL 2 remained unavailable on the virtual display.
+
+The [comparison suite](universal-progress.md#profiles-and-dynamic-controls) replayed 2,151 personal controller declarations and 509 shop catalogs. Chromium repeated the dynamic button cases with Signal Bench and Comet Run. Input reports and file choices were synthetic.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

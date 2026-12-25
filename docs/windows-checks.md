@@ -45,3 +45,15 @@ The combined Node check returned a failure. Wine reported ENOTSUP when the valid
 Two fresh QEMU guests used Wine 10, Windows x64 Node 24.24.0, Python 3.13.12 and Electron 45.8.2 at `409ee00d82a4ba9fe68fe7c778ad0c3adfff2f8c`. The Windows smoke probe and the official storage check each reached the launcher deadline and returned status 1. The surrounding diagnostics completed. Neither run establishes that the desktop or game storage works on Windows.
 
 Of 30 targeted Node tests, 29 passed. A check of invalid screen reader flags expected exit code 1 but received no status within its five-second child process limit. A separate diagnostic allowed up to 30 seconds for each of those four invalid invocations. Each rejected the arguments with usage text and code 1, taking 2.48 to 5.88 seconds. The original failure remains recorded. No launcher deadlines changed. Native Windows testing is still required.
+
+### Windows input and storage diagnostics
+
+At `31ca74cb30342f10e0005de85c074f6911522672` a disposable x64 Debian guest under QEMU CPU emulation ran Windows x64 Node 24.24.0 and Python 3.13.12 under Wine 10. The runner grouped selected tests with `--test-isolation=none`. It used fixed local inputs and no device or account access. Of 284 checks, 278 passed. All 12 recorded comparisons passed, along with 22 controller, 86 interface, 66 shop and 63 update and runtime checks.
+
+A smaller rerun captured the six failures.
+
+- One mocked public input check reached its fetch trap after asking Python to create a directory link. No download took place.
+- Four storage and library tests could not create a junction. Wine returned `ENOTSUP`, including inside the cache replacement case.
+- One Bluetooth check expected an invalid launch to exit with status 1. The first child exceeded its three-second limit. Two direct calls with the same invalid arguments returned the intended usage error in 2.44 and 2.54 seconds.
+
+These results do not establish Windows filesystem, desktop or hardware support. Repeat link creation, identity, permission and replacement checks on Windows with NTFS and both CPU targets.
