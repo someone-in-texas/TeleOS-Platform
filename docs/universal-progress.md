@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [63 · 792eaf0](../parity/results/macos-arm64-792eaf0.json) | 4 | Long shelves, titles and package paths |
-| [63 · Linux ARM64 guest](../parity/results/linux-arm64-792eaf0.json) | 4 | Home layout and package selection |
-| [63 · Linux x64](../parity/results/linux-x64-792eaf0.json) | 4 | Cover alignment, repeated updates and package checks |
+| [64 · 19d6d58](../parity/results/macos-arm64-19d6d58.json) | 2 | Neon Glow color and the capture limit |
+| [64 · Linux ARM64 guest](../parity/results/linux-arm64-19d6d58.json) | 1 | Sampled colors and opacity across bands |
+| [64 · Linux x64](../parity/results/linux-x64-19d6d58.json) | 1 | Neon Glow samples under translation |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -149,12 +149,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [62 · 44e7da4](../parity/results/macos-arm64-44e7da4.json) | 4 | Cover position, accessibility and motion |
 | [62 · Linux ARM64 guest](../parity/results/linux-arm64-44e7da4.json) | 4 | Shelf motion and visible pointer focus |
 | [62 · Linux x64](../parity/results/linux-x64-44e7da4.json) | 4 | Shelf layout and reduced motion under translation |
+| [63 · 792eaf0](../parity/results/macos-arm64-792eaf0.json) | 4 | Long shelves, titles and package paths |
+| [63 · Linux ARM64 guest](../parity/results/linux-arm64-792eaf0.json) | 4 | Home layout and package selection |
+| [63 · Linux x64](../parity/results/linux-x64-792eaf0.json) | 4 | Cover alignment, repeated updates and package checks |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `792eaf0ac9541643719320c1b6f8710e1ae3c81a` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `19d6d58725612ce3738a1cb8e94ea8f8a9c0dd7d` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -199,7 +202,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 63 ran 958 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 64 ran 961 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -208,6 +211,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Neon Glow on thin lines
+
+Build 64 keeps the bright edge at full resolution. Moving a line one pixel can change the shape of its halo. The [filter tests](https://github.com/someone-in-texas/TeleOS-Universal/blob/19d6d58725612ce3738a1cb8e94ea8f8a9c0dd7d/tests/photo-filters.test.cjs) compare stripes in both orientations at 11 sizes. A separate translucent pattern crosses 256-row boundaries and ends with a partial band. The guest checks used the recorded colors.
+
+On the Mac, the [PhotoStore comparison](#compare-captures-and-filters) reduced the mean opaque difference for Neon Glow from 0.2158 to 0.0821 and the peak from 26 to 13. The translucent results stayed the same. The new limits apply only to those fixtures. Thin edges and partial opacity still showed differences in other synthetic images.
+
+An 8,000 × 6,000 synthetic input exercised the filter at the 48 million pixel limit. The source digest stayed the same. All 24 million fully opaque input pixels stayed opaque in the result. The direct render took 5.8 seconds on this Mac. That sample excluded PNG encoding, disk access and display time.
 
 ## Long shelves
 
@@ -360,7 +371,7 @@ The following errors are absolute differences per RGB channel on a 0–255 scale
 | Sepia | 0.0779 | 2 |
 | B&W | 0.0142 | 1 |
 | Wireframe | 0.0121 | 1 |
-| Neon Glow | 0.2158 | 26 |
+| Neon Glow | 0.0821 | 13 |
 | Pixel | 0.1109 | 1 |
 | Twilight | 0.0086 | 1 |
 | Halftone | 0.0092 | 2 |

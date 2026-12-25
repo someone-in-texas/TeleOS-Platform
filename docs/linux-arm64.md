@@ -315,6 +315,12 @@ The [Home shelf](universal-progress.md#home-shelf) checked motion and focus on H
 
 The [Home checks](universal-progress.md#long-shelves) tested a shelf of 128 games, a long genre and repeated updates to the Home header. Add Game reached the last slot, the first visible slot stayed aligned within half a pixel and the second identical presentation made no changes to the Home elements.
 
+## Build 64
+
+[Build 64](../parity/results/linux-arm64-19d6d58.json) at `19d6d58725612ce3738a1cb8e94ea8f8a9c0dd7d` passed 961 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Neon Glow checks](universal-progress.md#neon-glow-on-thin-lines) covered translucent bands, a partial final row and vertical and horizontal samples from a Mac comparison. This guest used the recorded expectations. Display output and color profiles still need comparison on hardware.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

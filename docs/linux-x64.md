@@ -291,3 +291,9 @@ The [Home shelf](universal-progress.md#home-shelf) checked motion and focus on H
 [Build 63](../parity/results/linux-x64-792eaf0.json) at `792eaf0ac9541643719320c1b6f8710e1ae3c81a` passed 958 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [Home checks](universal-progress.md#long-shelves) tested a shelf of 128 games, a long genre and repeated updates to the Home header. Add Game reached the last slot, the first visible slot stayed aligned within half a pixel and the second identical presentation made no changes to the Home elements. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+
+## Build 64
+
+[Build 64](../parity/results/linux-x64-19d6d58.json) at `19d6d58725612ce3738a1cb8e94ea8f8a9c0dd7d` passed 961 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Neon Glow checks](universal-progress.md#neon-glow-on-thin-lines) covered translucent bands, a partial final row and vertical and horizontal samples from a Mac comparison. This guest used the recorded expectations. Display output and color profiles still need comparison on hardware. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.

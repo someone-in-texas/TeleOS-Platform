@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "19d6d58725612ce3738a1cb8e94ea8f8a9c0dd7d",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "PHOTO-03",
+      "status": "partial",
+      "method": "Apple M5. Applied the portable Neon Glow filter to a synthetic 8,000 by 6,000 RGBA buffer and compared input digests before and after.",
+      "observed": "The original digest matched and the result had the expected length and different bytes. The 24 million opaque pixels stayed opaque. This checked rendering at the limit, without a full-size PNG or display."
+    },
+    {
+      "id": "PHOTO-05",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared thin stripes in both orientations and tested opacity across row boundaries.",
+      "observed": "The gallery displayed eight filter previews. The test compared the original and saved a Twilight copy with its original ID. Compare colors with the reference host. The Mac PhotoStore comparison measured 0.0821 mean and 13 peak difference for Neon Glow on opaque inputs. On translucent samples the mean was 0.0888, with a peak of 2.98 and one step of alpha difference. Hardware display comparisons remain open."
+    }
+  ]
+}

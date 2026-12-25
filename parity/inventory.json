@@ -2074,7 +2074,7 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-1d9d0e8.json",
+            "macos-arm64": "macos-arm64-19d6d58.json",
             "linux-arm64": "linux-arm64-1d9d0e8.json",
             "linux-x64": "linux-x64-1d9d0e8.json"
           }
@@ -2130,9 +2130,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-f1aa5d4.json",
-            "linux-x64": "linux-x64-f1aa5d4.json",
-            "linux-arm64": "linux-arm64-f1aa5d4.json"
+            "macos-arm64": "macos-arm64-19d6d58.json",
+            "linux-x64": "linux-x64-19d6d58.json",
+            "linux-arm64": "linux-arm64-19d6d58.json"
           }
         }
       ]
