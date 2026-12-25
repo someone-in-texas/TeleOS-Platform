@@ -1,14 +1,22 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `3287bbdac3805cfb52246e3f2334de77fc7e81d4` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+[Compatibility dashboard](../parity/README.md) · [Reproduce the checks](#reproduce) · [Test a native desktop](#check-the-desktop-on-a-native-machine) · [Evidence limits](#evidence-limits)
 
-The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
+**Development preview.** The dashboard combines observations across builds. No target has passed parity review. Run `python3 teleos.py parity --id BUILD-01` to see the packaging checks, their outcomes and the exact revisions tested. Substitute any ID from the dashboard.
 
-A separate [ARM64 Linux guest run](linux-arm64.md) produced 103 virtualized observations. On both X11 and nested Wayland, Orca announced Details, Gallery, the log link and the highlighted Close Game choice. The desktop accessibility tree reported focus in two documents during log review. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
+## Latest development reports
 
-The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux columns combine results across builds. The eleven blocked rows concern hardware, OS integration and WebGL 2. None of the Linux results count as native verification.
+The counts below show how many requirements each report revisits. The full test counts appear under [Reproduce](#reproduce).
 
-[Windows development checks](windows-checks.md) cover both Windows helper architectures under Wine, including CPU emulation. A separate ARM64 diagnostic matched both staged build identifiers. The normal build timed out and the Electron probe exited 1. Neither Windows target has a native result.
+| Development build | Observations | Scope |
+| --- | ---: | --- |
+| [60 · 3287bbd](../parity/results/macos-arm64-3287bbd.json) | 4 | Exclusive build assembly, official payloads and browser profiles |
+| [60 · Linux ARM64 guest](../parity/results/linux-arm64-3287bbd.json) | 4 | Guest application files and storage checks |
+| [60 · Linux x64](../parity/results/linux-x64-3287bbd.json) | 4 | Staging and storage under translation |
+
+<details>
+<summary>Earlier development reports by build and target</summary>
+
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
@@ -132,9 +140,20 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [59 · a9ab4c5](../parity/results/macos-arm64-a9ab4c5.json) | 4 | Mac scroll selection and Chromium wheel events |
 | [59 · Linux ARM64 guest](../parity/results/linux-arm64-a9ab4c5.json) | 4 | Visible wheel and dwell checks on X11 and nested Wayland |
 | [59 · Linux x64](../parity/results/linux-x64-a9ab4c5.json) | 4 | Wheel and hover checks under translation |
-| [60 · 3287bbd](../parity/results/macos-arm64-3287bbd.json) | 4 | Exclusive build assembly, official payloads and browser profiles |
-| [60 · Linux ARM64 guest](../parity/results/linux-arm64-3287bbd.json) | 4 | Guest application files and storage checks |
-| [60 · Linux x64](../parity/results/linux-x64-3287bbd.json) | 4 | Staging and storage under translation |
+
+</details>
+
+## Coverage across builds
+
+On 2026-12-25 UTC, Universal `3287bbdac3805cfb52246e3f2334de77fc7e81d4` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+
+On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
+
+A separate [ARM64 Linux guest run](linux-arm64.md) produced 103 virtualized observations. On both X11 and nested Wayland, Orca announced Details, Gallery, the log link and the highlighted Close Game choice. The desktop accessibility tree reported focus in two documents during log review. Both X11 and Wayland ran the visible console and native file selectors. A repeat after a layout fix recovered the full X11 image under HOST-03. WebGL 2 remained blocked on its virtual display. These checks found an ext4 issue with rapid folder changes. The host now rechecks exact directory names and the file digests before activating reviewed packages.
+
+The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux columns combine results across builds. The eleven blocked rows concern hardware, OS integration and WebGL 2. None of the Linux results count as native verification.
+
+[Windows development checks](windows-checks.md) cover both Windows helper architectures under Wine, including CPU emulation. An early ARM64 build timed out. After the staging changes, both selections built twice under Wine with the original time limit. The sandboxed Electron probe and storage checks exited 1. The starter game timed out. Neither Windows target has a native result.
 
 ## Reproduce
 
