@@ -255,3 +255,9 @@ The [reader and controller checks](universal-progress.md#developer-log-and-stand
 [Build 57](../parity/results/linux-x64-762b6c0.json) at `762b6c063f2fd8d9548a094a3fffe404ace7c1da` passed 945 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [standalone service checks](universal-progress.md#managed-installs-and-playtest-badges) covered simulated replies to a second console process, moved previews and separate managed install and battery helper selections. Actual battery changes, controllers and WebGL 2 still need native checks. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open. The first standalone starter smoke test ran out of time at 90 seconds during a concurrent Mac test. The same two archives passed both moved preview checks and 24 separate badge requests on a repeat with no competing builds. The physical device build was verified without starting it.
+
+## Build 58
+
+[Build 58](../parity/results/linux-x64-be5d1b9.json) at `be5d1b9f87cfdd65e17304b381acb2f55f4629f8` passed 949 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [revision checks](universal-progress.md#unread-badges-on-older-records) compared 7,700 update decisions with recorded results from the public Mac source. Physical controls, software graphics limits and real screen readers need native review. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.

@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "be5d1b9f87cfdd65e17304b381acb2f55f4629f8",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Checked older play records alongside unplayed and manually marked games.",
+      "observed": "The test navigated Home and a long shelf, checked layout and resumed a game. Compare visible layout and artwork with the reference host. The fallback recognized a newer update on a played game. It left a never-played game and a record with only daily totals unchanged. Compare the badges in a visible library."
+    },
+    {
+      "id": "CART-08",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared synthetic revisions and play dates with a compiled copy of GameUpdates.",
+      "observed": "After an entry edit and review, Resume used the old document and kept the unread update. Removing the reference kept the file. A fresh launch showed the edited text, restored score 19 and cleared the indicator. All 7,700 checks agreed. A manual mark persisted until play. With no prior saved revision, a later update date marked the game immediately and a same-day edit marked it after review. Verify on the target desktop."
+    },
+    {
+      "id": "STAT-02",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared calendar dates and checked history before and after approval, including a refused write.",
+      "observed": "The synthetic timeline split twenty minutes evenly across two local dates ending on leap day. Rankings retained a removed title. Time zone changes remain open. Updating the baseline preserved the recorded days and play time. A refused write restored both absent and null revision fields. Exercise clock changes and daylight transitions on a physical desktop."
+    }
+  ]
+}

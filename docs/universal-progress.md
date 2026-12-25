@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `762b6c063f2fd8d9548a094a3fffe404ace7c1da` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `be5d1b9f87cfdd65e17304b381acb2f55f4629f8` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -126,6 +126,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [57 · 762b6c0](../parity/results/macos-arm64-762b6c0.json) | 6 | Standalone services and time limits for playtest requests |
 | [57 · Linux ARM64 guest](../parity/results/linux-arm64-762b6c0.json) | 6 | Live Home badges and relocated service builds |
 | [57 · Linux x64](../parity/results/linux-x64-762b6c0.json) | 6 | Playtest badge requests and optional services under translation |
+| [58 · be5d1b9](../parity/results/macos-arm64-be5d1b9.json) | 3 | Unread badges on older play records |
+| [58 · Linux ARM64 guest](../parity/results/linux-arm64-be5d1b9.json) | 3 | Recorded update checks and local review |
+| [58 · Linux x64](../parity/results/linux-x64-be5d1b9.json) | 3 | Recorded update checks under translation |
 
 ## Reproduce
 
@@ -162,7 +165,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 57 ran 945 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 58 ran 949 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -171,6 +174,12 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Unread badges on older records
+
+Build 58 compares a cartridge’s update date with the local day of play when a Universal record has a play time but no revision. The first approved revision becomes the reference for a later same-day edit unless the game already has a manual mark or a newer date. Browsing and reviewing a proposal leave the record alone. The test also refused a write and checked that all affected records returned to their original state.
+
+The [comparison with GameUpdates](https://github.com/someone-in-texas/TeleOS-Universal/blob/be5d1b9f87cfdd65e17304b381acb2f55f4629f8/tests/mac-unread.cjs) used ten revisions, seven last-played states and eleven checks per pair. These include a February 29 boundary, a replaced entry file and changes at and above the two MiB digest limit. In a development copy, 1,636 of 7,700 results differed before the change. All agreed afterward. The Mac side used private synthetic preferences held in memory. The Universal check also matched the recorded decisions in five time zones. No installed profile was read or imported.
 
 ## Managed installs and playtest badges
 

@@ -279,6 +279,12 @@ The [reader and controller checks](universal-progress.md#developer-log-and-stand
 
 The [standalone service checks](universal-progress.md#managed-installs-and-playtest-badges) covered simulated replies to a second console process, moved previews and separate managed install and battery helper selections. Actual battery changes, controllers and WebGL 2 still need native checks. The two moved previews passed the service checks. The device helper was not started.
 
+## Build 58
+
+[Build 58](../parity/results/linux-arm64-be5d1b9.json) at `be5d1b9f87cfdd65e17304b381acb2f55f4629f8` passed 949 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [revision checks](universal-progress.md#unread-badges-on-older-records) compared 7,700 update decisions with recorded results from the public Mac source. Physical controls, software graphics limits and real screen readers need native review.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
