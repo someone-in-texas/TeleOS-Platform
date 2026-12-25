@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "792eaf0ac9541643719320c1b6f8710e1ae3c81a",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared the first visible slot at both ends of a 128-game shelf and tested the heading beside a long genre.",
+      "observed": "The test navigated Home and a long shelf, checked layout and resumed a game. Compare visible layout and artwork with the reference host. The slot moved less than half a CSS pixel. The title, genre and player count fit. Hardware display scales still need review."
+    },
+    {
+      "id": "HOME-03",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Rendered the same Home status twice with two seats, update counts, a toast and power information.",
+      "observed": "The header showed seats one and four and a minute clock alongside a simulated charge, update count and long message. Clicking the one-update badge opened Updates without starting a new check. The Add legend followed the input device. The second presentation caused no mutations under Home. Real battery transitions and minute changes need comparison."
+    },
+    {
+      "id": "HOME-05",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Checked accessibility after suppressing repeated writes of equal Home state.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used. The unchanged view caused no repeated Home edits. Speech timing and screen reader behavior on a physical host still need review."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "partial",
+      "method": "Apple M5. Compared direct reads of 136 synthetic package paths before and after revising prefix checks.",
+      "observed": "Both versions accepted 21 cases and rejected 115 with matching results. This comparison did not exercise a physical drive change or a live shop."
+    }
+  ]
+}

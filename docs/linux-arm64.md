@@ -309,6 +309,12 @@ The [bundle file checks](universal-progress.md#direct-bundle-reads-and-writes) c
 
 The [Home shelf](universal-progress.md#home-shelf) checked motion and focus on Home. Presenting the same view twice caused no shelf mutations. A single row moved in normal motion and stayed still with reduced motion. A separate run with all three optional helpers together completed after reaching Shutdown at 44.1 seconds.
 
+## Build 63
+
+[Build 63](../parity/results/linux-arm64-792eaf0.json) at `792eaf0ac9541643719320c1b6f8710e1ae3c81a` passed 958 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Home checks](universal-progress.md#long-shelves) tested a shelf of 128 games, a long genre and repeated updates to the Home header. Add Game reached the last slot, the first visible slot stayed aligned within half a pixel and the second identical presentation made no changes to the Home elements.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
