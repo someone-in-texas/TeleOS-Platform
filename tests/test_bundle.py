@@ -1,4 +1,4 @@
-from contextlib import contextmanager, redirect_stdout
+from contextlib import redirect_stdout
 from copy import deepcopy
 from io import StringIO
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 from contract import bundle
 from contract.safety import Invalid, read_json, regular_file, sha
@@ -109,30 +109,45 @@ class BundleTests(unittest.TestCase):
 
     def test_read_size_follows_the_file_and_still_detects_changes(self):
         file = self.work / "tiny.txt"
-        fdopen = os.fdopen
-
-        @contextmanager
-        def observe(*args):
-            with fdopen(*args) as source:
-                reader = Mock(wraps=source)
-                if change is not None:
-                    reader.read.side_effect = change
-                yield reader
-                reads.extend(call.args[0] for call in reader.read.call_args_list)
-
-        with patch("contract.safety.os.fdopen", observe):
-            change = None
-            for data in (b"", b"x", b"small file"):
-                reads = []
-                file.write_bytes(data)
+        for data in (b"", b"x", b"small file"):
+            file.write_bytes(data)
+            with patch("contract.safety.os.read", wraps=os.read) as read:
                 self.assertEqual(regular_file(file), data)
-                self.assertLessEqual(max(reads), len(data) + 1)
-            self.assertEqual(regular_file(file, len(data)), data)
-            with self.assertRaises(Invalid):
-                regular_file(file, len(data) - 1)
-            for change in ([data[:-1]], [data, b"!"]):
-                with self.assertRaisesRegex(Invalid, "changed during read"):
-                    regular_file(file)
+            self.assertEqual([call.args[1] for call in read.call_args_list], [len(data), 1])
+        self.assertEqual(regular_file(file, len(data)), data)
+        with self.assertRaises(Invalid):
+            regular_file(file, len(data) - 1)
+        for reads in ([data[:-1], b""], [data, b"!"]):
+            with patch("contract.safety.os.read", side_effect=reads), self.assertRaisesRegex(
+                    Invalid, "changed during read"):
+                regular_file(file)
+
+    def test_regular_file_handles_short_reads_and_closes_on_failure(self):
+        file = self.work / "short.bin"
+        data = b"\0\r\n\x1a\xff"
+        file.write_bytes(data)
+        read = os.read
+        with patch("contract.safety.os.read", lambda fd, size: read(fd, min(size, 2))):
+            self.assertEqual(regular_file(file), data)
+        with patch("contract.safety.os.read", side_effect=OSError("read failed")), \
+                patch("contract.safety.os.close", wraps=os.close) as close:
+            with self.assertRaisesRegex(OSError, "read failed"):
+                regular_file(file)
+            close.assert_called_once()
+        file.unlink()
+
+    def test_regular_file_rechecks_the_open_link_count_before_reading(self):
+        file = self.work / "links.txt"
+        file.write_text("one", encoding="utf-8")
+        info = file.stat()
+        changed = os.stat_result((info.st_mode, info.st_ino, info.st_dev, 2, info.st_uid,
+                                  info.st_gid, info.st_size, info.st_atime, info.st_mtime, info.st_ctime))
+        with patch("contract.safety.os.fstat", return_value=changed), \
+                patch("contract.safety.os.read", wraps=os.read) as read:
+            with self.assertRaisesRegex(Invalid, "changed before read"):
+                regular_file(file)
+            read.assert_not_called()
+            self.assertEqual(regular_file(file, unique_link=False), b"one")
 
     def test_changed_deleted_extra_and_empty_unapproved_directory(self):
         first = self.stage()
