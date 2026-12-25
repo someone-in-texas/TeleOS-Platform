@@ -10,9 +10,19 @@ The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A
 
 The [Add Game and controller focus checks](universal-progress.md#add-game-and-controller-focus) confirmed the visible hints and initial actions in both Add Game menus. Switching from the desktop file action to a virtual controller moved focus to Play without launching a game. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open. The controller and channel runs reached shutdown at 55.5 and 55.7 seconds respectively.
 
+## Combined controller and shop check
+
+In a later check at Universal `5815cb4fae572b4c91a218bf4d17775b5c7fad6a`, the translated guest used a linked build with all three helpers. It reached Virtual controllers at 27.0 seconds and Public shops at 77.7 seconds. The 90-second limit stopped the run before shutdown. There was no completed result for this combination. The two separate checks in Build 75 cover different conditions.
+
+To repeat it in a disposable checkout, prepare the official selection, Home theme, Orbit and the helper IDs using Universal’s development guides. Substitute the IDs from the same target below. The virtual controller helper runs without access to physical controllers.
+
+```sh
+npm run console:smoke -- --linked --bundle official --theme --orbit --virtual-controllers VIRTUAL_ID --power POWER_ID --channels CHANNEL_ID
+```
+
 ## Repeat the checks
 
-Use a clean Universal checkout at the revision above. In that checkout, follow `docs/targets.md` for the toolchain and `docs/resources.md` for the optional official inputs. Use a regular account with a working desktop session. Keep Electron's sandbox enabled.
+Use a clean Universal checkout at the [Build 75](#build-75) revision. In that checkout, follow `docs/targets.md` for the toolchain and `docs/resources.md` for the optional official inputs. Use a regular account with a working desktop session. Keep Electron's sandbox enabled.
 
 ```sh
 npm ci --ignore-scripts

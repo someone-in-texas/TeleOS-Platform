@@ -152,3 +152,9 @@ node --test --test-isolation=none --test-reporter=tap tests/reader.test.cjs test
 ```
 
 These are Windows binaries under CPU emulation and Wine. Neither run started Electron. The native Windows and runtime checks remain open.
+
+### ARM64 input, sessions and console checks
+
+At Universal `338b85ab5b82cceca7735ba78a2754d836265274`, Windows ARM64 Node 24.24.0 and Python 3.13.12 ran under Wine 10 in a Debian 13 ARM64 guest with QEMU 10.0.13 CPU emulation. Two starter builds completed in 18 seconds each. The first official build completed in 33 seconds. All 260 starter and 349 official files matched the cross-builds. The repeat official build stopped with `spawnSync py ETIMEDOUT` after 34 seconds.
+
+The input, session and console groups passed 72, 82 and 156 tests respectively. The catalog group reached the experiment’s 250-second limit. The remaining groups did not run. Repeat on native Windows ARM64 with NTFS, including the full isolated test suite and the sandboxed desktop checks. The 310 completed tests cover only the three named groups.

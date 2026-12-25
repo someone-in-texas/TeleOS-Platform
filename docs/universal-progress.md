@@ -4,6 +4,14 @@
 
 **Development preview.** The dashboard combines observations across builds. No target has passed parity review. Run `python3 teleos.py parity --id BUILD-01` to see the packaging checks, their outcomes and the exact revisions tested. Substitute any ID from the dashboard.
 
+## Preview status
+
+The [Universal source preview](https://github.com/someone-in-texas/TeleOS-Universal/blob/42bdfd8a0a76e8fd4fe48bf947888cfde21b6fc3/README.md#how-to-install) includes changes since Build 75. Closing a panel restores focus to the relevant control. A key press, click or scroll cancels a pending controller install confirmation. Moving the pointer alone keeps it open. Play Stats avoids announcing the same totals twice after a date change.
+
+On Apple Silicon, the [Home comparisons](https://github.com/someone-in-texas/TeleOS-Universal/blob/42bdfd8a0a76e8fd4fe48bf947888cfde21b6fc3/docs/resources.md#compare-home-input-priority) at `42bdfd8` matched the pinned Mac logic on 6,776 navigation paths, 228 single presses and 2,800 input priority decisions. The comparisons use synthetic input. They cannot establish how a physical controller or a screen reader behaves.
+
+The [coordination record](../release/coordination.json) stays at Build 75, the latest revision with reports from Apple Silicon and both Linux environments. Later diagnostics include a [combined Linux x64 timeout](linux-x64.md#combined-controller-and-shop-check) and [incomplete Windows ARM64 checks](windows-checks.md#arm64-input-sessions-and-console-checks). The next step for each primary target is a [native desktop report](#check-the-desktop-on-a-native-machine).
+
 ## Latest development reports
 
 The counts below show how many requirements each report revisits. The full test counts appear under [Reproduce](#reproduce).

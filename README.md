@@ -4,13 +4,16 @@
 
 ## Want to play or make a game?
 
-Start with [TeleOS](https://teleos.games/). On macOS, [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac#how-to-install) is the official, recommended edition. Its [first game guide](https://github.com/someone-in-texas/TeleOS-for-Mac#make-your-first-game) starts from the same checkout. Developers testing TeleOS Universal on Windows or Linux can follow its own README.
+Start with [TeleOS](https://teleos.games/) or go straight to your edition.
+
+- **On macOS**, [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac#how-to-install) is the official, recommended edition. Its [first game guide](https://github.com/someone-in-texas/TeleOS-for-Mac#make-your-first-game) starts from the same checkout.
+- **On Windows or Linux**, [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal#how-to-install) is a **development preview**. You can try it from source with the included Signal Bench game. Both x64 and ARM64 still need testing on physical PCs.
 
 Players, game creators and agents helping them can skip this repository. Use the chosen edition and, for game development, the game's own folder. You don't need a second console checkout or copies of Platform, the website or the Game Gallery.
 
 ## Working on TeleOS core
 
-Start with the [compatibility dashboard](parity/README.md) to find a behavior or the [workspace guide](docs/workspace.md) to connect a checkout. TeleOS for Mac defines the current behavior. The [pin](reference/pin.json) records the reviewed public revision and its release separately.
+Start with the [compatibility dashboard](parity/README.md) to find a behavior or the [workspace guide](docs/workspace.md) to connect a checkout. The [preview status](docs/universal-progress.md#preview-status) separates recent changes from results on specific machines. TeleOS for Mac defines the current behavior. The [pin](reference/pin.json) records the reviewed public revision and its release separately.
 
 Use Git and Python 3.9+ with the standard library. Run commands at the repository root. On Windows substitute `py -3` for `python3`.
 
