@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [70 · ee6cea4](../parity/results/macos-arm64-ee6cea4.json) | 2 | Web Audio in WebKit and Chromium, plus frame timing |
-| [70 · Linux ARM64 guest](../parity/results/linux-arm64-ee6cea4.json) | 2 | Web Audio and frame timing in a guest |
-| [70 · Linux x64](../parity/results/linux-x64-ee6cea4.json) | 2 | Web Audio and frame timing under translation |
+| [71 · 919198c](../parity/results/macos-arm64-919198c.json) | 2 | Home music position and release of shop audio |
+| [71 · Linux ARM64 guest](../parity/results/linux-arm64-919198c.json) | 2 | Home and shop playback in a guest |
+| [71 · Linux x64](../parity/results/linux-x64-919198c.json) | 2 | Home and shop playback under translation |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -170,12 +170,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [69 · 262b8af](../parity/results/macos-arm64-262b8af.json) | 2 | WebKit playback comparison and profile parsing |
 | [69 · Linux ARM64 guest](../parity/results/linux-arm64-262b8af.json) | 4 | Hotplug without udev, audio and profiles in a guest |
 | [69 · Linux x64](../parity/results/linux-x64-262b8af.json) | 4 | Hotplug without udev, audio and profiles under translation |
+| [70 · ee6cea4](../parity/results/macos-arm64-ee6cea4.json) | 2 | Web Audio in WebKit and Chromium, plus frame timing |
+| [70 · Linux ARM64 guest](../parity/results/linux-arm64-ee6cea4.json) | 2 | Web Audio and frame timing in a guest |
+| [70 · Linux x64](../parity/results/linux-x64-ee6cea4.json) | 2 | Web Audio and frame timing under translation |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `ee6cea417fe31d6221da50c7a218de7625dae21b` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `919198cbc1dfc958679622c6f1c9b1e07e7987f3` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -220,7 +223,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 70 ran 983 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 346 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 71 ran 984 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 348 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -229,6 +232,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Home and shop music
+
+Build 71 follows the actual players in the muted Home window. The speaker button paused NightWindow. Restoring the volume resumed that player at its previous position. A trip to the Gallery and an example shop also preserved the Home position. The music checks required just one active loop, a progressing player for each selected track and release of the shop sources after use. These runs cannot establish actual sound, mix or fade quality.
+
+A separate Mac development check caught a deliberate rewind. Another used a different folder name for the same approved bundle. The selected catalog determines which game, shop tracks and controller readers the check expects.
+
+The desktop collector can identify the last stage of a failed process, including frame timing and high resolution resize. The elapsed time marks the start of that stage. Keep failures alongside successful runs. The 60 second game limit and 90 second console limit still apply.
 
 ## Web Audio on Home and Resume
 
@@ -514,7 +525,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.8 ms in both normal and reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.8 ms in normal motion and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

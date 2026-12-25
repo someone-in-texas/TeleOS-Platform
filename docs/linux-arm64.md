@@ -4,11 +4,11 @@
 
 The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux ARM64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [x64 translation results](linux-x64.md).
 
-## Build 70
+## Build 71
 
-[Build 70](../parity/results/linux-arm64-ee6cea4.json) at `ee6cea417fe31d6221da50c7a218de7625dae21b` passed 983 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
+[Build 71](../parity/results/linux-arm64-919198c.json) at `919198cbc1dfc958679622c6f1c9b1e07e7987f3` passed 984 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
 
-The [Web Audio and frame timing checks](universal-progress.md#web-audio-on-home-and-resume) used a managed game and the unchanged Comet Run cartridge. The sound check used silent players and the guest had a virtual display.
+The [Home and shop music checks](universal-progress.md#home-and-shop-music) followed the actual loop players with the speaker output muted. Separate runs covered the theme and two shops. On the first attempt, the linked console check with virtual controllers began shutdown after 87.9 seconds and reached the 90-second limit before exit. Other test and packaging jobs ran at the same time. The same guest image passed on retry with the original time limit. Shutdown began after 78.7 seconds.
 
 ## Repeat the checks
 
@@ -369,6 +369,12 @@ The [Developer Log and controller checks](universal-progress.md#retry-focus-and-
 [Build 69](../parity/results/linux-arm64-262b8af.json) at `262b8af62c4f4194bcc8d177b987e2a733fb4f03` passed 983 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
 
 The [controller discovery and playback checks](universal-progress.md#controller-discovery-and-playback) used generated profile inputs and silent audio players. Separate tests ran the SDL device reader in a minimal guest without a device manager.
+
+## Build 70
+
+[Build 70](../parity/results/linux-arm64-ee6cea4.json) at `ee6cea417fe31d6221da50c7a218de7625dae21b` passed 983 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
+
+The [Web Audio and frame timing checks](universal-progress.md#web-audio-on-home-and-resume) used a managed game and the unchanged Comet Run cartridge. The sound check used silent players and the guest had a virtual display.
 
 ## A failure found on ext4
 

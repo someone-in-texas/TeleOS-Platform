@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "919198cbc1dfc958679622c6f1c9b1e07e7987f3",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "MENU-08",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Also ran the hidden console with the Home theme, the official bundle and a second example shop.",
+      "observed": "Home audio muted on focus loss, returned on foreground Home and muted again during play. The suspended game was muted. Check cue timing, music fades and audible output separately. The same Home player resumed at its previous position after the speaker toggle and after visiting shops. No two loop players ran together. The output was muted."
+    },
+    {
+      "id": "SHOP-08",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Observed the loop players in the Home renderer. A second run added Orbit Arcade to the Gallery.",
+      "observed": "The Gallery player looped the selected track. Muting released the audio source and unmuting restored the selection. Management and Wishlist had no track selected. The original backdrop ran 33 animations. App and system reduced motion and high contrast each hid them. Check a real display and speakers separately. Both shop tracks played in the second selection. The check found no retained shop source on return to Home."
+    }
+  ]
+}
