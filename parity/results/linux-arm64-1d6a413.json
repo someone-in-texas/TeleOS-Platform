@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "1d6a413a5e27d0469f87dd77713bc15f90b29a35",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-02",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm run console:smoke -- --profile minimal. Also checked two local two-game profiles in disposable storage.",
+      "observed": "The test reached Add Game at the end of a long shelf, moved down to Controllers and returned to the first cover. Check physical pad navigation separately. The empty shelf focused Add Game. Return opened the add menu. A personal game was discovered, approved, played and removed. Focus returned to Add Game with a count of zero."
+    },
+    {
+      "id": "HOME-10",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm run console:smoke -- --profile minimal. Also checked two local two-game profiles in disposable storage.",
+      "observed": "The library action sheet focused Play and showed the last play date and Go To hint. The log opened from the sheet. Check refresh with real folder changes separately. All Games focused Add Game on the empty shelf and the first game when populated. Refresh left the library menu open in each case."
+    },
+    {
+      "id": "CART-01",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/recorded.test.cjs. Replayed results recorded from the pinned Swift readers.",
+      "observed": "Two personal projects were offered for review. A selection launched and its files remained after removal. A separate folder choice opened a list of candidates. Check source precedence and links separately. The readers agreed on seven scans and 245 shelf layouts. Two bundled games with the same entry and icon filenames opened their own assets by ID. A modified entry blocked only its own game in a separate fixture."
+    },
+    {
+      "id": "CART-08",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/profile-preview.test.cjs.",
+      "observed": "After an entry edit and review, Resume used the old document and kept the unread update. Removing the reference kept the file. A fresh launch showed the edited text, restored score 19 and cleared the indicator. An entry of exactly 2 MiB contributed to the unread marker. One extra byte excluded it from that marker. Both entries remained covered by the bundle checks."
+    },
+    {
+      "id": "WEB-08",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. npm test with tests/profile-preview.test.cjs.",
+      "observed": "Different IDs were isolated. Three new processes shared a temporary test store. IndexedDB updates and a local storage close marker survived restarts. No existing library was involved. A separate file marker with the same game ID in ordinary and custom profiles stayed local to each selection. Changing the custom manifest selected a fresh store. No data was migrated."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. Compared digests of six target builds with npm run build and staged a separate local developer profile.",
+      "observed": "The official selection kept all 68 production files and two notices. The custom console opened Home with Signal Bench, Comet Run, three profiles, one shop and the reviewed theme. It checked navigation without launching custom code."
+    }
+  ]
+}

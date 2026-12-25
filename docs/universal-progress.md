@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `867b829b9ca6a491b5cf00648fe304322429b098` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `1d6a413a5e27d0469f87dd77713bc15f90b29a35` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -93,6 +93,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [46 · 867b829](../parity/results/macos-arm64-867b829.json) | 8 | Personal profiles, signed ranges, shop collection rules and dynamic controls |
 | [46 · Linux ARM64 guest](../parity/results/linux-arm64-867b829.json) | 8 | Recorded comparisons and file access in the guest |
 | [46 · Linux x64](../parity/results/linux-x64-867b829.json) | 8 | The same cases under Rosetta for Linux |
+| [47 · 1d6a413](../parity/results/macos-arm64-1d6a413.json) | 6 | Library comparisons, empty and populated profiles, unread markers and storage |
+| [47 · Linux ARM64 guest](../parity/results/linux-arm64-1d6a413.json) | 6 | Three profile previews and recorded library comparisons in the guest |
+| [47 · Linux x64](../parity/results/linux-x64-1d6a413.json) | 6 | The same cases under Rosetta for Linux |
 
 ## Reproduce
 
@@ -111,10 +114,12 @@ node tests/replace-export.test.cjs --channels CHANNEL_ID
 npm run checkout:smoke -- /usr/bin/git --channels CHANNEL_ID
 npm run build -- all
 npm run build -- all --bundle official --theme --orbit
+npm run console:smoke -- --profile minimal
 npm run smoke -- --built macos-arm64
 npm run play:smoke -- macos-arm64
 npm run play:smoke -- --bundle official macos-arm64
 node tests/webkit.cjs --bundle official
+node tests/mac-library.cjs
 node tests/mac-profiles.cjs
 node tests/mac-shops.cjs
 node tests/mac-validation.cjs --bundled
@@ -127,7 +132,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 46 ran 886 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 340 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 47 ran 895 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 341 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -136,6 +141,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Library and developer profiles
+
+The pinned Swift readers and Universal agreed on seven folder scans and 245 shelf arrangements. The cases include direct manifests, invalid folders, duplicate IDs, hidden files and names with non-ASCII characters. The comparison uses synthetic folders and timestamps. The unread marker includes a hash of the entry file up to and including 2 MiB. Larger files still receive a full integrity check on launch.
+
+Build 47 exercised three [developer profiles](bundles.md#preview-a-developer-selection). The Keys example started empty, opened Add Game with Return and ran a disposable personal game. Removing its reference restored the empty shelf. A second profile used two games with the same local names for their entry page and cover. A third combined Signal Bench, the unchanged Comet Run, three controller profiles, the reviewed shop and the Home theme. These two checks verified navigation and asset selection without executing custom games.
+
+Profile storage is separate from the ordinary console. A test kept distinct file markers for the same game ID across different manifests. Changing the profile starts a separate library. No installed data was opened or moved.
 
 ## Profiles and dynamic controls
 
@@ -234,7 +247,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms in both samples. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms in both samples. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

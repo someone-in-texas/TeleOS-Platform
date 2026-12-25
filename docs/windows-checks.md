@@ -57,3 +57,12 @@ A smaller rerun captured the six failures.
 - One Bluetooth check expected an invalid launch to exit with status 1. The first child exceeded its three-second limit. Two direct calls with the same invalid arguments returned the intended usage error in 2.44 and 2.54 seconds.
 
 These results do not establish Windows filesystem, desktop or hardware support. Repeat link creation, identity, permission and replacement checks on Windows with NTFS and both CPU targets.
+
+### Library and preview diagnostics
+
+Two runs at `1d6a413a5e27d0469f87dd77713bc15f90b29a35` used Windows x64 Node 24.24.0 and Python 3.13.12 under Wine 10 in an emulated Debian x64 guest. Both used the existing offline test inputs and the same QEMU setup.
+
+- All 49 tests in the replay, Home and menu group passed. The six developer profile tests passed in a separate process, including the empty selection and storage separation across revised manifests.
+- Four direct invalid Bluetooth invocations returned status 1. Their child processes took between 2.78 and 5.86 seconds. Three exceeded the three-second unit test deadline. The diagnostic used a longer observation window.
+- The first link probe stopped because its parent folder was absent. With that folder present, Python returned success from `symlink_to` but no link appeared. Node also found no link after a directory symlink request and reported `ENOTSUP` for a junction. This explains how the earlier Python fixture could reach its mock fetch. Repeat on NTFS before drawing conclusions about Windows.
+- A further 25 display, window, art, shelf, music and dialog tests passed. The combined library and personal installation group reached its six-minute harness deadline after reporting case 26. It had no final test summary.

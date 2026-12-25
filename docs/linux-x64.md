@@ -181,3 +181,11 @@ The [controller and review checks](universal-progress.md#controller-rounding-and
 The [comparison suite](universal-progress.md#profiles-and-dynamic-controls) replayed 2,151 personal controller declarations and 509 shop catalogs. Chromium repeated the dynamic button cases with Signal Bench and Comet Run. Input reports and file choices were synthetic.
 
 The optional combined console run reached Shutdown after 84.2 seconds and printed its summary. The process still exceeded the 90-second deadline and was killed. A separate channels-only run and both desktop checks completed. A fresh guest repeated the combined run at the same revision with virtual controllers, USB reports, power and channel helpers. It reached Shutdown at 82.6 seconds and exited successfully within the original limit. The power reading was hidden. The kernel logged two virtio-fs errors after the successful guest result during teardown.
+
+## Build 47
+
+[Build 47](../parity/results/linux-x64-1d6a413.json) at `1d6a413a5e27d0469f87dd77713bc15f90b29a35` passed 895 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop checks produced 64 and 68 observations. All 252 starter and 341 official file digests matched those built on Apple Silicon for this target. WebGL 2 remained unavailable on the virtual display.
+
+Three [profile previews](universal-progress.md#library-and-developer-profiles) used separate temporary homes. The empty shelf returned to Add Game after a personal game was removed. Two other profiles each contained two games. The comparison suite replayed seven library scans and 245 shelf arrangements from the pinned Mac readers.
+
+The first combined console check reached Shutdown at 86.5 seconds and exceeded the 90-second limit before printing its summary. The separate channels run and both desktop checks finished. A fresh guest repeated the combined run at the same revision and reached Shutdown at 80.2 seconds. It checked the virtual controllers, USB reports, hidden battery indicator, channel markers and Comet Run, printed its summary and exited within the original limit.

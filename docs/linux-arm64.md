@@ -213,6 +213,12 @@ The [controller and review checks](universal-progress.md#controller-rounding-and
 
 The [comparison suite](universal-progress.md#profiles-and-dynamic-controls) replayed 2,151 personal controller declarations and 509 shop catalogs. Chromium repeated the dynamic button cases with Signal Bench and Comet Run. Input reports and file choices were synthetic.
 
+## Build 47
+
+[Build 47](../parity/results/linux-arm64-1d6a413.json) at `1d6a413a5e27d0469f87dd77713bc15f90b29a35` passed 895 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop checks produced 64 and 68 observations. All 252 starter and 341 official file digests matched those built on Apple Silicon for this target. WebGL 2 remained unavailable on the virtual display.
+
+Three [profile previews](universal-progress.md#library-and-developer-profiles) used separate temporary homes. The empty shelf returned to Add Game after a personal game was removed. Two other profiles each contained two games. The comparison suite replayed seven library scans and 245 shelf arrangements from the pinned Mac readers.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

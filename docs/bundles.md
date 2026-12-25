@@ -40,6 +40,19 @@ Each resource declares a stable ID, package kind, version (or `unversioned` for 
 
 The reader checks each file against the 128 MiB ceiling before opening it. It reads the observed length, checks for an extra byte and verifies the approved digest. A tiny manifest needs only a small read. An input that grows or shrinks during the read stops staging.
 
+## Preview a developer selection
+
+For Universal, run the following commands in a trusted Universal checkout. See `docs/development.md` there for Node.js and Python requirements and `docs/resources.md` for the profile commands and source roots.
+
+```sh
+npm run build -- all --profile minimal
+npm run console:smoke -- --profile minimal
+```
+
+The first command builds all target payloads with only the Keys profile. The second opens Home on the current desktop in temporary storage. It checks Add Game, plays a disposable sample and returns to an empty library.
+
+For a custom selection, put a reviewed `NAME.local.json` at the Universal checkout root. Supply approved exports with `--root NAME=PATH` as needed. The developer console builds from those files and keeps separate storage per manifest digest. A changed profile does not give a game access to an earlier selection's library. The ordinary `--bundle` option continues to check exact approved staged manifests. Keep custom preview profiles out of installations and release checks.
+
 ## Distribution
 
 Keep the [source license](../LICENSE), [Mac media notice](../reference/mac/2.1.0/NOTICE) and [Gallery terms](https://github.com/someone-in-texas/TeleOS-Game-Gallery/blob/b787ae33de420c4ab0c47ee071278cb2bbbc7076/NOTICE) with covered material. Check the [commercial guidance](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/fc3e814f16f52e65c06a2c87944fab8f150630aa/COMMERCIAL-USE.md). Music, images and marks have separate conditions. Check the specific permission for bundled Gallery previews before distribution. Do not redistribute a game from its listing, imply official endorsement or turn media into a standalone library. No generated game assets belong in these repositories.
