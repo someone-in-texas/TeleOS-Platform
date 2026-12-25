@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [68 · efb2341](../parity/results/macos-arm64-efb2341.json) | 3 | Focus in the log retry dialog and keyboard help |
-| [68 · Linux ARM64 guest](../parity/results/linux-arm64-efb2341.json) | 6 | Log controls, four players, a waiting fifth and Change Order |
-| [68 · Linux x64](../parity/results/linux-x64-efb2341.json) | 5 | Log controls and controller replacement under translation |
+| [69 · 262b8af](../parity/results/macos-arm64-262b8af.json) | 2 | WebKit playback comparison and profile parsing |
+| [69 · Linux ARM64 guest](../parity/results/linux-arm64-262b8af.json) | 4 | Hotplug without udev, audio and profiles in a guest |
+| [69 · Linux x64](../parity/results/linux-x64-262b8af.json) | 4 | Hotplug without udev, audio and profiles under translation |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -164,12 +164,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [67 · f9b5fba](../parity/results/macos-arm64-f9b5fba.json) | 5 | Log controls, reader failure and local shop review |
 | [67 · Linux ARM64 guest](../parity/results/linux-arm64-f9b5fba.json) | 5 | Log focus, retry and local shop review in a guest |
 | [67 · Linux x64](../parity/results/linux-x64-f9b5fba.json) | 5 | Log controls and local shop review under translation |
+| [68 · efb2341](../parity/results/macos-arm64-efb2341.json) | 3 | Focus in the log retry dialog and keyboard help |
+| [68 · Linux ARM64 guest](../parity/results/linux-arm64-efb2341.json) | 6 | Log controls, four players, a waiting fifth and Change Order |
+| [68 · Linux x64](../parity/results/linux-x64-efb2341.json) | 5 | Log controls and controller replacement under translation |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `efb2341bcdf015cdb732773f2231880bd5301d96` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `262b8af62c4f4194bcc8d177b987e2a733fb4f03` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -214,7 +217,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 68 ran 980 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 346 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 69 ran 983 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 346 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -223,6 +226,16 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Controller discovery and playback
+
+Build 69 selects SDL file monitoring on Linux when the device reader starts without a `/run/udev` directory. It leaves discovery to SDL on ordinary desktops. No change to system services or permissions is required.
+
+Both Linux CPU builds started the device service in a disposable guest with no device manager and no connected gamepads. The service received all seven arrivals and all seven removals as software controllers appeared and disappeared. A separate Signal Bench run showed four players. Removing the second preserved the other seats. A fresh press after reconnect reached the second position. The screenshots before, during and after that disconnect matched across both architectures, with and without udev. Repeat with physical devices and test latency and Bluetooth recovery separately.
+
+The playback check uses the same nine silent players in a standalone WebKit view and in the game renderer. The game can pause music during its Home handler. A clip whose source changes stays stopped even when a game assigns the same URL during focus. Play requests on Home rejected with `NotAllowedError`. Two original tracks resumed. One had received a redundant pause while the host already held it. Sound quality and speaker output need a separate listening test.
+
+We also investigated an intermittent controller profile test timeout on macOS using Node 22.12.0. The reader was still waiting for input. Synchronous comparisons now give Python and Swift a complete temporary file on standard input, with the original time and output limits. All 144 repeated profile comparisons across Node 22.12.0 and 24.24.0 produced identical output. The runtime and Swift profile readers both accepted 1,027 cases and rejected 1,124. The bundle tool required exact spelling, so it rejected eight additional inputs with padded attributes.
 
 ## Retry focus and Linux controller connections
 
@@ -490,7 +503,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms in both normal and reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms in normal motion and 16.8 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 
