@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "668b78e7836e059031e67326d6b25b70824a2acd",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "SHOP-03",
+      "status": "partial",
+      "method": "Apple M5. Ran tests/recorded.test.cjs, tests/preview-log.test.cjs and tests/shop-preview.test.cjs. Ran tests/mac-excerpts.cjs with the pinned plainLog reader.",
+      "observed": "All 102 complete synthetic HTML documents agreed with the live Mac text decisions, including Unicode controls, combining characters and both length limits. Scripts and unfinished input yielded no active content. This comparison covers the tested documents only."
+    },
+    {
+      "id": "SHOP-05",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised the direct Dev log action in src/checks/listing.cjs.",
+      "observed": "The Gallery showed five cards below the selected title and description. The notification button kept its label and icon under simulated high contrast and forced colors. Wheel input changed shelves and restored the second card. Canceling the collection chooser kept it selected. The final collection scrolled into view and opened with a click. Back from the second page restored focus to Dev log. About showed its own content without repeating the notes."
+    },
+    {
+      "id": "SHOP-07",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Read an offline log in src/checks/listing.cjs and tested a saved preview alongside an installed log in tests/shop-pages.test.cjs.",
+      "observed": "About showed a repository for the fifth game. Previews wrapped to the fourth picture and back to the first. Leaving Wishlist restored the original shop. The saved excerpt took precedence. Eleven lines fit on page one. Wide text fit the second page. No links, scripts, game launch, privileged reader or new repository request appeared."
+    },
+    {
+      "id": "SHOP-08",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Checked the Gallery emblem in src/checks/shops.cjs and src/checks/gallery-membership.cjs.",
+      "observed": "The Gallery music track decoded. Muting the shop cleared its music selection and unmuting restored it. Management and Wishlist had no track selected. The original backdrop ran 33 animations. App and system reduced motion and high contrast each hid them. Check a real display and speakers separately. The publisher and selector displayed the verified emblem. Only one selector card had the Official label. Its accessible name included Official TeleOS shop."
+    },
+    {
+      "id": "SHOP-11",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Repeated the failed catalog refresh and manual registration in src/checks/catalog.cjs and src/checks/gallery-membership.cjs.",
+      "observed": "The included Gallery began trusted. A copy of its record did not. A simulated independent shop began untrusted. Trust required confirmation and removal revoked it. The saved catalog did not display a verified badge. Restoring the verified Gallery brought the badge back with game trust unchecked and Review each game visible."
+    },
+    {
+      "id": "SHOP-16",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Ran tests/recorded.test.cjs, tests/preview-log.test.cjs and tests/shop-preview.test.cjs.",
+      "observed": "After returning Home, four featured listings each supplied a manifest and cover. A separate request loaded a screenshot and log. Two pages of saved text opened without another request. A failed refresh preserved the cached preview. All responses were simulated. The shelf check skipped the developer log. A failed preview did not replace the pinned edition. The saved notes remained available offline from the listing."
+    }
+  ]
+}

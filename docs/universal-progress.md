@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `8068afd44038ddc7c7d186de6907e607002a09ed` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `668b78e7836e059031e67326d6b25b70824a2acd` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -111,6 +111,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [52 · 8068afd](../parity/results/macos-arm64-8068afd.json) | 6 | Installed versions, reminders and playtest acknowledgement |
 | [52 · Linux ARM64 guest](../parity/results/linux-arm64-8068afd.json) | 6 | Updates and notification recovery in the ARM64 guest |
 | [52 · Linux x64](../parity/results/linux-x64-8068afd.json) | 6 | The same checks under Rosetta for Linux |
+| [53 · 668b78e](../parity/results/macos-arm64-668b78e.json) | 6 | Gallery verification, saved developer notes and Mac text comparisons |
+| [53 · Linux ARM64 guest](../parity/results/linux-arm64-668b78e.json) | 6 | Gallery and offline reading in the ARM64 guest |
+| [53 · Linux x64](../parity/results/linux-x64-668b78e.json) | 6 | Gallery and offline reading under Rosetta for Linux |
 
 ## Reproduce
 
@@ -147,7 +150,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 52 ran 931 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 53 ran 934 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -156,6 +159,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Gallery verification and developer notes
+
+Build 53 shows an Official emblem and an accessible name for the verified Gallery. A saved catalog after a failed refresh has no emblem. Removing and adding the Gallery again restores it only after verification. Game trust stays off until a separate approval.
+
+Discover can open a saved developer excerpt without starting a game or contacting the repository. The hidden check read two pages, including a wide final line, returned focus to Dev log and checked that About did not repeat the excerpt. The offline checks also covered precedence over a local game's log.
+
+On Apple Silicon, `node tests/mac-excerpts.cjs` compared 102 complete synthetic HTML documents with the pinned Mac reader. Earlier versions disagreed on 47 of these inputs. All 102 matched after aligning the treatment of Unicode controls, the 4,000-character limit and the 16,000-byte ceiling. Linux used the recorded cases. The comparison does not cover arbitrary fragments or malformed markup. Some older saved previews may need a fresh review.
 
 ## Catalog refresh and library focus
 

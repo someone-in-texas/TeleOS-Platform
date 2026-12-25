@@ -249,6 +249,12 @@ The [keyboard and controller checks](universal-progress.md#keyboard-and-controll
 
 The [update and playtest checks](universal-progress.md#update-reminders-and-playtest-requests) covered the installed and offered versions, a muted reminder and a lost notification from a temporary library. Physical hardware and WebGL 2 remain open.
 
+## Build 53
+
+[Build 53](../parity/results/linux-arm64-668b78e.json) at `668b78e7836e059031e67326d6b25b70824a2acd` passed 934 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Gallery checks](universal-progress.md#gallery-verification-and-developer-notes) covered a saved developer excerpt over two pages, a failed refresh and a new Gallery subscription. Physical hardware and WebGL 2 remain open.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

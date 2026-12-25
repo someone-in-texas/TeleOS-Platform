@@ -225,3 +225,9 @@ The [keyboard and controller checks](universal-progress.md#keyboard-and-controll
 [Build 52](../parity/results/linux-x64-8068afd.json) at `8068afd44038ddc7c7d186de6907e607002a09ed` passed 931 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [update and playtest checks](universal-progress.md#update-reminders-and-playtest-requests) covered the installed and offered versions, a muted reminder and a lost notification from a temporary library. Physical hardware and WebGL 2 remain open. The combined virtual controller, power and channel check exceeded its 90-second deadline three times. One run reached Shutdown, the others Catalog and Public shops. The independent channel run passed. A separate virtual controller and power run passed within the same limit. The combined case remains unresolved.
+
+## Build 53
+
+[Build 53](../parity/results/linux-x64-668b78e.json) at `668b78e7836e059031e67326d6b25b70824a2acd` passed 934 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Gallery checks](universal-progress.md#gallery-verification-and-developer-notes) covered a saved developer excerpt over two pages, a failed refresh and a new Gallery subscription. Physical hardware and WebGL 2 remain open. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
