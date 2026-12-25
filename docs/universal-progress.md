@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [66 · e62728c](../parity/results/macos-arm64-e62728c.json) | 3 | Photo sizing and display changes during capture |
-| [66 · Linux ARM64 guest](../parity/results/linux-arm64-e62728c.json) | 3 | Fractional-scale photos and Sway placement |
-| [66 · Linux x64](../parity/results/linux-x64-e62728c.json) | 3 | Capture geometry and display rules under translation |
+| [67 · f9b5fba](../parity/results/macos-arm64-f9b5fba.json) | 5 | Log controls, reader failure and local shop review |
+| [67 · Linux ARM64 guest](../parity/results/linux-arm64-f9b5fba.json) | 5 | Log focus, retry and local shop review in a guest |
+| [67 · Linux x64](../parity/results/linux-x64-f9b5fba.json) | 5 | Log controls and local shop review under translation |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -158,12 +158,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [65 · 1c52f8f](../parity/results/macos-arm64-1c52f8f.json) | 3 | Stable launch and close messages, display handling and Gallery samples |
 | [65 · Linux ARM64 guest](../parity/results/linux-arm64-1c52f8f.json) | 3 | Two virtual displays, Sway recovery and portable Gallery samples |
 | [65 · Linux x64](../parity/results/linux-x64-1c52f8f.json) | 3 | Display rules, repeated messages and Gallery samples under translation |
+| [66 · e62728c](../parity/results/macos-arm64-e62728c.json) | 3 | Photo sizing and display changes during capture |
+| [66 · Linux ARM64 guest](../parity/results/linux-arm64-e62728c.json) | 3 | Fractional-scale photos and Sway placement |
+| [66 · Linux x64](../parity/results/linux-x64-e62728c.json) | 3 | Capture geometry and display rules under translation |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `e62728ce086b36ec3e35c6668303fd9ba1aa8d43` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `f9b5fba6e3f46a25964144b2ffec2a0cf2654028` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -208,7 +211,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 66 ran 973 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 67 ran 979 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 346 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -217,6 +220,23 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Developer Log recovery and local shop workers
+
+In Build 67, F6 switches between the Developer Log and its controls. Tab reaches Reload and Play or Resume. If the log fails, Try Again opens a new reader. A suspended game stays paused. The console check forced a failure, reopened the log with a separate temporary session and ignored a late failure from the first reader.
+
+Two additional checks used Orca on Debian ARM64 with X11 and nested Wayland. These were development copies with the keyboard and recovery changes under test. Orca requested the button names and the suspended game continued after Resume. In Browse mode an arrow could move the reading cursor. Using Tab reached Resume with the game selected on Home. A separate case with a Home shortcut selected exposed a focus problem. The reader and toolbar could also both report focus. Check the announced control before pressing Enter. Repeat with a physical keyboard, screen reader and audio output on each desktop.
+
+Opening a local shop starts a worker to validate the catalog and its media. That worker now loads the shop view without loading the update and subscription services. We timed the old and new workers on the same local catalog, alternating which ran first. After two warm-up pairs, 24 pairs covered adding, reopening and rechecking the catalog. The returned data matched. Both workers rejected changed artwork and a canceled request.
+
+| Host and Node version | Mean before | Mean after | Faster pairs |
+| --- | ---: | ---: | ---: |
+| Apple M5, 24.24.0 | 30.0 ms | 24.1 ms | 24/24 |
+| Apple M5, 22.12.0 | 38.7 ms | 31.3 ms | 24/24 |
+| Linux ARM64 guest, 24.24.0 | 21.9 ms | 18.0 ms | 24/24 |
+| Linux x64 under translation, 24.24.0 | 80.5 ms | 71.8 ms | 23/24 |
+
+These measurements cover a single worker request in a development comparison. Larger shops, network delays, full application startup and physical Linux and Windows PCs need separate measurements.
 
 ## Developer Log photos and window placement
 

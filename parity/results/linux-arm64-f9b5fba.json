@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "f9b5fba6e3f46a25964144b2ffec2a0cf2654028",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Sent F6 to the log and inspected the active toolbar control and its accessible name.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used. The navigation group was named Developer Log controls. Home took focus and the action for the suspended game was named Resume. Confirm actual speech and focus on hardware."
+    },
+    {
+      "id": "MENU-03",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Read the application menu after a simulated log failure.",
+      "observed": "The launcher offered Play and later Resume. Close Game became available for a suspended game. Refresh changed to Reload Developer Log. An open sheet disabled Home and Capture. Check visible native menus separately. Reload was enabled during recovery and opened the new reader. Check native accelerators and menu focus on the desktop."
+    },
+    {
+      "id": "MENU-04",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Sent F6 and two Tab presses in the reader, then Shift+F6 from the toolbar.",
+      "observed": "Synthetic arrows reached the library. Escape returned to the shelf, I opened details and Space confirmed Close Game. Check the full shortcut set and layout on physical keyboards. Focus reached Home, Reload and Resume. A separate traversal case with a shortcut selected behind the retry dialog still needed a fix."
+    },
+    {
+      "id": "LOG-01",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Forced the open reader to fail, retried and replayed its stale failure callback.",
+      "observed": "The separate log used 1x, 1.5x, 2x and 3x zoom for simulated widths and scrolled by 55 percent of its viewport. Navigation and storage isolation preserved the game on resume. Compare visible windows separately. Try Again received focus. Reload created a fresh temporary reader. The game stayed suspended and the old callback left the new log open."
+    },
+    {
+      "id": "SHOP-15",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised reopening the fixture through the smaller local shop worker.",
+      "observed": "A disposable local shop reopened and installed a controller with only its XML file. An installed game still ran after the shop was removed. Check interruption and stale approvals separately. A separate paired comparison returned the same project data and rejected changed artwork and a canceled request. Check real catalogs and interrupted approvals on a native desktop."
+    }
+  ]
+}

@@ -333,6 +333,12 @@ The [display, accessibility and color checks](universal-progress.md#mixed-displa
 
 The [window placement and Developer Log photos](universal-progress.md#developer-log-photos-and-window-placement) checked the toolbar and page sizes at fractional scales and applied the display rules in Xvfb.
 
+## Build 67
+
+[Build 67](../parity/results/linux-arm64-f9b5fba.json) at `f9b5fba6e3f46a25964144b2ffec2a0cf2654028` passed 979 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
+
+The [Developer Log recovery and local shop workers](universal-progress.md#developer-log-recovery-and-local-shop-workers) exercised keyboard focus between the log and toolbar, a failed read with a suspended game, and reopening a local shop.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
