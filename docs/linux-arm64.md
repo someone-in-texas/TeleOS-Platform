@@ -267,6 +267,12 @@ The [Play Stats and repeat builds](universal-progress.md#play-stats-and-repeat-b
 
 The [speech and development link checks](universal-progress.md#spoken-play-times-and-development-links) covered Play Stats, a linked minimal selection and a portable build without a checkout record. Orca read full play times on X11 and nested Wayland. Physical devices and WebGL 2 remain open.
 
+## Build 56
+
+[Build 56](../parity/results/linux-arm64-317eb2f.json) at `317eb2f9d0381481d74c2c6b231f2b45029618a5` passed 941 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [reader and controller checks](universal-progress.md#developer-log-and-standalone-controllers) covered measured scroll and zoom, spoken calendar controls, local build records and relocated controller previews. Device builds stayed idle. Physical hardware and WebGL 2 remain open. Four of 24 playtest requests in a separate diagnostic left an empty temporary browser profile.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

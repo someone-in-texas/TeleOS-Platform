@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `531617a0e1001e775e6187907ff9fd6ce634eec4` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `317eb2f9d0381481d74c2c6b231f2b45029618a5` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -120,6 +120,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [55 · 531617a](../parity/results/macos-arm64-531617a.json) | 3 | Spoken summaries and local checkout records |
 | [55 · Linux ARM64 guest](../parity/results/linux-arm64-531617a.json) | 3 | Orca speech, keyboard navigation and local records in the guest |
 | [55 · Linux x64](../parity/results/linux-x64-531617a.json) | 3 | Play Stats and linked builds under Rosetta for Linux |
+| [56 · 317eb2f](../parity/results/macos-arm64-317eb2f.json) | 6 | Reader scale, spoken calendar cues and standalone controllers |
+| [56 · Linux ARM64 guest](../parity/results/linux-arm64-317eb2f.json) | 6 | X11 ruler, Orca, development links and controller previews |
+| [56 · Linux x64](../parity/results/linux-x64-317eb2f.json) | 6 | Reader and standalone controller checks under Rosetta for Linux |
 
 ## Reproduce
 
@@ -156,7 +159,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 55 ran 937 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 56 ran 941 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -165,6 +168,16 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Developer Log and standalone controllers
+
+Build 56 measured the reader’s effective width, pixel ratio and 55% scroll step. In a visible X11 window in the ARM64 Debian guest, a 100-pixel test ruler grew to 150, 200 and 300 pixels at widths of 2160, 2880 and 4500. The test returned to 1×, closed a dialog, navigated back, reloaded and checked the running game after reopening the log. Orca on X11 and nested Wayland also read the calendar instructions without running together the weekday abbreviations and key symbols.
+
+The [standalone controller check](https://github.com/someone-in-texas/TeleOS-Universal/blob/317eb2f9d0381481d74c2c6b231f2b45029618a5/docs/previews.md#include-a-controller-build) used a separate helper for each target. The checker ran simulated controllers inside a disposable library. A hardware build needs an explicit launch option. Hardware helpers stayed idle. Local build records now work with a named bundle and no target argument. They stay out of the archives.
+
+An ARM64 guest playing the relocated starter passed the console check. Its separate unread request test found an empty temporary profile after a reply from a simulated running console. Four of 24 active requests left this folder on a diagnostic repeat. Their replies, play history and synthetic save were correct. In the translated x64 guest, all 24 requests left a clean temporary directory. Its GPU process exited with code 5 during the official run. The console still reached the end of the test. This result gives no WebGL or hardware credit.
+
+One Apple Silicon starter run stopped at the browser profile file check in `src/console/storage.cjs`. Both reports validated on an unchanged retry. The initial failure did not record the file type or link count. Repeated checks of disposable profiles have not established a cause. Preserve the original state and investigate any repeat before promotion.
 
 ## Spoken play times and development links
 

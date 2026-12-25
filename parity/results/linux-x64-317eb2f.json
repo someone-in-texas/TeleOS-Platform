@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "317eb2f9d0381481d74c2c6b231f2b45029618a5",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "MENU-04",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Checked the ranking and filter with keyboard navigation.",
+      "observed": "Synthetic arrows reached the library. Escape returned to the shelf, I opened details and Space confirmed Close Game. Check the full shortcut set and layout on physical keyboards. Tab traversal and spoken instructions agreed on the date and filter controls. Review speech and focus with a desktop reader."
+    },
+    {
+      "id": "PAD-08",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. Used the packaged virtual SDL helper and synthetic USB reports in a temporary profile.",
+      "observed": "The controller smoke ran in a relocated preview. Two simulated Switch readers ran with the official profiles in the checkout. No hardware helper was started. Physical arrival order, disconnection and reconnection need real devices."
+    },
+    {
+      "id": "LOG-01",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Measured viewport and pixel ratio with src/checks/source-log.cjs.",
+      "observed": "The separate log used 1x, 1.5x, 2x and 3x zoom for simulated widths and scrolled by 55 percent of its viewport. Navigation and storage isolation preserved the game on resume. Compare visible windows separately. The zoom check also compared effective width and pixel ratio. Try a physical display and controller."
+    },
+    {
+      "id": "STAT-03",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Inspected the accessibility tree and calendar labels.",
+      "observed": "The calendar showed 42 dates. A game record opened on leap day. The test selected a removed title, changed periods, reached an empty month and returned to Today. Check more locales. Calendar dates had full labels and keyboard instructions used sentences. Compare the desktop screen reader on a physical machine."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. Used a linked minimal profile and the official selection with no explicit target for the build.",
+      "observed": "Each linked console opened its intended resources. The minimal profile had no games. The portable output carried no checkout record. Retest after moving the checkout and with a fresh operating system account."
+    },
+    {
+      "id": "AGENT-04",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. Compared the controller helper license with the SDL lock. Checked preview inventory, attribution and modified virtual build notice.",
+      "observed": "The packaged notice identified SDL and the virtual driver changes. Altered controller inputs failed checks. Publisher identity, distribution permissions and review on physical targets remain open."
+    }
+  ]
+}
