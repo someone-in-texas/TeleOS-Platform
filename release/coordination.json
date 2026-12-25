@@ -23,8 +23,8 @@
       "targets": {"mac": {"support": "official", "evidence": "source"}}
     },
     "universal": {
-      "version": "0.0.0", "build": 58,
-      "revision": "be5d1b9f87cfdd65e17304b381acb2f55f4629f8",
+      "version": "0.0.0", "build": 59,
+      "revision": "a9ab4c50a43ee53adbebb324eb868dc984acd8fc",
       "state": "development",
       "contracts": {"bundle": 1}, "capabilities": [],
       "targets": {

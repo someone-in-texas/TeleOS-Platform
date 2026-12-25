@@ -285,6 +285,12 @@ The [standalone service checks](universal-progress.md#managed-installs-and-playt
 
 The [revision checks](universal-progress.md#unread-badges-on-older-records) compared 7,700 update decisions with recorded results from the public Mac source. Physical controls, software graphics limits and real screen readers need native review.
 
+## Build 59
+
+[Build 59](../parity/results/linux-arm64-a9ab4c5.json) at `a9ab4c50a43ee53adbebb324eb868dc984acd8fc` passed 954 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [wheel navigation checks](universal-progress.md#wheel-navigation) covered separate scroll steps, momentum and axis changes on Home, in Gallery and in Discover. Check a physical mouse and trackpad on the target desktop.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

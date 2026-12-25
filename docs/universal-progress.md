@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `be5d1b9f87cfdd65e17304b381acb2f55f4629f8` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `a9ab4c50a43ee53adbebb324eb868dc984acd8fc` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -129,6 +129,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [58 · be5d1b9](../parity/results/macos-arm64-be5d1b9.json) | 3 | Unread badges on older play records |
 | [58 · Linux ARM64 guest](../parity/results/linux-arm64-be5d1b9.json) | 3 | Recorded update checks and local review |
 | [58 · Linux x64](../parity/results/linux-x64-be5d1b9.json) | 3 | Recorded update checks under translation |
+| [59 · a9ab4c5](../parity/results/macos-arm64-a9ab4c5.json) | 4 | Mac scroll selection and Chromium wheel events |
+| [59 · Linux ARM64 guest](../parity/results/linux-arm64-a9ab4c5.json) | 4 | Visible wheel and dwell checks on X11 and nested Wayland |
+| [59 · Linux x64](../parity/results/linux-x64-a9ab4c5.json) | 4 | Wheel and hover checks under translation |
 
 ## Reproduce
 
@@ -165,7 +168,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 58 ran 949 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 59 ran 954 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -174,6 +177,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Wheel navigation
+
+In a visible ARM64 guest window, three wheel ticks spaced 70 ms apart moved one cover in Build 57. A pause between ticks let each move a cover. Build 59 uses [Chromium’s momentum flag](https://github.com/chromium/chromium/blob/156.0.8078.159/third_party/blink/renderer/core/events/wheel_event.cc#L95-L106) to ignore inertia while preserving successive deliberate movements. The console still limits a burst to one step when events provide no phase or momentum information.
+
+The [selection comparison](https://github.com/someone-in-texas/TeleOS-Universal/blob/a9ab4c50a43ee53adbebb324eb868dc984acd8fc/tests/mac-wheel.cjs) used the pinned Mac method, synthetic event fields and a receiver in place of a window. Both editions agreed on 968 steps each for Home, Gallery and Discover. In Chromium, scrolls of 24 and 26 units combined into one step. A further 50 units produced a second step. Two interleaved momentum events had no effect.
+
+In a moved standalone preview on ARM64 Linux, all 16 focus checks agreed on X11 and nested Wayland. Three quick ticks advanced three covers and the reverse gesture returned three. Crossing a cover did not select it. Dwelling did. The cursor stayed still while the shelf moved without taking focus back from the keyboard. These tests used synthetic mouse signals and the accessibility tree. Physical wheels, trackpads and controllers remain open.
 
 ## Unread badges on older records
 
@@ -336,7 +347,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms in normal motion and 16.8 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms in both motion settings. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

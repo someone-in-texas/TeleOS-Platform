@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "a9ab4c50a43ee53adbebb324eb868dc984acd8fc",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Checked focus and cover state during wheel navigation.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used. The selected cover became the active element after two steps. Try a physical keyboard, wheel and screen reader."
+    },
+    {
+      "id": "HOME-06",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Dispatched DOM events in the sandboxed Home renderer.",
+      "observed": "Synthetic wheel input on two dominant axes moved focus between the last game and Add Game. Check dwell and momentum with real devices. The mixed wheel sequence took two steps and ignored inertia. Confirm wheel detents and inertia with real devices."
+    },
+    {
+      "id": "PHOTO-04",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared 968 Gallery steps against the compiled Mac method.",
+      "observed": "Six images filled the grid. The viewer showed dimensions and hid controls. A saved copy created a second page. Test a larger library and sorting separately. The dominant axis, sign, threshold and inertial cases agreed. Verify two-finger gestures with real hardware."
+    },
+    {
+      "id": "SHOP-05",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Used 968 Discover steps, including changes to the dominant axis.",
+      "observed": "The Gallery showed five cards below the selected title and description. The notification button kept its label and icon under simulated high contrast and forced colors. Wheel input changed shelves and restored the second card. Canceling the collection chooser kept it selected. The final collection scrolled into view and opened with a click. Recorded choices agreed on directions for shelf and listing changes, including vertical ties. Check selection and movement with the native desktop input stack."
+    }
+  ]
+}

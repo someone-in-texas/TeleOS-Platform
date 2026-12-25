@@ -261,3 +261,9 @@ The [standalone service checks](universal-progress.md#managed-installs-and-playt
 [Build 58](../parity/results/linux-x64-be5d1b9.json) at `be5d1b9f87cfdd65e17304b381acb2f55f4629f8` passed 949 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [revision checks](universal-progress.md#unread-badges-on-older-records) compared 7,700 update decisions with recorded results from the public Mac source. Physical controls, software graphics limits and real screen readers need native review. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+
+## Build 59
+
+[Build 59](../parity/results/linux-x64-a9ab4c5.json) at `a9ab4c50a43ee53adbebb324eb868dc984acd8fc` passed 954 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [wheel navigation checks](universal-progress.md#wheel-navigation) covered separate scroll steps, momentum and axis changes on Home, in Gallery and in Discover. Check a physical mouse and trackpad on the target desktop. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
