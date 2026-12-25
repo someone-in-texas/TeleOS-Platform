@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `c4d067d4491f6a173dafc7e8c19656cbc20ccbc8` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `531617a0e1001e775e6187907ff9fd6ce634eec4` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -117,6 +117,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [54 · c4d067d](../parity/results/macos-arm64-c4d067d.json) | 3 | Play Stats keyboard navigation and repeat build checks |
 | [54 · Linux ARM64 guest](../parity/results/linux-arm64-c4d067d.json) | 3 | Play Stats and build checks in the ARM64 guest |
 | [54 · Linux x64](../parity/results/linux-x64-c4d067d.json) | 3 | The same checks under Rosetta for Linux |
+| [55 · 531617a](../parity/results/macos-arm64-531617a.json) | 3 | Spoken summaries and local checkout records |
+| [55 · Linux ARM64 guest](../parity/results/linux-arm64-531617a.json) | 3 | Orca speech, keyboard navigation and local records in the guest |
+| [55 · Linux x64](../parity/results/linux-x64-531617a.json) | 3 | Play Stats and linked builds under Rosetta for Linux |
 
 ## Reproduce
 
@@ -153,7 +156,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 54 ran 934 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 55 ran 937 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -162,6 +165,12 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Spoken play times and development links
+
+Build 55 leaves abbreviated time on the calendar and uses full units for speech. On Apple Silicon the eight-game ranking image matched the previous capture. In the ARM64 Debian guest, Orca announced “5 hours 51 minutes, 8 games” for the complete day and “1 hour 4 minutes, 1 game” after filtering. It read the game name, time and percentage on X11 and nested Wayland. The weekday headings and shortcut legend still ran together in the opening announcement.
+
+The optional development link records the local target, build digest, intended cartridge folder and available Git revision. A revision is a hint and says nothing about uncommitted changes. The launcher computes the intended values independently and reads the record only for comparison. A copied record cannot redirect a player’s library. Portable files carry no checkout link. The [development guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/531617a0e1001e775e6187907ff9fd6ce634eec4/docs/development.md#link-a-development-build-to-this-checkout) covers the minimal profile used here. At this revision a named bundle still needs the local target before the bundle option.
 
 ## Play Stats and repeat builds
 
@@ -294,7 +303,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms at both motion settings. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms in normal motion and 16.8 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

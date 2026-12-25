@@ -237,3 +237,9 @@ The [Gallery checks](universal-progress.md#gallery-verification-and-developer-no
 [Build 54](../parity/results/linux-x64-c4d067d.json) at `c4d067d4491f6a173dafc7e8c19656cbc20ccbc8` passed 934 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [Play Stats and repeat builds](universal-progress.md#play-stats-and-repeat-builds) covered the active rank after a refresh, a removed game, changed notices and a modified index. Physical hardware and WebGL 2 remain open. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+
+## Build 55
+
+[Build 55](../parity/results/linux-x64-531617a.json) at `531617a0e1001e775e6187907ff9fd6ce634eec4` passed 937 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [speech and development link checks](universal-progress.md#spoken-play-times-and-development-links) covered Play Stats, a linked minimal selection and a portable build without a checkout record. The translated guest reached shutdown at 64.5 seconds for virtual controllers and power, then 70.9 seconds for channels. The combined timeout from Build 52 remains open. Physical devices and WebGL 2 remain open.
