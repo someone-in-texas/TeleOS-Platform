@@ -273,3 +273,9 @@ The [wheel navigation checks](universal-progress.md#wheel-navigation) covered se
 [Build 60](../parity/results/linux-x64-3287bbd.json) at `3287bbdac3805cfb52246e3f2334de77fc7e81d4` passed 956 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [application staging checks](universal-progress.md#application-staging-and-profile-checks) covered a fresh build and reuse of reviewed files. Storage checks used temporary profiles. Physical controllers and display behavior still need desktop checks. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open. In the first run the channel check reached Shutdown at 84.1 seconds and hit the 90-second limit before returning a result. The two independent desktop checks still finished. A fresh run of the same guest image reached Shutdown at 60.8 and 59.3 seconds respectively and returned both results. The limit stayed the same.
+
+## Build 61
+
+[Build 61](../parity/results/linux-x64-8ce3e09.json) at `8ce3e0987d5266464c104a948763172b45bf6e37` passed 957 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [bundle file checks](universal-progress.md#direct-bundle-reads-and-writes) covered short binary writes, existing files and closing descriptors after failures. The two application file lists matched the cross-builds. The profile schema stayed at version 1. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.

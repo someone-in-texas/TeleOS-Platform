@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "8ce3e0987d5266464c104a948763172b45bf6e37",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "BUILD-02",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. Ran the build tests and verified the SHA-256 file index on both bundles.",
+      "observed": "The two selections matched their 256 and 345 application file hashes. The official selection included 68 production files and two notices. Short binary writes completed. Attempts to replace an existing file or ignore a stalled write failed. Native installation still needs review."
+    },
+    {
+      "id": "BUILD-05",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Checked the unchanged official cartridge with the revised bundle reader and writer.",
+      "observed": "Comet Run 4.0.1 used a pointer and synthetic players. Normal motion median 16.7 ms, p95 33.3 ms, maximum 33.4 ms, 0 of 120 intervals over 34 ms. Reduced motion median 16.7 ms, p95 33.2 ms, maximum 33.4 ms, 0 of 120 intervals over 34 ms. Under simulated frame pressure the 2304 x 1296 image returned to 3840 x 2160 on pause. Physical display and controllers remain open. Native display and controller comparisons remain open."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised the official cartridge in an isolated browser profile.",
+      "observed": "The accelerated pilot earned 42 stars on 14 courses, bought 12 upgrades and matched 9875 ghost samples. A sixth flight resumed beside damaged and earlier records. The quota warning appeared and existing stored strings survived. No installed host comparison ran. No existing library was used. Native file access and recovery checks remain open."
+    }
+  ]
+}
