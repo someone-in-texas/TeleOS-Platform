@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "efb2341bcdf015cdb732773f2231880bd5301d96",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Inspected the retry dialog after a reader failure and checked the keyboard guide.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used. Try Again received focus. The suspended game offered Resume. Help included F6 for the log controls. Check announcements with a screen reader on a physical desktop."
+    },
+    {
+      "id": "MENU-04",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Sent Tab and Shift+Tab in the retry dialog. Exercised the same key handler with a Home shortcut selected.",
+      "observed": "Synthetic arrows reached the library. Escape returned to the shelf, I opened details and Space confirmed Close Game. Check the full shortcut set and layout on physical keyboards. Focus went from Try Again to Resume and back. The hidden shortcut did not take the key."
+    },
+    {
+      "id": "LOG-01",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Forced a reader failure, changed focus twice and reloaded the log.",
+      "observed": "The separate log used 1x, 1.5x, 2x and 3x zoom for simulated widths and scrolled by 55 percent of its viewport. Navigation and storage isolation preserved the game on resume. Compare visible windows separately. The replacement reader used a fresh temporary session. The game remained suspended and a late failure from the original reader left the new one open."
+    }
+  ]
+}

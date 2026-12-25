@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [67 · f9b5fba](../parity/results/macos-arm64-f9b5fba.json) | 5 | Log controls, reader failure and local shop review |
-| [67 · Linux ARM64 guest](../parity/results/linux-arm64-f9b5fba.json) | 5 | Log focus, retry and local shop review in a guest |
-| [67 · Linux x64](../parity/results/linux-x64-f9b5fba.json) | 5 | Log controls and local shop review under translation |
+| [68 · efb2341](../parity/results/macos-arm64-efb2341.json) | 3 | Focus in the log retry dialog and keyboard help |
+| [68 · Linux ARM64 guest](../parity/results/linux-arm64-efb2341.json) | 6 | Log controls, four players, a waiting fifth and Change Order |
+| [68 · Linux x64](../parity/results/linux-x64-efb2341.json) | 5 | Log controls and controller replacement under translation |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -161,12 +161,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [66 · e62728c](../parity/results/macos-arm64-e62728c.json) | 3 | Photo sizing and display changes during capture |
 | [66 · Linux ARM64 guest](../parity/results/linux-arm64-e62728c.json) | 3 | Fractional-scale photos and Sway placement |
 | [66 · Linux x64](../parity/results/linux-x64-e62728c.json) | 3 | Capture geometry and display rules under translation |
+| [67 · f9b5fba](../parity/results/macos-arm64-f9b5fba.json) | 5 | Log controls, reader failure and local shop review |
+| [67 · Linux ARM64 guest](../parity/results/linux-arm64-f9b5fba.json) | 5 | Log focus, retry and local shop review in a guest |
+| [67 · Linux x64](../parity/results/linux-x64-f9b5fba.json) | 5 | Log controls and local shop review under translation |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `f9b5fba6e3f46a25964144b2ffec2a0cf2654028` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `efb2341bcdf015cdb732773f2231880bd5301d96` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -211,7 +214,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 67 ran 979 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 346 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 68 ran 980 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 346 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -220,6 +223,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Retry focus and Linux controller connections
+
+Build 68 keeps Tab and Shift+Tab inside the Developer Log retry dialog. Focus moves between Try Again and Play or Resume, even with a shortcut selected on Home. Help now explains F6. On Debian ARM64 we also tried the fix in two development copies with a forced reader failure. On both X11 and nested Wayland, Orca requested speech for Try Again and Resume, and the game continued after choosing Resume. Check spoken feedback on real desktops.
+
+In separate Linux sessions we used the SDL device reader with software controllers connected through the guest kernel and udev. Both CPU builds showed four held buttons in Signal Bench. Disconnecting player two left the other three in place. Reconnecting and pressing again filled only the vacant position. The three screenshots of the four active players, open seat and returning player matched across architectures. On ARM64 we also connected a fifth controller. A held button did not count as a fresh press when the seat opened. In Change Order, X moved player four to the first position. We checked the new position after resuming play.
+
+The same Linux device reader sent ten rumble requests to software receivers on each architecture. The kernel reported the expected strengths for all ten. Nine returned to zero and one device disconnected mid-effect. The four menu requests specified 13, 18, 24 and 21 ms. The checks cannot establish physical duration, strength, latency or Bluetooth behavior. In an ARM64 test without a device manager, the console missed a new controller after startup.
 
 ## Developer Log recovery and local shop workers
 
