@@ -110,3 +110,24 @@ node --test tests/photo-filters.test.cjs
 ```
 
 For the comparison we used one test process per guest with `--test-isolation=none`. All 19 checks passed on each architecture. The 72 RGBA digests agreed with Apple Silicon across four opaque images, four translucent images, the originals and eight filters. This compares the portable renderer. The [Mac color comparison](universal-progress.md#compare-captures-and-filters) separately measures differences from PhotoStore. Display output, capture, color management and native Windows execution still need testing.
+
+### Repeat builds and desktop logic on both CPU architectures
+
+At Universal `be9459f4d9d879cf3ca50d865a041d19c4ece697`, two isolated Debian guests under QEMU 10.0.13 CPU emulation ran Windows Node 24.24.0, Windows Python 3.13.12 and a local launcher for `py -3 -I` through Wine 10. The ordinary build command kept its 30-second Python limit. Each row includes two calls in the same checkout.
+
+| Windows binaries | Selection | Elapsed seconds | Build identifier | Files checked |
+| --- | --- | ---: | --- | ---: |
+| ARM64 | Starter | 16, 15 | `aa67f279a4e7e7c1` | 256 |
+| ARM64 | Official, Home and Orbit | 23, 21 | `5698cb204f041e6f` | 345 |
+| x64 | Starter | 10, 9 | `cdfe59f4874d960e` | 256 |
+| x64 | Official, Home and Orbit | 15, 14 | `341cf58b03c1c9b9` | 345 |
+
+After all four builds in each guest, an independent check recomputed the build identifier and file digests. They agreed with the cross-build on Apple Silicon. No partial staging directories remained. Two earlier attempts to set up the ARM64 guest failed before running the build. The working image used separate temporary storage for the checkout.
+
+The following command ran 113 checks on each architecture. They covered display changes, photo filters, Gallery, pointer and keyboard input, window sizing and menu actions. Both runs passed. The tests used one process and synthetic inputs.
+
+```sh
+node --test --test-isolation=none --test-reporter=tap tests/capture.test.cjs tests/displays.test.cjs tests/window.test.cjs tests/photo-filters.test.cjs tests/home.test.cjs tests/pointer.test.cjs tests/shortcuts.test.cjs tests/menu.test.cjs tests/gallery.test.cjs
+```
+
+These runs did not start Electron. The earlier runtime failures remain open. Repeat both builds and the desktop checks on native Windows with NTFS, the standard Python launcher and real devices before drawing conclusions about either target.
