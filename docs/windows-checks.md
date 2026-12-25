@@ -82,3 +82,18 @@ At `44ef1554304bbc2d05d7a1631720372d43d62daa`, Windows Node 24.24.0 and the Wind
 At the same revision Windows ARM64 Electron reported 45.8.2. The sandboxed probe exited 1. Its log included a GPU process launch failure with error code 40. The normal build also failed. Node timed out waiting for the Python child at the 30-second build limit.
 
 A separate diagnostic used the ARM64 Python 3.13.12 embedded distribution with a local launcher for `py -3 -I`. The starter staging process finished in 32.83 seconds when timed separately under Windows Node. Direct official staging with Home and Orbit took 53.27 seconds. The respective output identifiers `a04c8b09b50a0cd5` and `053c58648dc57f8b` matched the macOS cross-build. The normal build stopped before game and storage tests. Repeat the standard launcher, full build, sandbox and hardware checks on native Windows. Neither architecture has a Windows desktop pass.
+
+A later run used Universal `c4bf966da5bc960e3a41d2a643cfa7041ce7a777` with the same CPU model, compatibility layer and local Python launcher. The ordinary Windows Node build succeeded for the starter on both attempts. The official build with `--theme --orbit` hit the 30-second Python timeout once and succeeded on retry. Invoking the Python steps directly then took 24.13 seconds. A final ordinary build succeeded. The sandboxed probe and storage checks exited 1. The starter runtime timed out.
+
+For a separate comparison in one disposable guest, we alternated the old staging code and a working copy with direct descriptor reads and writes. Both used Windows ARM64 Python with `-m cProfile` on the same reviewed files. Both produced the same starter and official build identifiers. These single samples include profiler costs and vary with host load.
+
+| Selection | Previous code | Working copy |
+| --- | ---: | ---: |
+| Fresh starter | 23 s | 17 s |
+| Fresh official | 28 s | 24 s |
+| Starter already staged | 26 s | 20 s |
+| Official already staged | 36 s | 20 s |
+
+At Universal `8ce3e0987d5266464c104a948763172b45bf6e37`, Windows ARM64 Node ran the ordinary build four times with the same 30-second Python limit. The starter took 15 seconds on each attempt. The official selection with Home and Orbit took 22 and 21 seconds. Independent verification matched the 256 starter files under `cb7099215781f3be` and the 345 official files under `9845acb34a878754` to their indexes. No unfinished assembly directory remained.
+
+Electron reported 45.8.2. The sandboxed probe and storage checks exited 1 after GPU process launch failures with code 40. The starter game timed out. Recheck all three with a native Windows ARM64 desktop before drawing conclusions about playback, data retention or hardware support.
