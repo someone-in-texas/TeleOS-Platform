@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "1c52f8fb61ff7460d3fcfb637f712ff986aa73af",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-05",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Repeated the same launch and close messages and checked the game name and controls in Chromium.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used. Repeated messages kept the same DOM nodes. The hidden console check did not exercise speech output."
+    },
+    {
+      "id": "HOST-03",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Simulated the loss of a display and checked the restored desktop views.",
+      "observed": "A simulated display change interrupted a file choice. The same document and its viewport were checked. The hidden window moved into the simulated work area. Physical hot unplug, sound routing and latency remain open. A separate visible session used nested Sway. Removing the 150% or 200% display during full-screen play returned to the remaining screen. Resuming and reconnecting reached Pulse 4. Removing an unused display preserved placement. The title bar could be clipped after moving to the smaller screen. No physical monitor or audio routing was tested."
+    },
+    {
+      "id": "PHOTO-05",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared four opaque and four translucent samples, each unfiltered and with eight effects.",
+      "observed": "The gallery displayed eight filter previews. The test compared the original and saved a Twilight copy with its original ID. Compare colors with the reference host. All 72 image digests matched across Node on Apple Silicon and both Linux guests. Source buffers stayed unchanged. This compares Universal renderings, without a physical display."
+    }
+  ]
+}

@@ -321,6 +321,12 @@ The [Home checks](universal-progress.md#long-shelves) tested a shelf of 128 game
 
 The [Neon Glow checks](universal-progress.md#neon-glow-on-thin-lines) covered translucent bands, a partial final row and vertical and horizontal samples from a Mac comparison. This guest used the recorded expectations. Display output and color profiles still need comparison on hardware.
 
+## Build 65
+
+[Build 65](../parity/results/linux-arm64-1c52f8f.json) at `1c52f8fb61ff7460d3fcfb637f712ff986aa73af` passed 969 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [display, accessibility and color checks](universal-progress.md#mixed-display-scales) kept repeated launch and close messages stable in Chromium. The 72 portable image digests matched the Apple Silicon results. The desktop collector used Xvfb.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
