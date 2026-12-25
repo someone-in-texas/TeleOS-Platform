@@ -303,6 +303,12 @@ The [application staging checks](universal-progress.md#application-staging-and-p
 
 The [bundle file checks](universal-progress.md#direct-bundle-reads-and-writes) covered short binary writes, existing files and closing descriptors after failures. The two application file lists matched the cross-builds. The profile schema stayed at version 1.
 
+## Build 62
+
+[Build 62](../parity/results/linux-arm64-44e7da4.json) at `44e7da438c351cd0b7ac94a2bf3a2eb0feb12404` passed 957 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Home shelf](universal-progress.md#home-shelf) checked motion and focus on Home. Presenting the same view twice caused no shelf mutations. A single row moved in normal motion and stayed still with reduced motion. A separate run with all three optional helpers together completed after reaching Shutdown at 44.1 seconds.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

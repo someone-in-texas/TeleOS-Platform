@@ -279,3 +279,9 @@ The [application staging checks](universal-progress.md#application-staging-and-p
 [Build 61](../parity/results/linux-x64-8ce3e09.json) at `8ce3e0987d5266464c104a948763172b45bf6e37` passed 957 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [bundle file checks](universal-progress.md#direct-bundle-reads-and-writes) covered short binary writes, existing files and closing descriptors after failures. The two application file lists matched the cross-builds. The profile schema stayed at version 1. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+
+## Build 62
+
+[Build 62](../parity/results/linux-x64-44e7da4.json) at `44e7da438c351cd0b7ac94a2bf3a2eb0feb12404` passed 957 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Home shelf](universal-progress.md#home-shelf) checked motion and focus on Home. Presenting the same view twice caused no shelf mutations. A single row moved in normal motion and stayed still with reduced motion. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open. A separate combined run at this revision reached Shutdown at 82.7 seconds and completed. An identical repeat timed out after entering Public shops at 76.2 seconds.

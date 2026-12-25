@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "44e7da438c351cd0b7ac94a2bf3a2eb0feb12404",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Verified Home geometry and the shelf after movement.",
+      "observed": "The test navigated Home and a long shelf, checked layout and resumed a game. Compare visible layout and artwork with the reference host. The row was stationary when the last game and Add Game were checked. Native display scale, safe areas and a visible comparison still need review."
+    },
+    {
+      "id": "HOME-04",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Inspected the shelf transition under normal and reduced motion.",
+      "observed": "Chromium counted 54 twinkling stars, an arrival pulse and a Discover shimmer. Simulated system motion reduction stopped them and kept the notice visible. The app setting stopped decorative animation separately. Compare on a physical display. The row used one 270 ms translation in normal motion. Covers had no separate translation and the row did not slide with reduced motion. Display timing remains open."
+    },
+    {
+      "id": "HOME-05",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Observed two unchanged Home presentations and inspected the accessibility tree.",
+      "observed": "The Chromium accessibility tree identified new, suspended and updated games. Sampled panels kept a named focused action and excluded the shelf. Assistive software and the reference app were not used. There were no shelf mutations or repeated live messages on those presentations. The extra row had no accessibility role of its own. Native speech and announcement order need review."
+    },
+    {
+      "id": "HOME-06",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Retested Home navigation after switching to one moving row.",
+      "observed": "Synthetic wheel input on two dominant axes moved focus between the last game and Add Game. Check dwell and momentum with real devices. Selection and button identity survived the slide. Real trackpad and wheel checks remain open."
+    }
+  ]
+}
