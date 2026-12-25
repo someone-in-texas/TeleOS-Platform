@@ -1,5 +1,38 @@
 # Linux ARM64 guest observations
 
+**Virtualized ARM64.** The latest run used a Debian 13 guest on Apple Silicon. The guest executed ARM64 instructions directly. The [dashboard](../parity/README.md) labels these results **V**.
+
+The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux ARM64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [x64 translation results](linux-x64.md).
+
+## Build 67
+
+[Build 67](../parity/results/linux-arm64-f9b5fba.json) at `f9b5fba6e3f46a25964144b2ffec2a0cf2654028` passed 979 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
+
+The [Developer Log recovery and local shop workers](universal-progress.md#developer-log-recovery-and-local-shop-workers) exercised keyboard focus between the log and toolbar, a failed read with a suspended game, and reopening a local shop.
+
+## Repeat the checks
+
+Use a clean Universal checkout at the revision above. In that checkout, follow `docs/targets.md` for the toolchain and `docs/resources.md` for the optional official inputs. Use a regular account with a working desktop session. Keep Electron's sandbox enabled.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run targets
+npm run build -- linux-arm64
+npm run desktop:check -- --virtualized linux-arm64
+```
+
+After staging the official resources, run both commands below.
+
+```sh
+npm run build -- linux-arm64 --bundle official --theme --orbit
+npm run desktop:check -- --virtualized linux-arm64 --bundle official
+```
+
+Choose the execution mode for the actual machine. Use `--native` on a physical ARM64 Linux desktop, `--virtualized` in a guest with the host's instruction set and `--emulated` under CPU translation. Review blocked checks in each report even when the command succeeds.
+
+## Earlier runs
+
 On 2026-12-24, Universal build 25 at `99f0fd3fcdc7a481fcf867898cba80b4426d68c9` ran the starter and reviewed official selection on an ARM64 Linux guest. See the [observations](../parity/results/linux-arm64-99f0fd3.json) and [evidence rules](parity.md). The V marker means the code ran inside a virtual machine. It earns no native release credit.
 
 ## Environment
@@ -8,20 +41,6 @@ On 2026-12-24, Universal build 25 at `99f0fd3fcdc7a481fcf867898cba80b4426d68c9` 
 - The test image used [Debian 13](https://www.debian.org/releases/trixie/) packages from the 13.8 stable index dated 2026-11-21. The archive and release signatures matched the [Debian keys](https://ftp-master.debian.org/keys.html). The compressed ARM64 package index SHA-256 was `5b9a010e6730e4019e90fcb81c92ad59f061955890d691b7d111637d3f8d3dab`. The test checked each selected package against that index.
 - Linux 6.12.117, glibc 2.41, Node 24.24.0, npm 11.21.3, Python 3.13.5, Git 2.47.3, GCC 14.2.0 and CMake 3.31.6. The guest had its own shallow Git checkout at the stated revision. Both the checkout and the package tests used an ext4 volume backed by guest memory.
 - The session used [Xvfb](https://manpages.debian.org/trixie/xvfb/Xvfb.1.en.html) at 1600 × 1000 with 24-bit color and a private D-Bus session. Only loopback was present. There were no shared folders, physical devices, GPU, system bus or speakers. The guest received the reviewed inputs, locked npm archives, Linux Electron distribution and SDL source before boot. An unprivileged user installed dependencies offline inside the guest. Electron's sandbox stayed enabled.
-
-## Repeat the checks
-
-In a clean Universal checkout on a matching ARM64 Linux guest, follow `docs/targets.md` and `docs/resources.md` for the tools, runtime and reviewed inputs. Keep the cache, Git checkout, data folders and dependency installation independent of other systems. A normal Linux desktop can supply the display and session bus. Use the appropriate execution label for the actual machine.
-
-```sh
-npm ci --ignore-scripts
-npm test
-npm run targets
-npm run build -- linux-arm64
-npm run build -- linux-arm64 --bundle official --theme --orbit
-npm run desktop:check -- --virtualized linux-arm64
-npm run desktop:check -- --virtualized linux-arm64 --bundle official
-```
 
 The collector exercised a hidden probe, game, three storage processes and Home per selection. The 713 tests passed. The starter and official reports contained 11 and 13 observations. Comet Run 4.0.1 reached 42 stars over 14 courses with 12 upgrades and 9,875 matching replay samples. The video test verified pixels after three seeks. WebGL 2 was unavailable. The display used software compositing. Warnings about missing system bus and audio devices matched the guest configuration.
 
@@ -332,12 +351,6 @@ The [display, accessibility and color checks](universal-progress.md#mixed-displa
 [Build 66](../parity/results/linux-arm64-e62728c.json) at `e62728ce086b36ec3e35c6668303fd9ba1aa8d43` passed 973 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [window placement and Developer Log photos](universal-progress.md#developer-log-photos-and-window-placement) checked the toolbar and page sizes at fractional scales and applied the display rules in Xvfb.
-
-## Build 67
-
-[Build 67](../parity/results/linux-arm64-f9b5fba.json) at `f9b5fba6e3f46a25964144b2ffec2a0cf2654028` passed 979 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
-
-The [Developer Log recovery and local shop workers](universal-progress.md#developer-log-recovery-and-local-shop-workers) exercised keyboard focus between the log and toolbar, a failed read with a suspended game, and reopening a local shop.
 
 ## A failure found on ext4
 

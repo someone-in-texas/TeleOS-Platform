@@ -1,5 +1,38 @@
 # Linux x64 observations under CPU emulation
 
+**Emulated x64.** The latest run used Rosetta for Linux to translate Debian x64 programs inside an ARM64 guest on Apple Silicon. The [dashboard](../parity/README.md) labels these results **E**. Earlier QEMU runs used a separate x64 guest. Timings from either setup include translation.
+
+The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux x64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [ARM64 guest results](linux-arm64.md).
+
+## Build 67
+
+[Build 67](../parity/results/linux-x64-f9b5fba.json) at `f9b5fba6e3f46a25964144b2ffec2a0cf2654028` passed 979 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
+
+The [Developer Log recovery and local shop workers](universal-progress.md#developer-log-recovery-and-local-shop-workers) exercised keyboard focus between the log and toolbar, a failed read with a suspended game, and reopening a local shop. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+
+## Repeat the checks
+
+Use a clean Universal checkout at the revision above. In that checkout, follow `docs/targets.md` for the toolchain and `docs/resources.md` for the optional official inputs. Use a regular account with a working desktop session. Keep Electron's sandbox enabled.
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run targets
+npm run build -- linux-x64
+npm run desktop:check -- --emulated linux-x64
+```
+
+After staging the official resources, run both commands below.
+
+```sh
+npm run build -- linux-x64 --bundle official --theme --orbit
+npm run desktop:check -- --emulated linux-x64 --bundle official
+```
+
+Choose the execution mode for the actual machine. Use `--native` on a physical x64 Linux desktop, `--virtualized` in a guest with the host's instruction set and `--emulated` under CPU translation. Review blocked checks in each report even when the command succeeds.
+
+## Earlier runs
+
 On 2026-12-24 UTC, [build 26](../parity/results/linux-x64-74ec7d7.json) ran on Debian 13.8 for x86-64. The processor was emulated. This run can reveal Linux integration problems. It cannot measure supported hardware or satisfy any native release gate.
 
 ## Environment
@@ -309,9 +342,3 @@ The [display, accessibility and color checks](universal-progress.md#mixed-displa
 [Build 66](../parity/results/linux-x64-e62728c.json) at `e62728ce086b36ec3e35c6668303fd9ba1aa8d43` passed 973 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [window placement and Developer Log photos](universal-progress.md#developer-log-photos-and-window-placement) checked the toolbar and page sizes at fractional scales and applied the display rules in Xvfb. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
-
-## Build 67
-
-[Build 67](../parity/results/linux-x64-f9b5fba.json) at `f9b5fba6e3f46a25964144b2ffec2a0cf2654028` passed 979 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
-
-The [Developer Log recovery and local shop workers](universal-progress.md#developer-log-recovery-and-local-shop-workers) exercised keyboard focus between the log and toolbar, a failed read with a suspended game, and reopening a local shop. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
