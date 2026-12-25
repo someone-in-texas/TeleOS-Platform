@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "762b6c063f2fd8d9548a094a3fffe404ace7c1da",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-01",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Checked the focused cover and the separate unread flag. Read the accessible name before and after each request.",
+      "observed": "The test navigated Home and a long shelf, checked layout and resumed a game. Compare visible layout and artwork with the reference host. The button announced Suspended and Updated. The active window did not change. Compare visible placement and announcements on native hardware."
+    },
+    {
+      "id": "HOST-07",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared the packaged power reader with its selected build before startup.",
+      "observed": "Simulated charge readings showed amber at 15 percent, a red warning at 14 and a reset on external power. The system battery reader was off. The battery helper stayed off during smoke checks. The normal desktop still needs a physical battery, wake and charger transitions."
+    },
+    {
+      "id": "CART-08",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Sent the playtest command from a separate process and inspected command profiles. Used a visible synthetic game and the AT-SPI tree on X11.",
+      "observed": "After an entry edit and review, Resume used the old document and kept the unread update. Removing the reference kept the file. A fresh launch showed the edited text, restored score 19 and cleared the indicator. A separate command marked the game during suspension and active play. Home kept the dot across a restart and cleared it at play. No second profile remained."
+    },
+    {
+      "id": "STAT-01",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared synthetic history around playtest requests.",
+      "observed": "A launch that lost focus stayed unplayed. A sheet interrupted the foreground counter without adding time and the game later resumed. Check long sessions and sleep separately. The game reached its third test pulse. Quitting and reopening kept 7,789 ms. Starting a new game reset the pulse counter and preserved play time."
+    },
+    {
+      "id": "UPD-08",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. Built a moved preview with a verified channel helper and tested the shop and repository paths in a disposable library.",
+      "observed": "Simulated approvals used the selected helper. An altered helper failed verification. Test the target filesystem and recovery with real update interruptions before promotion."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. Moved standalone previews outside their original build directory and checked the inventory and selected service files.",
+      "observed": "The starter and official previews retained their intended resources without a linked checkout. Changed helper bytes were rejected. Physical devices and trusted native distribution still need testing."
+    }
+  ]
+}

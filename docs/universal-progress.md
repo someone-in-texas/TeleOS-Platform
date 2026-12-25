@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `317eb2f9d0381481d74c2c6b231f2b45029618a5` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `762b6c063f2fd8d9548a094a3fffe404ace7c1da` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -123,6 +123,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [56 · 317eb2f](../parity/results/macos-arm64-317eb2f.json) | 6 | Reader scale, spoken calendar cues and standalone controllers |
 | [56 · Linux ARM64 guest](../parity/results/linux-arm64-317eb2f.json) | 6 | X11 ruler, Orca, development links and controller previews |
 | [56 · Linux x64](../parity/results/linux-x64-317eb2f.json) | 6 | Reader and standalone controller checks under Rosetta for Linux |
+| [57 · 762b6c0](../parity/results/macos-arm64-762b6c0.json) | 6 | Standalone services and time limits for playtest requests |
+| [57 · Linux ARM64 guest](../parity/results/linux-arm64-762b6c0.json) | 6 | Live Home badges and relocated service builds |
+| [57 · Linux x64](../parity/results/linux-x64-762b6c0.json) | 6 | Playtest badge requests and optional services under translation |
 
 ## Reproduce
 
@@ -159,7 +162,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 56 ran 941 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 57 ran 945 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -168,6 +171,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Managed installs and playtest badges
+
+Build 57 verifies the [optional channel and battery helpers](https://github.com/someone-in-texas/TeleOS-Universal/blob/762b6c063f2fd8d9548a094a3fffe404ace7c1da/docs/previews.md) when creating and starting a standalone preview. A normal launch leaves both off. The isolated console checks used disposable shops and synthetic power changes. They did not read a computer’s battery or open a physical controller.
+
+A second process sending a playtest badge now waits for the reply before starting Chromium. In a locally signed Apple Silicon preview, 30 trials left no extra temporary browser profile. A separate check covered a reply after 4.35 seconds and a missing reply at the five-second deadline. Both preserved the existing test data. In each Linux guest, 60 trials across two moved previews included 48 replies from a simulated active console. The profiles left over in Build 56 did not recur.
+
+The ARM64 guest also ran an interactive preview on X11. While Signal Bench was suspended, the command set the blue dot and the accessibility tree described the title as “Suspended, Updated”. The game continued from the previous test pulse on Resume. A second request while playing kept the window focused and the counter running. Quitting and reopening kept the dot and 7,789 ms of recorded play. Starting a new game cleared the dot and restarted the pulse counter. After closing the window a display query reported a missing window. The console exited normally.
 
 ## Developer Log and standalone controllers
 

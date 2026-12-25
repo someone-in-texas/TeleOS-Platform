@@ -273,6 +273,12 @@ The [speech and development link checks](universal-progress.md#spoken-play-times
 
 The [reader and controller checks](universal-progress.md#developer-log-and-standalone-controllers) covered measured scroll and zoom, spoken calendar controls, local build records and relocated controller previews. Device builds stayed idle. Physical hardware and WebGL 2 remain open. Four of 24 playtest requests in a separate diagnostic left an empty temporary browser profile.
 
+## Build 57
+
+[Build 57](../parity/results/linux-arm64-762b6c0.json) at `762b6c063f2fd8d9548a094a3fffe404ace7c1da` passed 945 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [standalone service checks](universal-progress.md#managed-installs-and-playtest-badges) covered simulated replies to a second console process, moved previews and separate managed install and battery helper selections. Actual battery changes, controllers and WebGL 2 still need native checks. The two moved previews passed the service checks. The device helper was not started.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
