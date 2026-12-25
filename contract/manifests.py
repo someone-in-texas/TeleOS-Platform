@@ -223,12 +223,24 @@ def report(node):
             used[i] |= mask
 
 
+def controller_label(value, limit=120):
+    # Counting NFC code points gives a conservative limit for Swift
+    # characters without rewriting the text that goes to the device.
+    normalized = unicodedata.normalize("NFC", value)
+    check(0 < len(normalized) <= limit and len(value.encode()) <= 4 * limit, "invalid controller label")
+    return normalized
+
+
 def controller(root, files, identities):
     identity = identifier(root.get("id"), True)
     version, driver, name = root.get("version"), root.get("driver"), root.get("name", "")
     builtin = BUILTINS.get(identity) == sha(files[MANIFEST["controller"]])
     check(len(identity) <= 96 and (builtin or not identity.startswith("teleos.")), "reserved profile")
-    check(0 < len(name) <= 64 and len(name.encode()) <= 240 and "/" not in safe(name), "bad controller name")
+    controller_label(name, 64)
+    check(len(name.encode()) <= 240 and "/" not in safe(name), "bad controller name")
+    # The game-facing label is limited to 160 UTF-16 code units.
+    prefix = 10 if driver == "hid" else 0
+    check(len(name.encode("utf-16-le")) <= (160 - prefix) * 2, "controller name exceeds the frame limit")
     check(version and len(version) <= 24 and root.get("layout") in ("standard", "switch"), "profile fields")
     check(builtin or driver in ("gamecontroller", "hid"), "unapproved driver")
     controls = "buttons axes" if driver == "gamecontroller" else "device" if builtin else "device report"
@@ -238,15 +250,13 @@ def controller(root, files, identities):
     matches = root.findall("match")
     count = sum(key[0] in ("vendor", "category") for key in identities)
     check(count + len(matches) <= 256, "too many controller matches across profiles")
-    # Swift string equality treats canonically equivalent spellings as
-    # equal. Preserve the source bytes and normalize only comparison keys.
     pending = set()
     for match in matches:
         shape(match, "vendor category")
         check(len(match.attrib) == 1, "expected one vendor or category per match")
         kind, value = next(iter(match.attrib.items()))
-        key = (kind, unicodedata.normalize("NFC", value))
-        check(len(value) <= 120 and key not in identities and key not in pending, "ambiguous match")
+        key = (kind, controller_label(value))
+        check(key not in identities and key not in pending, "ambiguous match")
         pending.add(key)
     if driver == "gamecontroller":
         check(matches, "missing controller match")
@@ -269,10 +279,9 @@ def controller(root, files, identities):
         device = root.find("device")
         check(device is not None, "missing device")
         shape(device, "vendorID productID product transport usage")
-        product = device.get("product", "")
         key = (number(device, "vendorID", 1, 65535), number(device, "productID", 0, 65535),
-               unicodedata.normalize("NFC", product), device.get("transport"))
-        check(0 < len(product) <= 120 and key[3] in ("USB", "Bluetooth", "Bluetooth Low Energy")
+               controller_label(device.get("product", "")), device.get("transport"))
+        check(key[3] in ("USB", "Bluetooth", "Bluetooth Low Energy")
               and device.get("usage") in ("gamepad", "joystick") and key not in identities,
               "invalid or duplicate device identity")
         pending.add(key)

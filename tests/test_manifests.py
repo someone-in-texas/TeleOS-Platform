@@ -98,6 +98,29 @@ class ManifestTests(unittest.TestCase):
         m.validate("controller", {"Controller.xml": other.replace(b"match vendor", b"match category")}, seen)
         m.validate("controller", {"Controller.xml": other.replace(b"Cafe", b"cafe")}, seen)
 
+    def test_controller_comparison_keeps_decomposed_labels_within_the_host_byte_limit(self):
+        source = (FIXTURES / "Pad/Controller.xml").read_text(encoding="utf-8")
+        accent = "e\u0301"
+        name = accent * 64
+        product = accent * 120
+        xml = source.replace('name="Test Pad"', f'name="{name}"').replace("Example Test Pad", product)
+        package = {"Controller.xml": xml.encode()}
+        self.assertEqual(m.validate("controller", package), ("example.test-pad", "1.0"))
+        self.assertEqual(package["Controller.xml"], xml.encode())
+        # The HID gamepad ID also includes ten ASCII prefix characters.
+        double = "u\u0308\u0301"
+        fits = xml.replace(name, double * 43 + "x" * 21, 1)
+        m.validate("controller", {"Controller.xml": fits.encode()})
+        long_id = xml.replace(name, double * 44 + "x" * 20, 1)
+        with self.assertRaisesRegex(Invalid, "frame limit"):
+            m.validate("controller", {"Controller.xml": long_id.encode()})
+        # A decomposed Hangul syllable occupies nine bytes before NFC.
+        syllable = "\u1100\u1161\u11a8"
+        for invalid in (xml.replace(name, name + "x", 1), xml.replace(product, product + "x"),
+                        xml.replace(product, syllable * 54), xml.replace(name, syllable * 27, 1)):
+            with self.assertRaises(Invalid):
+                m.validate("controller", {"Controller.xml": invalid.encode()})
+
     def test_hid_identity_ignores_usage_and_compares_canonical_product_names(self):
         seen = set()
         xml = files(FIXTURES / "Pad")["Controller.xml"].replace(b'product="Example Test Pad"', b'product="D&#xfa;o"')
