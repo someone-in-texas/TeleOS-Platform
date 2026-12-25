@@ -131,3 +131,24 @@ node --test --test-isolation=none --test-reporter=tap tests/capture.test.cjs tes
 ```
 
 These runs did not start Electron. The earlier runtime failures remain open. Repeat both builds and the desktop checks on native Windows with NTFS, the standard Python launcher and real devices before drawing conclusions about either target.
+
+### Repeat builds, Developer Log and desktop reports
+
+At Universal `7a4e25271da357a13fcfbc4ff4c85e8717906723` we repeated the same Wine 10 checks in isolated QEMU 10.0.13 guests with Windows Node 24.24.0 and Windows Python 3.13.12. Each guest used a local launcher for `py -3 -I`. The official build also selected `--theme --orbit`.
+
+| Windows binaries | Selection | Elapsed seconds | Build identifier | Files checked |
+| --- | --- | ---: | --- | ---: |
+| ARM64 | Starter | 20, 16 | `5ae049efd5178e04` | 260 |
+| ARM64 | Official, Home and Orbit | 25, 23 | `d2aa19963a24a199` | 349 |
+| x64 | Starter | 12, 10 | `3c5864b14f0ec6a2` | 260 |
+| x64 | Official, Home and Orbit | 18, 15 | `6356b3257d9e5cab` | 349 |
+
+All four file lists and hashes matched the cross-builds. Neither guest left partial staging directories. An earlier ARM64 guest lacked the Python files. After correcting that setup, the second official build hit the Python timeout. The table shows a fresh run of that same guest image with the original 30-second limit.
+
+On each architecture the desktop command above passed 119 checks. The following command passed another 46, covering the Developer Log and how Universal records and validates desktop results.
+
+```sh
+node --test --test-isolation=none --test-reporter=tap tests/reader.test.cjs tests/recorded.test.cjs tests/native-report.test.cjs tests/native-check.test.cjs
+```
+
+These are Windows binaries under CPU emulation and Wine. Neither run started Electron. The native Windows and runtime checks remain open.
