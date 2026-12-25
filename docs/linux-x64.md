@@ -267,3 +267,9 @@ The [revision checks](universal-progress.md#unread-badges-on-older-records) comp
 [Build 59](../parity/results/linux-x64-a9ab4c5.json) at `a9ab4c50a43ee53adbebb324eb868dc984acd8fc` passed 954 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [wheel navigation checks](universal-progress.md#wheel-navigation) covered separate scroll steps, momentum and axis changes on Home, in Gallery and in Discover. Check a physical mouse and trackpad on the target desktop. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+
+## Build 60
+
+[Build 60](../parity/results/linux-x64-3287bbd.json) at `3287bbdac3805cfb52246e3f2334de77fc7e81d4` passed 956 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [application staging checks](universal-progress.md#application-staging-and-profile-checks) covered a fresh build and reuse of reviewed files. Storage checks used temporary profiles. Physical controllers and display behavior still need desktop checks. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open. In the first run the channel check reached Shutdown at 84.1 seconds and hit the 90-second limit before returning a result. The two independent desktop checks still finished. A fresh run of the same guest image reached Shutdown at 60.8 and 59.3 seconds respectively and returned both results. The limit stayed the same.

@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "3287bbdac3805cfb52246e3f2334de77fc7e81d4",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "WEB-08",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised storage checks, isolated restart and failure diagnostics with a temporary library.",
+      "observed": "Different IDs were isolated. Three new processes shared a temporary test store. IndexedDB updates and a local storage close marker survived restarts. No existing library was involved. Simulated symbolic links and special files stopped access. Error messages identified the type of entry and omitted file names and game IDs. Verify recovery on a physical desktop with disposable data."
+    },
+    {
+      "id": "BUILD-02",
+      "status": "partial",
+      "method": "Apple M5. Ran the tests in tests/build.test.cjs and compared starter and official application files with SHA-256. The themed preview opted into Orbit Arcade.",
+      "observed": "The 256 starter and 345 official application files matched across the target builds. The official selection included 68 production files and two notices. Assembly tests rejected an unexpected directory, a late byte change and unsafe file names. This was a development preview."
+    },
+    {
+      "id": "BUILD-05",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised the official game after changing the staging process.",
+      "observed": "Comet Run 4.0.1 used a pointer and synthetic players. Normal motion median 16.7 ms, p95 16.8 ms, maximum 16.8 ms, 0 of 120 intervals over 34 ms. Reduced motion median 16.7 ms, p95 16.8 ms, maximum 16.8 ms, 0 of 120 intervals over 34 ms. Under simulated frame pressure the 2918 x 1642 image returned to 3840 x 2160 on pause. Physical display and controllers remain open. Check full-screen behavior, timing and controllers on a physical display."
+    },
+    {
+      "id": "BUILD-06",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Relaunched the isolated official game and reviewed its storage.",
+      "observed": "The accelerated pilot earned 42 stars on 14 courses, bought 12 upgrades and matched 9875 ghost samples. A sixth flight resumed beside damaged and earlier records. The quota warning appeared and existing stored strings survived. No installed host comparison ran. The browser profile entry checks remained active. No existing player data was used."
+    }
+  ]
+}
