@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `1d6a413a5e27d0469f87dd77713bc15f90b29a35` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `f1aa5d4677185caec14358efa02500131bfaaa3e` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -96,6 +96,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [47 · 1d6a413](../parity/results/macos-arm64-1d6a413.json) | 6 | Library comparisons, empty and populated profiles, unread markers and storage |
 | [47 · Linux ARM64 guest](../parity/results/linux-arm64-1d6a413.json) | 6 | Three profile previews and recorded library comparisons in the guest |
 | [47 · Linux x64](../parity/results/linux-x64-1d6a413.json) | 6 | The same cases under Rosetta for Linux |
+| [48 · f1aa5d4](../parity/results/macos-arm64-f1aa5d4.json) | 6 | Saved catalogs, library focus, filter accuracy and linked input folders |
+| [48 · Linux ARM64 guest](../parity/results/linux-arm64-f1aa5d4.json) | 6 | Refresh and recovery, focus, filter tests and input validation in the guest |
+| [48 · Linux x64](../parity/results/linux-x64-f1aa5d4.json) | 6 | The same cases under Rosetta for Linux |
 
 ## Reproduce
 
@@ -132,7 +135,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 47 ran 895 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 341 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 48 ran 901 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 342 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -141,6 +144,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Catalog refresh and library focus
+
+Build 48 tested an interrupted catalog check, a successful refresh with changed content, a service failure and a successful check of the last accepted version. After the failure Discover displayed **Showing saved catalog**, kept the shelf available and hid the Official badge. The next successful check restored the badge and displayed the elapsed time. The host retained the same game trust setting. Separate tests covered cancellation before and after a failure, a failed scheduled refresh and a new subscription to the same source.
+
+On the empty profile and two profiles with games, the tester pressed Down in All Games and checked the second row for focus. Right changed the sort order and moved focus to the first row. The empty library selected Add Game.
+
+The offline public input test created a real directory link and confirmed that validation left its destination empty. A separate test simulated reparse attributes. Repeat the directory link case on native Windows with NTFS.
 
 ## Library and developer profiles
 
@@ -203,11 +214,13 @@ The following errors are absolute differences per RGB channel on a 0–255 scale
 | Sepia | 0.0779 | 2 |
 | B&W | 0.0142 | 1 |
 | Wireframe | 0.0121 | 1 |
-| Neon Glow | 0.2184 | 33 |
+| Neon Glow | 0.2158 | 26 |
 | Pixel | 0.1109 | 1 |
 | Twilight | 0.0086 | 1 |
 | Halftone | 0.0092 | 2 |
-| Instant | 2.3414 | 23 |
+| Instant | 1.067 | 11 |
+
+In Build 48, the Instant color table reduced the mean opaque error from 2.3414 to 1.067. Matching the alternating halo samples in Neon Glow reduced the largest visible error on translucent images from 25.8 to 2.98. Both comparisons use the same synthetic images as the earlier measurements.
 
 The translucent sample used 207,854 pixels per filter. For each color channel the test compared its visible contribution over black and white. Opacity differed by at most one step out of 255. The remaining differences matter near sharp edges and in the Instant tone curve.
 
@@ -216,11 +229,11 @@ The translucent sample used 207,854 pixels per filter. For each color channel th
 | Sepia | 0.1329 | 1 | 0 |
 | B&W | 0.1202 | 1 | 0 |
 | Wireframe | 0.1064 | 1 | 0 |
-| Neon Glow | 0.1462 | 25.8 | 1 |
+| Neon Glow | 0.0888 | 2.98 | 1 |
 | Pixel | 0.1828 | 1.4 | 1 |
 | Twilight | 0.1224 | 1 | 0 |
 | Halftone | 0.1055 | 2 | 0 |
-| Instant | 0.8378 | 9 | 0 |
+| Instant | 0.5471 | 5 | 0 |
 
 The hidden desktop captured Home, games, panels and the Developer Log with its toolbar. A canceled capture wrote no photo. A saved shot displayed a thumbnail on a separate click-through surface and cleared the canvas on dismissal. The desktop opened the MyPhotos folder through a substitute file manager. Verify shutter sound, receipt placement on real displays and file manager behavior on each target.
 
@@ -247,7 +260,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.8 ms in both samples. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentiles were 16.7 ms in both samples. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

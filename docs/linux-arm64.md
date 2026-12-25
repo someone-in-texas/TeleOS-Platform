@@ -219,6 +219,12 @@ The [comparison suite](universal-progress.md#profiles-and-dynamic-controls) repl
 
 Three [profile previews](universal-progress.md#library-and-developer-profiles) used separate temporary homes. The empty shelf returned to Add Game after a personal game was removed. Two other profiles each contained two games. The comparison suite replayed seven library scans and 245 shelf arrangements from the pinned Mac readers.
 
+## Build 48
+
+[Build 48](../parity/results/linux-arm64-f1aa5d4.json) at `f1aa5d4677185caec14358efa02500131bfaaa3e` passed 901 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop reports contained 64 and 68 observations. The 253 starter and 342 official file digests matched the cross-builds. WebGL 2 remained unavailable on the virtual display.
+
+The [catalog and library checks](universal-progress.md#catalog-refresh-and-library-focus) exercised saved catalogs after a simulated failure, badge recovery on the next successful check and keyboard focus after a change of order on three profiles. The filter checks used synthetic colors and line patterns. Only the Mac run compared rendered pixels against Core Image.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

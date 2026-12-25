@@ -189,3 +189,11 @@ The optional combined console run reached Shutdown after 84.2 seconds and printe
 Three [profile previews](universal-progress.md#library-and-developer-profiles) used separate temporary homes. The empty shelf returned to Add Game after a personal game was removed. Two other profiles each contained two games. The comparison suite replayed seven library scans and 245 shelf arrangements from the pinned Mac readers.
 
 The first combined console check reached Shutdown at 86.5 seconds and exceeded the 90-second limit before printing its summary. The separate channels run and both desktop checks finished. A fresh guest repeated the combined run at the same revision and reached Shutdown at 80.2 seconds. It checked the virtual controllers, USB reports, hidden battery indicator, channel markers and Comet Run, printed its summary and exited within the original limit.
+
+## Build 48
+
+[Build 48](../parity/results/linux-x64-f1aa5d4.json) at `f1aa5d4677185caec14358efa02500131bfaaa3e` passed 901 unit tests, 50 installation checks and 16 Git checks. The starter and official desktop reports contained 64 and 68 observations. The 253 starter and 342 official file digests matched the cross-builds. WebGL 2 remained unavailable on the virtual display.
+
+The [catalog and library checks](universal-progress.md#catalog-refresh-and-library-focus) exercised saved catalogs after a simulated failure, badge recovery on the next successful check and keyboard focus after a change of order on three profiles. The filter checks used synthetic colors and line patterns. Only the Mac run compared rendered pixels against Core Image.
+
+Both optional console checks completed on the first run. The virtual filesystem logged two queue errors after the guest reported completion.
