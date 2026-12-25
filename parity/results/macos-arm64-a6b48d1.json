@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "a6b48d1da5057bb530c27a432a57f9cbf4a0b7ef",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "MENU-06",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Checked the shortcut editor at its default settings.",
+      "observed": "The recorder rejected a bare key, a duplicate and Quit. Escape canceled, Backspace cleared Home and the freed shortcut opened Controllers. Separate and full resets restored the displayed defaults. All six bindings and the full reset fit in the sheet. Clear and reset stayed between each command and its shortcut. Each default could be cleared and its reset was disabled."
+    },
+    {
+      "id": "HOST-08",
+      "status": "partial",
+      "method": "Apple M5. npm test, tests/menu.test.cjs. Official console smoke with synthetic controllers and snapshots.",
+      "observed": "The virtual second player displayed one of four bars, a critical label and the matching accessible description. A charging report dismissed the low-battery warning. Physical controller checks remain outstanding."
+    },
+    {
+      "id": "PAD-01",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Imported the synthetic Arcade Pad in Controller Types.",
+      "observed": "Hidden and nested controller folders stayed out of the list. One invalid profile produced a visible issue. A duplicate import failed and the selected profile installed only Controller.xml. The new personal row had focus and its own outline icon. The issue count remained one. Both desktop controls had window hints."
+    },
+    {
+      "id": "PAD-02",
+      "status": "partial",
+      "method": "Apple M5. Console smoke, src/checks/profiles.cjs.",
+      "observed": "The imported Arcade Pad retained the reviewed XML and focus. Its mapping inverted only the left X axis. Existing and conflicting imports remained protected. A native picker and live controller still need testing."
+    },
+    {
+      "id": "PAD-09",
+      "status": "partial",
+      "method": "Apple M5. npm test, tests/menu.test.cjs. Official console smoke with synthetic controllers and snapshots.",
+      "observed": "A status change preserved a pending swap. A join, loss or replacement cancelled it. Losing all players returned control to the keyboard and mouse. The virtual promotion showed four numbered light patterns and a message that Player 2 became Player 1."
+    },
+    {
+      "id": "PAD-10",
+      "status": "partial",
+      "method": "Apple M5. Official console smoke with synthetic controllers and snapshots.",
+      "observed": "The list distinguished vibration support on the Pro and its absence on the HORIPAD. Change Order omitted battery and rumble tags. The Player 2 sheet showed full charge, Bluetooth and the light and disconnect controls."
+    },
+    {
+      "id": "PAD-11",
+      "status": "partial",
+      "method": "Apple M5. npm test, tests/menu.test.cjs.",
+      "observed": "A retired pairing row returned to Refresh. With the desktop unavailable only Back was selectable. Restoring desktop access focused Refresh again. No discovery or connection to a physical device was attempted. Physical controller checks remain outstanding."
+    }
+  ]
+}

@@ -237,6 +237,12 @@ The [controller check](universal-progress.md#switch-input-checks) drove two synt
 
 After the [badge command cleanup](universal-progress.md#controller-identities-and-playtest-badges), the guest extracted and moved two new standalone previews built at `98048372cf555fc1ec8b6aa59b7490625c3ad24b`. Each ran twelve command cases, including a missing library, invalid inputs, a successful offline mark and six responses from a simulated lock owner. No command profile, pending request or save change remained. The package check rejected an unexpected file and succeeded after its removal.
 
+## Build 51
+
+[Build 51](../parity/results/linux-arm64-a6b48d1.json) at `a6b48d1da5057bb530c27a432a57f9cbf4a0b7ef` passed 926 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [keyboard and controller checks](universal-progress.md#keyboard-and-controller-panels) covered shortcut spacing, focus on an imported profile, a virtual promotion to Player 1 and recovery when a controller joins or leaves. Battery and vibration labels used synthetic reports. Physical devices and WebGL 2 remain open.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.

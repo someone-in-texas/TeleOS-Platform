@@ -213,3 +213,9 @@ Both optional console checks finished. During the following desktop checks the s
 After the [badge command cleanup](universal-progress.md#controller-identities-and-playtest-badges), the guest extracted and moved two new standalone previews built at `98048372cf555fc1ec8b6aa59b7490625c3ad24b`. Each ran twelve command cases, including a missing library, invalid inputs, a successful offline mark and six responses from a simulated lock owner. No command profile, pending request or save change remained. The package check rejected an unexpected file and succeeded after its removal.
 
 Both optional console checks and both desktop sequences completed under the original time limits. The virtual filesystem logged two queue errors after the guest reported success.
+
+## Build 51
+
+[Build 51](../parity/results/linux-x64-a6b48d1.json) at `a6b48d1da5057bb530c27a432a57f9cbf4a0b7ef` passed 926 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [keyboard and controller checks](universal-progress.md#keyboard-and-controller-panels) covered shortcut spacing, focus on an imported profile, a virtual promotion to Player 1 and recovery when a controller joins or leaves. Battery and vibration labels used synthetic reports. Physical devices and WebGL 2 remain open.

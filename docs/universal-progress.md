@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `8a18cc83963ba295d48b2b8e2d5f69cbe85b60f4` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `a6b48d1da5057bb530c27a432a57f9cbf4a0b7ef` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -105,6 +105,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [50 · 8a18cc8](../parity/results/macos-arm64-8a18cc8.json) | 6 | Controller identity examples and restoring a playtest badge |
 | [50 · Linux ARM64 guest](../parity/results/linux-arm64-8a18cc8.json) | 6 | Offline and active marks in disposable guest libraries |
 | [50 · Linux x64](../parity/results/linux-x64-8a18cc8.json) | 6 | Same cases under Rosetta for Linux |
+| [51 · a6b48d1](../parity/results/macos-arm64-a6b48d1.json) | 7 | Keyboard shortcuts, player order, profile focus and battery labels |
+| [51 · Linux ARM64 guest](../parity/results/linux-arm64-a6b48d1.json) | 7 | Six shortcut bindings and virtual controllers in the guest |
+| [51 · Linux x64](../parity/results/linux-x64-a6b48d1.json) | 7 | The same panels and connection changes under Rosetta for Linux |
 
 ## Reproduce
 
@@ -141,7 +144,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 50 ran 922 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 51 ran 926 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -351,6 +354,14 @@ The game declared a different upstream. Settings checked the original repository
 Build 34 added optional GitHub CLI access to direct game and controller imports and checks. Access starts off at each launch. A native dialog defaults to Cancel. A reviewed source can be public or private. The helper checks the active login again before a transfer. Shops stay anonymous. See [the guest exercise](linux-arm64.md#session-access-on-the-desktop) for keyboard steps and the cancellation checks.
 
 Synthetic private installs preserved the original route, visibility and previous copy after reopening. With access off, the installed game still played and public checks skipped its private address. Fixtures exercised a revoked approval and a changed repository. This leaves real accounts, credential stores and service behavior unverified. Universal asks again at launch instead of remembering account access across sessions.
+
+## Keyboard and controller panels
+
+Build 51 checks that all six keyboard bindings and the full reset fit without scrolling. The shortcuts show Command on macOS and Ctrl on Windows and Linux. Clear and reset stay next to the matching binding. On the Mac, the editor, Controller Types, Change Order and Player were also checked with synthetic content at five window sizes from 850 × 510 to 1440 × 810.
+
+In Change Order, a controller joining or leaving cancels the current move. A change in charge alone keeps the selection. When the last player leaves, the keyboard and mouse can reach Back. This follows the connection handler in [Console.swift](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/fc3e814f16f52e65c06a2c87944fab8f150630aa/Sources/TeleOS/Home/Console.swift#L240-L258).
+
+A Controller Types screenshot initially showed the previous import dialog. The check now waits for focus, desktop hints and paint before taking the snapshot. Virtual reports separately exercised player lights, vibration labels, a one-bar warning and the change to charging. Real controller, Bluetooth and screen reader checks remain open.
 
 ## Controller identities and playtest badges
 

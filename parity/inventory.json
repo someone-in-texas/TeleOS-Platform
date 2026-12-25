@@ -549,9 +549,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-c2561c1.json",
-            "linux-arm64": "linux-arm64-c2561c1.json",
-            "linux-x64": "linux-x64-c2561c1.json"
+            "macos-arm64": "macos-arm64-a6b48d1.json",
+            "linux-arm64": "linux-arm64-a6b48d1.json",
+            "linux-x64": "linux-x64-a6b48d1.json"
           }
         },
         {
@@ -852,9 +852,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-c2561c1.json",
-            "linux-arm64": "linux-arm64-c2561c1.json",
-            "linux-x64": "linux-x64-c2561c1.json"
+            "macos-arm64": "macos-arm64-a6b48d1.json",
+            "linux-arm64": "linux-arm64-a6b48d1.json",
+            "linux-x64": "linux-x64-a6b48d1.json"
           }
         }
       ]
@@ -888,9 +888,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-8a18cc8.json",
-            "linux-arm64": "linux-arm64-8a18cc8.json",
-            "linux-x64": "linux-x64-8a18cc8.json"
+            "macos-arm64": "macos-arm64-a6b48d1.json",
+            "linux-arm64": "linux-arm64-a6b48d1.json",
+            "linux-x64": "linux-x64-a6b48d1.json"
           }
         },
         {
@@ -916,9 +916,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-867b829.json",
-            "linux-arm64": "linux-arm64-867b829.json",
-            "linux-x64": "linux-x64-867b829.json"
+            "macos-arm64": "macos-arm64-a6b48d1.json",
+            "linux-arm64": "linux-arm64-a6b48d1.json",
+            "linux-x64": "linux-x64-a6b48d1.json"
           }
         },
         {
@@ -1092,14 +1092,15 @@
           "class": "identical",
           "evidence": [
             "Sources/TeleOS/Home/Navigation.swift#changeOrder",
+            "Sources/TeleOS/Home/Console.swift#hub.onConnection",
             "Sources/TeleOS/Controllers/PlayerHint.swift"
           ],
           "checks": [
             "Sources/TeleOS/PlayerChecks.swift",
             "Sources/TeleOS/NavigationChecks.swift"
           ],
-          "method": "Move, swap, keep, cancel and promote from a suspended session",
-          "acceptance": "Change Order only at Home. X promotes the acting player. An excluded seat needs a new press or stick crossing 0.55 for a four-second hint with seven-second cooldown. Home from the hint focuses that seat. Preserve the game.",
+          "method": "Move, join, disconnect, swap, keep, cancel and promote from a suspended session",
+          "acceptance": "Change Order only at Home. A connection change cancels a pending move and resets the row. Leaving the last seat restores keyboard and mouse navigation. X promotes the acting player. An excluded seat needs a new press or stick crossing 0.55 for a four-second hint with seven-second cooldown. Home from the hint focuses that seat. Preserve the game.",
           "status": {
             "mac": "inspected",
             "windows-x64": "untested",
@@ -1110,9 +1111,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-b8db2a8.json",
-            "linux-x64": "linux-x64-b8db2a8.json",
-            "linux-arm64": "linux-arm64-b8db2a8.json"
+            "macos-arm64": "macos-arm64-a6b48d1.json",
+            "linux-x64": "linux-x64-a6b48d1.json",
+            "linux-arm64": "linux-arm64-a6b48d1.json"
           }
         },
         {
@@ -1138,9 +1139,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-99ad80e.json",
-            "linux-arm64": "linux-arm64-99f0fd3.json",
-            "linux-x64": "linux-x64-403883a.json"
+            "macos-arm64": "macos-arm64-a6b48d1.json",
+            "linux-arm64": "linux-arm64-a6b48d1.json",
+            "linux-x64": "linux-x64-a6b48d1.json"
           }
         },
         {
@@ -1166,7 +1167,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-617b02d.json"
+            "macos-arm64": "macos-arm64-a6b48d1.json",
+            "linux-arm64": "linux-arm64-a6b48d1.json",
+            "linux-x64": "linux-x64-a6b48d1.json"
           }
         },
         {
