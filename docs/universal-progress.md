@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `44ef1554304bbc2d05d7a1631720372d43d62daa` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `8a18cc83963ba295d48b2b8e2d5f69cbe85b60f4` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -102,6 +102,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [49 · 44ef155](../parity/results/macos-arm64-44ef155.json) | 7 | Two opt-in Switch readers, game input, seat recovery and output limits |
 | [49 · Linux ARM64 guest](../parity/results/linux-arm64-44ef155.json) | 7 | Synthetic input and fallback in the guest. Physical checks remain blocked. |
 | [49 · Linux x64](../parity/results/linux-x64-44ef155.json) | 7 | The same cases under Rosetta for Linux |
+| [50 · 8a18cc8](../parity/results/macos-arm64-8a18cc8.json) | 6 | Controller identity examples and restoring a playtest badge |
+| [50 · Linux ARM64 guest](../parity/results/linux-arm64-8a18cc8.json) | 6 | Offline and active marks in disposable guest libraries |
+| [50 · Linux x64](../parity/results/linux-x64-8a18cc8.json) | 6 | Same cases under Rosetta for Linux |
 
 ## Reproduce
 
@@ -138,7 +141,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 49 ran 907 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 343 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 50 ran 922 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -348,6 +351,14 @@ The game declared a different upstream. Settings checked the original repository
 Build 34 added optional GitHub CLI access to direct game and controller imports and checks. Access starts off at each launch. A native dialog defaults to Cancel. A reviewed source can be public or private. The helper checks the active login again before a transfer. Shops stay anonymous. See [the guest exercise](linux-arm64.md#session-access-on-the-desktop) for keyboard steps and the cancellation checks.
 
 Synthetic private installs preserved the original route, visibility and previous copy after reopening. With access off, the installed game still played and public checks skipped its private address. Fixtures exercised a revoked approval and a changed repository. This leaves real accounts, credential stores and service behavior unverified. Universal asks again at launch instead of remembering account access across sessions.
+
+## Controller identities and playtest badges
+
+Build 50 adds two commands for creators. From a Universal checkout, `npm run cartridge:unread -- example.bench` restores the blue update dot for a game in the starter library. Add `--bundle official` and use `teleos.comet-run` for Comet Run. In a custom preview use its `--profile` selection. The command only acts on an existing library. A running console writes its own change. With the console closed, the command takes the same library lock. A missing cartridge or library returns status 64. The checks used disposable histories.
+
+The optional `npm run controller:list -- DEVICES_BUILD_ID` command prints mapping examples. Use it on a development machine only with permission to read the connected devices. The tests called the formatter with a virtual gamepad, checked the XML against both profile kinds and confirmed the public command refused the virtual helper. The hardware-enabled helper compiled separately. Its output still needs testing with real controllers on each OS. SDL does not distinguish the two Bluetooth transports in this list.
+
+The [standalone preview checks](#standalone-preview-checks) found a Linux cleanup issue after the initial build. A command could leave an unused browser profile in the disposable home. Removing the directory at application exit still left an empty folder when Chromium finished starting. Universal `98048372cf555fc1ec8b6aa59b7490625c3ad24b` handles the request before browser startup. Both moved Linux previews on both architectures passed with the stricter cleanup check. The locally signed Mac preview also passed the disposable-home check. The raw Mac archives still fail signature verification.
 
 ## Switch input checks
 

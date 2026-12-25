@@ -205,3 +205,11 @@ Both optional console checks completed on the first run. The virtual filesystem 
 The [controller check](universal-progress.md#switch-input-checks) drove two synthetic Switch devices through the virtual helper into unchanged Comet Run. Both reported the expected buttons and axes with no actuator. The OS devices helper built separately. Physical checks remain blocked.
 
 Both optional console checks finished. During the following desktop checks the starter completed, then the official game launch exceeded the 60-second limit. Both complete desktop reports came from a fresh guest at the same revision with the original limits. The virtual filesystem reported two queue errors after completion.
+
+## Build 50
+
+[Build 50](../parity/results/linux-x64-8a18cc8.json) at `8a18cc83963ba295d48b2b8e2d5f69cbe85b60f4` passed 922 unit tests, 50 installation checks and 16 Git checks. Both desktop reports ran, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds. The controller list used synthetic data. Real controller checks and WebGL 2 remain open.
+
+After the [badge command cleanup](universal-progress.md#controller-identities-and-playtest-badges), the guest extracted and moved two new standalone previews built at `98048372cf555fc1ec8b6aa59b7490625c3ad24b`. Each ran twelve command cases, including a missing library, invalid inputs, a successful offline mark and six responses from a simulated lock owner. No command profile, pending request or save change remained. The package check rejected an unexpected file and succeeded after its removal.
+
+Both optional console checks and both desktop sequences completed under the original time limits. The virtual filesystem logged two queue errors after the guest reported success.

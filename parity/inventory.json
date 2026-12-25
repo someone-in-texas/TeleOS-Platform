@@ -262,9 +262,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-938f77b.json",
-            "linux-arm64": "linux-arm64-a97aa75.json",
-            "linux-x64": "linux-x64-403883a.json"
+            "macos-arm64": "macos-arm64-8a18cc8.json",
+            "linux-arm64": "linux-arm64-8a18cc8.json",
+            "linux-x64": "linux-x64-8a18cc8.json"
           }
         },
         {
@@ -868,13 +868,16 @@
           "class": "identical",
           "evidence": [
             "Sources/CartridgeKit/ControllerCatalog.swift",
-            "Sources/CartridgeKit/ControllerProfile.swift"
+            "Sources/CartridgeKit/ControllerProfile.swift",
+            "Sources/TeleOS/Controllers/ControllerIdentity.swift#list",
+            "Sources/TeleOS/TeleOSApp.swift#--list-controllers",
+            "CONTROLLER-SPEC.md"
           ],
           "checks": [
             "Tests/CartridgeKitTests/ControllerProfileTests.swift"
           ],
-          "method": "Scan bundled, personal, duplicate and linked folders",
-          "acceptance": "Read immediate visible real folders with Controller.xml in stable order. Bundled profiles win, then personal. Prefer vendor before category in a group. Reject duplicate IDs, device tuples even across usages and ambiguous matches. Show skipped issues.",
+          "method": "Scan bundled, personal, duplicate and linked folders. List synthetic devices and parse the XML.",
+          "acceptance": "Read immediate visible real folders with Controller.xml in stable order. Bundled profiles win, then personal. Prefer vendor before category in a group. Reject duplicate IDs, device tuples even across usages and ambiguous matches. Show skipped issues. On request, list names and device identities for mapping authors without reading input or issuing output commands.",
           "status": {
             "mac": "inspected",
             "windows-x64": "untested",
@@ -885,9 +888,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-6124018.json",
-            "linux-arm64": "linux-arm64-6124018.json",
-            "linux-x64": "linux-x64-6124018.json"
+            "macos-arm64": "macos-arm64-8a18cc8.json",
+            "linux-arm64": "linux-arm64-8a18cc8.json",
+            "linux-x64": "linux-x64-8a18cc8.json"
           }
         },
         {
@@ -1567,14 +1570,16 @@
           "class": "identical",
           "evidence": [
             "Sources/CartridgeKit/GameUpdates.swift#isUnread",
-            "Sources/TeleOS/Home/Console.swift#scannedFiles"
+            "Sources/TeleOS/Home/Console.swift#scannedFiles",
+            "Sources/TeleOS/TeleOSApp.swift#--mark-unread",
+            "CARTRIDGE-SPEC.md#After a playtest"
           ],
           "checks": [
             "Sources/TeleOS/CartridgeChecks.swift",
             "Tests/CartridgeKitTests/CartridgeTests.swift"
           ],
-          "method": "Change title, date, version and entry while suspended",
-          "acceptance": "Distinguish never played, unread update and software offer. Use version, date and entry SHA-256 up to 2 MiB. Watch known manifest and entry times. Refresh for new folders. Resuming the older document must preserve a newer unread indicator.",
+          "method": "Change title, date, version and entry while suspended. Test the playtest command with the console open and closed.",
+          "acceptance": "Distinguish never played, unread update and software offer. Use version, date and entry SHA-256 up to 2 MiB. Watch known manifest and entry times. Refresh for new folders. Resuming the older document must preserve a newer unread indicator. Mark an installed ID unread without changing saves, play time or order. Notify an open console. List available IDs and exit 64 for an unknown game.",
           "status": {
             "mac": "inspected",
             "windows-x64": "untested",
@@ -1585,9 +1590,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-1d6a413.json",
-            "linux-arm64": "linux-arm64-1d6a413.json",
-            "linux-x64": "linux-x64-1d6a413.json"
+            "macos-arm64": "macos-arm64-8a18cc8.json",
+            "linux-arm64": "linux-arm64-8a18cc8.json",
+            "linux-x64": "linux-x64-8a18cc8.json"
           }
         },
         {
@@ -1925,9 +1930,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-c2561c1.json",
-            "linux-x64": "linux-x64-c2561c1.json",
-            "linux-arm64": "linux-arm64-c2561c1.json"
+            "macos-arm64": "macos-arm64-8a18cc8.json",
+            "linux-x64": "linux-x64-8a18cc8.json",
+            "linux-arm64": "linux-arm64-8a18cc8.json"
           }
         },
         {
@@ -3197,9 +3202,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-6124018.json",
-            "linux-arm64": "linux-arm64-6124018.json",
-            "linux-x64": "linux-x64-6124018.json"
+            "macos-arm64": "macos-arm64-8a18cc8.json",
+            "linux-arm64": "linux-arm64-8a18cc8.json",
+            "linux-x64": "linux-x64-8a18cc8.json"
           }
         },
         {
@@ -3226,9 +3231,9 @@
             "macos-arm64": "partial"
           },
           "results": {
-            "macos-arm64": "macos-arm64-6124018.json",
-            "linux-arm64": "linux-arm64-6124018.json",
-            "linux-x64": "linux-x64-6124018.json"
+            "macos-arm64": "macos-arm64-8a18cc8.json",
+            "linux-arm64": "linux-arm64-8a18cc8.json",
+            "linux-x64": "linux-x64-8a18cc8.json"
           }
         },
         {

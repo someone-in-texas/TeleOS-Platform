@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "8a18cc83963ba295d48b2b8e2d5f69cbe85b60f4",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOME-09",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Repeated the sort checks alongside a mark for a title without a play record.",
+      "observed": "The library visited all eight sort orders and retained Home order. The controls wrapped to Players and back. More locale and tie cases remain open. The mark left lastPlayed and revision null. Sorting checks used fixtures."
+    },
+    {
+      "id": "PAD-01",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Ran the controller list formatter with the native virtual helper and checked the separate devices-only command.",
+      "observed": "Hidden and nested controller folders stayed out of the list. One invalid profile produced a visible issue. A duplicate import failed and the selected profile installed only Controller.xml. One simulated gamepad produced six output lines. Both profile types accepted the tested XML snippets. Virtual builds were refused by the real-device command. Unverified Bluetooth transport stayed explicit. No hardware was enumerated."
+    },
+    {
+      "id": "CART-08",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Ran the playtest mark on temporary starter and official libraries. Exercised the open-console protocol and tried a separate custom profile.",
+      "observed": "After an entry edit and review, Resume used the old document and kept the unread update. Removing the reference kept the file. A fresh launch showed the edited text, restored score 19 and cleared the indicator. An unknown ID returned 64. An existing library accepted the Comet Run ID. The custom preview showed the badge without a second writer. A missing library stayed absent. No real progress was used."
+    },
+    {
+      "id": "STAT-01",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Inspected the temporary history and game folders after the offline mark.",
+      "observed": "A launch that lost focus stayed unplayed. A sheet interrupted the foreground counter without adding time and the game later resumed. Check long sessions and sleep separately. The badge change did not create a play session, a game data folder or a last-played date."
+    },
+    {
+      "id": "AGENT-02",
+      "status": "partial",
+      "method": "Apple M5. Checked a disposable game project, offline marking, custom profile selection and unread tests.",
+      "observed": "A starter cartridge passed validation before and after a script edit. The selected profile kept its own library. An active session accepted its own request and rejected an unknown ID. End-user agent trials remain open."
+    },
+    {
+      "id": "AGENT-03",
+      "status": "partial",
+      "method": "Apple M5. Ran the controller list formatter with the native virtual helper and checked the separate devices-only command. Exercised project creation under separate controller and shop roots.",
+      "observed": "Controller XML round-tripped and a rejected helper did not print its arguments. A neighboring file and the subscriptions fixture were unchanged. Check live mapping with consent on real devices."
+    }
+  ]
+}
