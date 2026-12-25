@@ -1,6 +1,6 @@
 # Universal development checkpoint
 
-On 2026-12-25 UTC, Universal `668b78e7836e059031e67326d6b25b70824a2acd` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `c4d067d4491f6a173dafc7e8c19656cbc20ccbc8` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 The observations cover all 114 requirements on the voluntary macOS ARM64 target. There are 113 partial results and one failed signature check. No row has a parity pass. Some later builds revisit earlier observations. Inspect a row with `python3 teleos.py parity --id BUILD-01` to see its exact tested revision.
 
@@ -114,6 +114,9 @@ The [emulated Linux x64 runs](linux-x64.md) cover 103 requirements. Both Linux c
 | [53 · 668b78e](../parity/results/macos-arm64-668b78e.json) | 6 | Gallery verification, saved developer notes and Mac text comparisons |
 | [53 · Linux ARM64 guest](../parity/results/linux-arm64-668b78e.json) | 6 | Gallery and offline reading in the ARM64 guest |
 | [53 · Linux x64](../parity/results/linux-x64-668b78e.json) | 6 | Gallery and offline reading under Rosetta for Linux |
+| [54 · c4d067d](../parity/results/macos-arm64-c4d067d.json) | 3 | Play Stats keyboard navigation and repeat build checks |
+| [54 · Linux ARM64 guest](../parity/results/linux-arm64-c4d067d.json) | 3 | Play Stats and build checks in the ARM64 guest |
+| [54 · Linux x64](../parity/results/linux-x64-c4d067d.json) | 3 | The same checks under Rosetta for Linux |
 
 ## Reproduce
 
@@ -150,7 +153,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 53 ran 934 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 54 ran 934 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -159,6 +162,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Play Stats and repeat builds
+
+Build 54 matches the pinned calendar’s light tint over the Home wallpaper. The Home controls stay out of view. The calendar uses one tab stop and arrow keys still move the date. The hidden desktop checks moved through period buttons and eight ranked games. An earlier test found that a refresh moved keyboard focus from the chosen game to the calendar. Activating the game after a refresh now opens its history.
+
+In the ARM64 Linux guest, Orca and AT-SPI reached the first and last games, the filter and a retired game on X11 and nested Wayland. Orca announced times and percentages. Both sessions returned to Signal Bench. The summary joined a duration and count without a space. Follow up with a spoken summary and native screen readers.
+
+The builder derives the expected bytes from the inputs again before reusing an existing directory. A fresh copy and a repeat on Apple Silicon produced identical files before and after the change on both selections for all six targets. In a local sample of 12 repeats per selection, median staging time fell from 470 to 301 ms for the starter and from 821 to 565 ms for the official selection. These measurements cover Python staging under load on one Mac. Windows timings require separate tests.
 
 ## Gallery verification and developer notes
 

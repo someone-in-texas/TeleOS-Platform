@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "macos-arm64",
+  "revision": "c4d067d4491f6a173dafc7e8c19656cbc20ccbc8",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "execution": "native",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "MENU-04",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised the eight-game history in src/checks/statistics.cjs with Tab, Shift+Tab, Page Up, Page Down and Return.",
+      "observed": "Synthetic arrows reached the library. Escape returned to the shelf, I opened details and Space confirmed Close Game. Check the full shortcut set and layout on physical keyboards. Tab wrapped from the last rank to the game filter. Shift+Tab reversed the move. Enter on a focused game selected its history. Enter on the active calendar date cycled the period."
+    },
+    {
+      "id": "STAT-03",
+      "status": "partial",
+      "method": "Apple M5. node tools/native-check.cjs --native macos-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Exercised the eight-game history in src/checks/statistics.cjs with Tab, Shift+Tab, Page Up, Page Down and Return.",
+      "observed": "The calendar showed 42 dates. A game record opened on leap day. The test selected a removed title, changed periods, reached an empty month and returned to Today. Check more locales. One tab stop covered the calendar. From the leap day, Tab reached the period buttons and rankings. Page Down brought the last game into view. A status refresh retained the second game. Return showed its 64 minutes across two days. Full screen reader behavior remains under review."
+    },
+    {
+      "id": "BUILD-03",
+      "status": "partial",
+      "method": "Apple M5. Ran tests/build.test.cjs with six packaged directory fixtures.",
+      "observed": "After moving the copy, the runtime selected the same build. A matching repeat checked every name and byte without creating another staging directory. An empty subfolder, hard-linked notice, changed index and a replaced notice with a matching edited index each blocked reuse. Packaging and linked installations on a clean desktop still need review."
+    }
+  ]
+}

@@ -231,3 +231,9 @@ The [update and playtest checks](universal-progress.md#update-reminders-and-play
 [Build 53](../parity/results/linux-x64-668b78e.json) at `668b78e7836e059031e67326d6b25b70824a2acd` passed 934 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
 
 The [Gallery checks](universal-progress.md#gallery-verification-and-developer-notes) covered a saved developer excerpt over two pages, a failed refresh and a new Gallery subscription. Physical hardware and WebGL 2 remain open. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+
+## Build 54
+
+[Build 54](../parity/results/linux-x64-c4d067d.json) at `c4d067d4491f6a173dafc7e8c19656cbc20ccbc8` passed 934 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Play Stats and repeat builds](universal-progress.md#play-stats-and-repeat-builds) covered the active rank after a refresh, a removed game, changed notices and a modified index. Physical hardware and WebGL 2 remain open. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.

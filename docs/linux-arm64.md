@@ -255,6 +255,12 @@ The [update and playtest checks](universal-progress.md#update-reminders-and-play
 
 The [Gallery checks](universal-progress.md#gallery-verification-and-developer-notes) covered a saved developer excerpt over two pages, a failed refresh and a new Gallery subscription. Physical hardware and WebGL 2 remain open.
 
+## Build 54
+
+[Build 54](../parity/results/linux-arm64-c4d067d.json) at `c4d067d4491f6a173dafc7e8c19656cbc20ccbc8` passed 934 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [Play Stats and repeat builds](universal-progress.md#play-stats-and-repeat-builds) covered the active rank after a refresh, a removed game, changed notices and a modified index. Physical hardware and WebGL 2 remain open.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
