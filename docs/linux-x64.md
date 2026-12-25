@@ -4,11 +4,11 @@
 
 The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux x64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [ARM64 guest results](linux-arm64.md).
 
-## Build 71
+## Build 72
 
-[Build 71](../parity/results/linux-x64-919198c.json) at `919198cbc1dfc958679622c6f1c9b1e07e7987f3` passed 984 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
+[Build 72](../parity/results/linux-x64-9f2cb96.json) at `9f2cb96733994a48db6c0cf007ae55866ba384c5` passed 985 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
 
-The [Home and shop music checks](universal-progress.md#home-and-shop-music) followed the actual loop players with the speaker output muted. Separate runs covered the theme and two shops. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+The [Developer Log and USB checks](universal-progress.md#developer-log-links-and-usb-input) covered canceled links and focus in the log toolbar. Separate guest sessions used the devices helper with a simulated USB controller. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
 
 ## Repeat the checks
 
@@ -366,3 +366,9 @@ The [controller discovery and playback checks](universal-progress.md#controller-
 [Build 70](../parity/results/linux-x64-ee6cea4.json) at `ee6cea417fe31d6221da50c7a218de7625dae21b` passed 983 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 257 starter and 346 official application files matched the cross-builds.
 
 The [Web Audio and frame timing checks](universal-progress.md#web-audio-on-home-and-resume) used a managed game and the unchanged Comet Run cartridge. The sound check used silent players and the guest had a virtual display. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.
+
+## Build 71
+
+[Build 71](../parity/results/linux-x64-919198c.json) at `919198cbc1dfc958679622c6f1c9b1e07e7987f3` passed 984 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
+
+The [Home and shop music checks](universal-progress.md#home-and-shop-music) followed the actual loop players with the speaker output muted. Separate runs covered the theme and two shops. The translated guest exercised virtual controllers and power together, then the channel helper separately. The combined timeout from Build 52 remains open.

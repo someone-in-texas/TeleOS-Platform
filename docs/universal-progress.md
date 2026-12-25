@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [71 · 919198c](../parity/results/macos-arm64-919198c.json) | 2 | Home music position and release of shop audio |
-| [71 · Linux ARM64 guest](../parity/results/linux-arm64-919198c.json) | 2 | Home and shop playback in a guest |
-| [71 · Linux x64](../parity/results/linux-x64-919198c.json) | 2 | Home and shop playback under translation |
+| [72 · 9f2cb96](../parity/results/macos-arm64-9f2cb96.json) | 2 | Canceled log links and toolbar focus |
+| [72 · Linux ARM64 guest](../parity/results/linux-arm64-9f2cb96.json) | 3 | Log links, spoken controls and simulated USB input |
+| [72 · Linux x64](../parity/results/linux-x64-9f2cb96.json) | 3 | Log links, toolbar focus and simulated USB input |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -173,12 +173,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [70 · ee6cea4](../parity/results/macos-arm64-ee6cea4.json) | 2 | Web Audio in WebKit and Chromium, plus frame timing |
 | [70 · Linux ARM64 guest](../parity/results/linux-arm64-ee6cea4.json) | 2 | Web Audio and frame timing in a guest |
 | [70 · Linux x64](../parity/results/linux-x64-ee6cea4.json) | 2 | Web Audio and frame timing under translation |
+| [71 · 919198c](../parity/results/macos-arm64-919198c.json) | 2 | Home music position and release of shop audio |
+| [71 · Linux ARM64 guest](../parity/results/linux-arm64-919198c.json) | 2 | Home and shop playback in a guest |
+| [71 · Linux x64](../parity/results/linux-x64-919198c.json) | 2 | Home and shop playback under translation |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `919198cbc1dfc958679622c6f1c9b1e07e7987f3` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `9f2cb96733994a48db6c0cf007ae55866ba384c5` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -223,7 +226,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 71 ran 984 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 348 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 72 ran 985 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 348 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -232,6 +235,14 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Developer Log links and USB input
+
+Build 72 lets a page handle a log link and cancel navigation. Both a pointer click and a controller selection reached the page. A second click from inside the handler could not start the game. Ordinary links continued to work.
+
+On Linux ARM64, Orca announced the Signal Bench link and the reader controls on X11 and Wayland. After returning from the controls with Shift+F6, Reload no longer kept keyboard focus. The accessibility service still reported focus on two documents. In Browse mode the first Enter focused the link and the next followed it. A trip to Home, Resume and a second pulse confirmed the game was still running.
+
+Both guest kernels also ran a simulated USB controller with the example Test Pad XML. The devices helper checked USB identity and descriptor. Unplugging cleared the occupied Signal Bench seat. Reconnecting restored input. Capture saved a screenshot and Home suspended play. A separate run paired that input with a matching system gamepad and an unrelated second player. The direct sample replaced the duplicate, Player 2 stayed in place and the held fallback button required a release. The simulated devices do not establish physical driver names, permissions or response times.
 
 ## Home and shop music
 
