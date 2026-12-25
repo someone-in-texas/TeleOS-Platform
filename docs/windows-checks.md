@@ -97,3 +97,16 @@ For a separate comparison in one disposable guest, we alternated the old staging
 At Universal `8ce3e0987d5266464c104a948763172b45bf6e37`, Windows ARM64 Node ran the ordinary build four times with the same 30-second Python limit. The starter took 15 seconds on each attempt. The official selection with Home and Orbit took 22 and 21 seconds. Independent verification matched the 256 starter files under `cb7099215781f3be` and the 345 official files under `9845acb34a878754` to their indexes. No unfinished assembly directory remained.
 
 Electron reported 45.8.2. The sandboxed probe and storage checks exited 1 after GPU process launch failures with code 40. The starter game timed out. Recheck all three with a native Windows ARM64 desktop before drawing conclusions about playback, data retention or hardware support.
+
+### Portable Gallery filter comparison
+
+Both Windows builds of Node 24.24.0 ran the [synthetic image generator](https://github.com/someone-in-texas/TeleOS-Universal/blob/a3439a426eb056d22c38994a91960e59b3ff8256/tests/photo-samples.cjs) at Universal `a3439a426eb056d22c38994a91960e59b3ff8256`. These were separate Debian guests on an Apple M5 with QEMU 10.0.13 CPU emulation and Wine 10. The initial x64 guest lacked Wine’s copy of `zlib1.dll` and stopped before Node started. Restoring that library in the guest allowed the same payload to run.
+
+Run the following from the same revision on each desktop.
+
+```sh
+node tests/photo-samples.cjs
+node --test tests/photo-filters.test.cjs
+```
+
+For the comparison we used one test process per guest with `--test-isolation=none`. All 19 checks passed on each architecture. The 72 RGBA digests agreed with Apple Silicon across four opaque images, four translucent images, the originals and eight filters. This compares the portable renderer. The [Mac color comparison](universal-progress.md#compare-captures-and-filters) separately measures differences from PhotoStore. Display output, capture, color management and native Windows execution still need testing.
