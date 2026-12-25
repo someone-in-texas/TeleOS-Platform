@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-x64",
+  "revision": "e62728ce086b36ec3e35c6668303fd9ba1aa8d43",
+  "os": "Linux 6.12.117",
+  "arch": "x64",
+  "execution": "emulated",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOST-03",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Simulated shrinking Home and retaining focus when moving to a smaller Sway output.",
+      "observed": "A simulated display change interrupted a file choice. The same document and its viewport were checked. The hidden window moved into the simulated work area. Physical hot unplug, sound routing and latency remain open. The resize test requested placement once for an oversized Home window and skipped a matching work area. The synthetic desktop did not measure audio routing or real monitor changes."
+    },
+    {
+      "id": "PHOTO-01",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared the heights of a 71-unit toolbar and a 541-unit page against one Home surface.",
+      "observed": "Home, Play Stats, a game and the Developer Log produced distinct capture records. The suspended view belonged to TeleOS and the reader capture included the toolbar. Check desktop overlays separately. At 125%, 150% and 175% the test trimmed one row of toolbar padding. At 100%, 200% and 300% the two parts already matched Home. An uncertain measurement kept both images intact."
+    },
+    {
+      "id": "PHOTO-02",
+      "status": "emulated",
+      "method": "Debian x64 on Apple M5 under Rosetta for Linux in Apple Virtualization, Xvfb. node tools/native-check.cjs --emulated linux-x64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Changed the capture serial during the asynchronous toolbar scale check.",
+      "observed": "An interrupted Home capture left the album empty. A saved image produced a bounded thumbnail and an accessible receipt that cleared on dismissal. File sheets and display transitions blocked capture. Check physical pointer input and audio separately. The synthetic in-flight photo was discarded before writing. Physical display changes and interruptions still need testing."
+    }
+  ]
+}

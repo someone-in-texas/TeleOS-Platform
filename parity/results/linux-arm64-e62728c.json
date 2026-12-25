@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "target": "linux-arm64",
+  "revision": "e62728ce086b36ec3e35c6668303fd9ba1aa8d43",
+  "os": "Linux 6.12.117",
+  "arch": "arm64",
+  "execution": "virtualized",
+  "date": "2026-12-25",
+  "observations": [
+    {
+      "id": "HOST-03",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Simulated shrinking Home and retaining focus when moving to a smaller Sway output.",
+      "observed": "A simulated display change interrupted a file choice. The same document and its viewport were checked. The hidden window moved into the simulated work area. Physical hot unplug, sound routing and latency remain open. In separate Sway sessions the resized window stayed wholly inside a 1280 by 720 work area at both 150% and 200%. Moving a log kept its link focused. Signal Bench reached Pulse 4 after removing and reconnecting the active screen. Removing an unused one kept play on the original output. No physical displays or audio routing were tested."
+    },
+    {
+      "id": "PHOTO-01",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Compared the heights of a 71-unit toolbar and a 541-unit page against one Home surface.",
+      "observed": "Home, Play Stats, a game and the Developer Log produced distinct capture records. The suspended view belonged to TeleOS and the reader capture included the toolbar. Check desktop overlays separately. A separate nested Sway session saved five Home and five Developer Log photos at scales from 100% through 200%. All five size pairs matched. None of the images had transparent pixels."
+    },
+    {
+      "id": "PHOTO-02",
+      "status": "virtualized",
+      "method": "Debian ARM64 on Apple M5 via Apple Virtualization, Xvfb. node tools/native-check.cjs --virtualized linux-arm64 --bundle official. Electron 45.8.2, Chromium 156.0.8078.159, hidden views and synthetic data. Changed the capture serial during the asynchronous toolbar scale check.",
+      "observed": "An interrupted Home capture left the album empty. A saved image produced a bounded thumbnail and an accessible receipt that cleared on dismissal. File sheets and display transitions blocked capture. Check physical pointer input and audio separately. The synthetic in-flight photo was discarded before writing. Physical display changes and interruptions still need testing."
+    }
+  ]
+}

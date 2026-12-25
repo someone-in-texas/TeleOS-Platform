@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [65 · 1c52f8f](../parity/results/macos-arm64-1c52f8f.json) | 3 | Stable launch and close messages, display handling and Gallery samples |
-| [65 · Linux ARM64 guest](../parity/results/linux-arm64-1c52f8f.json) | 3 | Two virtual displays, Sway recovery and portable Gallery samples |
-| [65 · Linux x64](../parity/results/linux-x64-1c52f8f.json) | 3 | Display rules, repeated messages and Gallery samples under translation |
+| [66 · e62728c](../parity/results/macos-arm64-e62728c.json) | 3 | Photo sizing and display changes during capture |
+| [66 · Linux ARM64 guest](../parity/results/linux-arm64-e62728c.json) | 3 | Fractional-scale photos and Sway placement |
+| [66 · Linux x64](../parity/results/linux-x64-e62728c.json) | 3 | Capture geometry and display rules under translation |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -155,12 +155,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [64 · 19d6d58](../parity/results/macos-arm64-19d6d58.json) | 2 | Neon Glow color and the capture limit |
 | [64 · Linux ARM64 guest](../parity/results/linux-arm64-19d6d58.json) | 1 | Sampled colors and opacity across bands |
 | [64 · Linux x64](../parity/results/linux-x64-19d6d58.json) | 1 | Neon Glow samples under translation |
+| [65 · 1c52f8f](../parity/results/macos-arm64-1c52f8f.json) | 3 | Stable launch and close messages, display handling and Gallery samples |
+| [65 · Linux ARM64 guest](../parity/results/linux-arm64-1c52f8f.json) | 3 | Two virtual displays, Sway recovery and portable Gallery samples |
+| [65 · Linux x64](../parity/results/linux-x64-1c52f8f.json) | 3 | Display rules, repeated messages and Gallery samples under translation |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `1c52f8fb61ff7460d3fcfb637f712ff986aa73af` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `e62728ce086b36ec3e35c6668303fd9ba1aa8d43` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -205,7 +208,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 65 ran 969 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 66 ran 973 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 345 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -214,6 +217,22 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Developer Log photos and window placement
+
+Build 66 addresses two problems from the [mixed display scale checks](#mixed-display-scales). With a 1087 × 612 window, Chromium rounded up the toolbar and the log page separately. Their combined photo had one extra row at 125%, 150% and 175%. Universal removes one row of toolbar padding only when the measured scale and both rectangles explain the difference. A display change during measurement cancels the capture.
+
+A separate ARM64 Linux guest saved ten photos under Sway, two at each scale. Home and the Developer Log matched in every pair, with no transparent pixels.
+
+| Scale | Both photos |
+| --- | --- |
+| 100% | 1087 × 612 |
+| 125% | 1359 × 765 |
+| 150% | 1631 × 918 |
+| 175% | 1903 × 1071 |
+| 200% | 2174 × 1224 |
+
+On Sway, Universal also requests new placement when a smaller screen forces a focused Home or log window to shrink. At 150% and 200% the title bar stayed visible. The log kept keyboard focus on the link after a move to 200%. Enter started Signal Bench, moving back suspended it and Resume continued through Pulse 2. Removing the active full-screen display and reconnecting it reached Pulse 4 at both scales. Removing an unused display left the 1600 × 900 game in place. Equal-size display replacement, physical monitor changes and sound routing still need hardware checks.
 
 ## Mixed display scales
 
@@ -440,7 +459,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.8 ms in normal motion and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms in both normal and reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

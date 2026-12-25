@@ -327,6 +327,12 @@ The [Neon Glow checks](universal-progress.md#neon-glow-on-thin-lines) covered tr
 
 The [display, accessibility and color checks](universal-progress.md#mixed-display-scales) kept repeated launch and close messages stable in Chromium. The 72 portable image digests matched the Apple Silicon results. The desktop collector used Xvfb.
 
+## Build 66
+
+[Build 66](../parity/results/linux-arm64-e62728c.json) at `e62728ce086b36ec3e35c6668303fd9ba1aa8d43` passed 973 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 256 starter and 345 official application files matched the cross-builds.
+
+The [window placement and Developer Log photos](universal-progress.md#developer-log-photos-and-window-placement) checked the toolbar and page sizes at fractional scales and applied the display rules in Xvfb.
+
 ## A failure found on ext4
 
 At `df96b85`, four install and update tests failed on ext4 after a successful run on the earlier in-memory filesystem. Rapid file additions sometimes preserved the directory size, timestamps and link count. A same-length edit could preserve every recorded attribute of a file. All five repeated suites reproduced at least one failure. None touched a player's files.
