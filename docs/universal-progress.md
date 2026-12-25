@@ -10,9 +10,9 @@ The counts below show how many requirements each report revisits. The full test 
 
 | Development build | Observations | Scope |
 | --- | ---: | --- |
-| [74 · 7a4e252](../parity/results/macos-arm64-7a4e252.json) | 2 | Home characters and rendering diagnostics |
-| [74 · Linux ARM64 guest](../parity/results/linux-arm64-7a4e252.json) | 2 | Keyboard layouts and virtual display graphics |
-| [74 · Linux x64](../parity/results/linux-x64-7a4e252.json) | 2 | Keyboard layouts and graphics under translation |
+| [75 · 9d1248f](../parity/results/macos-arm64-9d1248f.json) | 2 | Input changes in Details and Add Game |
+| [75 · Linux ARM64 guest](../parity/results/linux-arm64-9d1248f.json) | 2 | Add Game and a virtual controller on ARM64 |
+| [75 · Linux x64](../parity/results/linux-x64-9d1248f.json) | 2 | Add Game and a virtual controller under translation |
 
 <details>
 <summary>Earlier development reports by build and target</summary>
@@ -182,12 +182,15 @@ The counts below show how many requirements each report revisits. The full test 
 | [73 · 96bc75b](../parity/results/macos-arm64-96bc75b.json) | 1 | Controller helper environment and synthetic inputs |
 | [73 · Linux ARM64 guest](../parity/results/linux-arm64-96bc75b.json) | 3 | Controller discovery and reconnect without udev |
 | [73 · Linux x64](../parity/results/linux-x64-96bc75b.json) | 3 | Controller discovery and reconnect without udev |
+| [74 · 7a4e252](../parity/results/macos-arm64-7a4e252.json) | 2 | Home characters and rendering diagnostics |
+| [74 · Linux ARM64 guest](../parity/results/linux-arm64-7a4e252.json) | 2 | Keyboard layouts and virtual display graphics |
+| [74 · Linux x64](../parity/results/linux-x64-7a4e252.json) | 2 | Keyboard layouts and graphics under translation |
 
 </details>
 
 ## Coverage across builds
 
-On 2026-12-25 UTC, Universal `7a4e25271da357a13fcfbc4ff4c85e8717906723` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
+On 2026-12-25 UTC, Universal `9d1248f4fd74bfecfac1ef7e471ee44ed2d4095c` ran on a Mac with Apple M5 and macOS 27.2.1, build 26B131. The process was native arm64. Node 24.24.0, Python 3.9.6, Electron 45.8.2, Chromium 156.0.8078.159 and a virtual-only SDL 3.4.22 helper were used. The official Mac application was not launched. It remains the recommended Mac edition.
 
 On Apple Silicon, 113 of the 114 requirements have partial evidence. The [signature check](#standalone-preview-checks) failed on the unmodified runtime.
 
@@ -232,7 +235,7 @@ npm run console:smoke -- --bundle official --theme --orbit --channels CHANNEL_ID
 npm run console:smoke -- --bundle official --theme --orbit --snapshot --power POWER_ID --virtual-controllers BUILD_ID --channels CHANNEL_ID macos-arm64
 ```
 
-Build 74 ran 990 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 349 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
+Build 75 ran 993 unit tests without failures or skips. The separate native installation and exchange suite ran 50 checks, including failure and rollback cases. Both selections built application payloads for Windows, Linux and macOS on x64 and ARM64. All six optional example builds had 349 matching file digests each. The shared official manifest SHA-256 was `ddf5f36c773d292c2e1c0680989bf83773fc6cf9b517fe3bb57ef964e706355c`. The example shop stayed separate from that manifest. Verify the reference and repeat the official staging in Platform with `python3 teleos.py verify --integration`.
 
 Apple Git 2.54.0 ran 16 checks in isolated repositories. These included exact fast-forward and recovery, preservation of ignored work, player settings and project root checks. The launcher created Harbor Lights in a fresh author workspace. The hidden console played all three rounds with a Home transition, controller disconnect and reconnect, then removed the reference and checked that the game fingerprint was unchanged. The pinned Mac readers also accepted 30 generated game, mapping and shop projects with their original IDs and names. See Universal’s `docs/authoring.md`.
 
@@ -241,6 +244,24 @@ Two runs used synthetic public packages and a native directory marker. A desktop
 Settings checked approved shop versions with synthetic responses. After a mapping update, the desktop command selected its previous folder in a substitute file manager. Discover showed a muted game update and kept focus on the installed game when the Updates shelf disappeared. A later incompatible version left the current game and disposable progress available. These checks exercised real directory exchange on the test volume.
 
 The hidden console used simulated responses to exercise Gallery review, four featured cards, one on-demand listing, a failed refresh and offline reopening. In the interactive build, the user must opt into public requests. Anonymous GitHub limits, real scheduled checks and changes to live public shops still need evaluation. Update history and release tags used in-memory services in the Node test suite.
+
+## Add Game and controller focus
+
+Build 75 corrected an action when changing input methods. From Game Details, a pointer over the file action followed by **A** on a controller could launch the game. The menu had moved to Play and acted on it in the same step. A similar issue could dismiss the Mac edition offer or open the wrong controller profile. Select now stops after moving the highlight. The next press uses the visible action. Up and Down start at the old row and skip unavailable choices.
+
+The console check uses an SDL virtual button to switch from the file action to Play. It verifies that Details stays open, that Play has keyboard focus and that no session starts. The Add Game check measures the help text, follows Add Manually into the source list and checks both dialogs for one focused control. Two optional snapshots show these choices. Check the same steps with a physical controller and a desktop screen reader before promotion.
+
+### Switching input in Game Details
+
+On both Debian guests, with Switch input and simulated Bluetooth reports through Linux UHID, the pointer highlighted Show in Folder. The first A press moved the highlight to Play Game and left the menu open. The second launched Comet Run. The capture button wrote one 1408 × 792 PNG during play and one on Home after suspension. The photo reader verified the game ID, title and version on the first, and the console source without a game ID on the second. Both controllers disconnected without output or device requests.
+
+We also reversed the warning order. The low controller message remained when host power fell to 14%. The queued host message followed it. In the translated x64 guest, early captures of the first warning and first screenshot confirmation showed a black rectangle. The second warning and the Home confirmation rendered correctly. Native display and controller checks remain open.
+
+### Focus with Orca on Linux ARM64
+
+In separate, instrumented Debian sessions on X11 and nested Wayland we checked the Developer Log and its toolbar at ten points. The active Electron view and browser document agreed at all ten on both displays. The accessibility tree sometimes marked the reader and a toolbar button as focused at once. F6 moved the keyboard to the toolbar. Shift+F6 returned it to the document. Where Orca's reading cursor was ahead of keyboard focus, the first Enter focused the link. The toolbar also resumed the game. We kept both views separate and left the accessibility discrepancy open for a native check.
+
+In an earlier X11 attempt Orca aborted on exit. We reproduced a failure to decode the window library's bundled icon and rebuilt the MIME database in that disposable guest. Its PNG loaded and the keyboard sequence then completed through shutdown. Audio output went to a null sink.
 
 ## Keyboard layouts and graphics checks
 
@@ -572,7 +593,7 @@ Repository readers agreed on 1,028 address cases and 156 branch names after a co
 
 In the separate build 22 console run, Chromium exposed a focused cover with updated, suspended and new states. Panels kept the shelf out of the accessibility tree. Simulated contrast settings preserved focus outlines. A secondary click built a menu for the clicked cover. The test invoked its actions without opening a visible popup. Screen readers and native menu interaction still need testing.
 
-Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.8 ms in normal motion and 16.7 ms with reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
+Comet Run reported a 16.7 ms median in both 120-interval offscreen samples. The 95th percentile was 16.7 ms in both normal and reduced motion. The browser reported Metal. With an emulated 2× scale and a simulated 20 Hz limit, the image measured 2918 × 1642 in motion and 3840 × 2160 on pause. The exercise measures how the game adapts. It cannot establish visible frame pacing, controller latency or physical GPU performance.
 
 A separate comparison served the same cartridge pages and binary fixtures with the pinned Swift reader and Universal. It checked 152 requests, including 18 accepted ranges and 58 range errors. Files called `html` or `js` without an extension use the binary fallback. Chromium uses the WAVE alias `audio/wav` and adds restrictions on frames and worker requests.
 

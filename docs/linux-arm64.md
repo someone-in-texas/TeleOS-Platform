@@ -4,11 +4,11 @@
 
 The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux ARM64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [x64 translation results](linux-x64.md).
 
-## Build 74
+## Build 75
 
-[Build 74](../parity/results/linux-arm64-7a4e252.json) at `7a4e25271da357a13fcfbc4ff4c85e8717906723` passed 990 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 260 starter and 349 official application files matched the cross-builds.
+[Build 75](../parity/results/linux-arm64-9d1248f.json) at `9d1248f4fd74bfecfac1ef7e471ee44ed2d4095c` passed 993 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 260 starter and 349 official application files matched the cross-builds.
 
-The [keyboard and graphics checks](universal-progress.md#keyboard-layouts-and-graphics-checks) covered Developer Log and Power on two keyboard layouts. On the virtual display, MP4 seek checks passed while WebGL 2 remained unavailable.
+The [Add Game and controller focus checks](universal-progress.md#add-game-and-controller-focus) confirmed the visible hints and initial actions in both Add Game menus. Switching from the desktop file action to a virtual controller moved focus to Play without launching a game. The GPU process exited with code 5 during the starter desktop check. The collector still completed and the console with virtual controllers and power reached shutdown in 84.9 seconds. WebGL 2 remains unverified on hardware.
 
 ## Repeat the checks
 
@@ -393,6 +393,12 @@ The [Developer Log and USB checks](universal-progress.md#developer-log-links-and
 [Build 73](../parity/results/linux-arm64-96bc75b.json) at `96bc75b545c7164e239b4228f759bd5db95acc6b` passed 985 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 259 starter and 348 official application files matched the cross-builds.
 
 The [Linux controller discovery checks](universal-progress.md#linux-controller-readers-without-udev) included a separate session with simulated USB reports on a system without udev. A fresh press after reconnect appeared in the first Signal Bench seat.
+
+## Build 74
+
+[Build 74](../parity/results/linux-arm64-7a4e252.json) at `7a4e25271da357a13fcfbc4ff4c85e8717906723` passed 990 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 260 starter and 349 official application files matched the cross-builds.
+
+The [keyboard and graphics checks](universal-progress.md#keyboard-layouts-and-graphics-checks) covered Developer Log and Power on two keyboard layouts. On the virtual display, MP4 seek checks passed while WebGL 2 remained unavailable.
 
 ## A failure found on ext4
 
