@@ -20,7 +20,11 @@ The Mac keys live in the existing preferences domain. Universal keeps volume and
 | Controls & AirPlay | Help & About | `help` | `help` | Use current bindings. Offer display help on Windows and Linux and AirPlay guidance on Mac. |
 | TeleOS Developer Log | Help & About | `teleOSLog` | `consoleLog` | Show the running version and build, credits and offline history. Identify Mac history separately on Universal. |
 
-The rail order is Sound, Display, Controllers, Keyboard & Mouse, Accessibility, Shops, Updates, System and Help & About. System reports the local edition, platform and runtime. Controllers also opens the existing controller manager. Preserve Change Order, tests, pairing, profile management and automatic player lights (`restoreLights` on Mac and `lights` on Universal, on by default). Keep Controllers, Gallery, Play Stats, Discover, Settings, the desktop display switch and All Games on Home.
+The rail order is Sound, Display, Controllers, Keyboard & Mouse, Accessibility, Shops, Updates, System and Help & About. System reports the local edition, platform and runtime. Keep Controllers, Gallery, Play Stats, Discover, Settings, the desktop display switch and All Games on Home.
+
+**Settings → Controllers** shows Manage controllers, Menu haptics, Restore lights on connect, Controller Types, Import Controller and Bluetooth Settings in that order. Restore lights on connect stays on by default and uses the existing `restoreLights` key on Mac and `lights` on Universal. Controller Types keeps its own import shortcut. Back returns to the row that opened the list, including after an import.
+
+**Home → Controllers** and **Manage controllers** open the same panel for player assignments, button tests and connections. Keep individual player light controls and the Bluetooth shortcuts inside connection details. Use a keyboard or mouse in a normal window to import profiles or open Bluetooth Settings from Settings.
 
 ## Input and return paths
 
