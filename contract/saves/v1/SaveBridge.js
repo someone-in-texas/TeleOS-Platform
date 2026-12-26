@@ -8,7 +8,18 @@ function saveBridge(options, post, unavailable) {
   const fail = code => { throw Object.assign(new Error(code), { code }) }
   let active = 0, provider = null, preparing = null, caughtUp = false
   function body(request) {
-    const text = encode({ session, request })
+    // JSON.stringify normally turns nonfinite numbers into null and drops
+    // undefined properties. Never acknowledge a write with those changes.
+    let text
+    try {
+      text = encode({ session, request }, function checked(key, value) {
+        if (value === undefined && Array.isArray(this) &&
+            !Object.prototype.hasOwnProperty.call(this,key)) return null
+        if (value === undefined || typeof value === 'function' || typeof value === 'symbol' ||
+            typeof value === 'number' && !Number.isFinite(value)) fail('INVALID')
+        return value
+      })
+    } catch { fail('INVALID') }
     if (typeof text !== 'string' || text.length > (request.method === 'inventory' || request.method === 'adopt'
       ? 64 : 16) * 1024 * 1024) fail('QUOTA')
     return text

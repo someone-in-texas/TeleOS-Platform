@@ -42,7 +42,10 @@ function saveValidator(codec) {
           allowed.push('minLength','maxLength')
           const min = s.minLength === undefined ? 0 : s.minLength
           check(integer(min, 0) && integer(s.maxLength, min))
-          accepts = x => typeof x === 'string' && integer([...x].length, min, s.maxLength)
+          // The codec already checks Unicode. Count scalar values only
+          // when supplementary characters can occupy two code units.
+          accepts = x => typeof x === 'string' && integer(
+            /[\ud800-\udbff]/.test(x) ? [...x].length : x.length, min, s.maxLength)
           break
         }
         case 'number':

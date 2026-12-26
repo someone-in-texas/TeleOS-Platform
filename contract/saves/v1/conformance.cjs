@@ -101,6 +101,21 @@ test('S07 strict parser, closed keys, labels, bad ancestry, edited metadata and 
     assert.throws(() => parse(text))
   }
   assert.equal(parse('['.repeat(32)+']'.repeat(32)).length,1)
+  for (const n of [0,1,127,128,129,65536]) {
+    for (const suffix of ['', '\\', '"', '\n', '\\\\"', 'Ω', '🌏', 'é']) {
+      const value = 'a'.repeat(n) + suffix
+      assert.equal(codec.bytes(value),Buffer.byteLength(value))
+      assert.equal(parse(JSON.stringify(value)),value)
+    }
+    for (const end of ['\\','\\"','\\u00','\u0001"', '\ufdd0"']) {
+      assert.throws(() => parse('"'+'x'.repeat(n)+end))
+    }
+  }
+  assert.equal(parse('"\\u0061\\u0062"',32,2,2,2),'ab')
+  assert.throws(()=>parse('"\\u0061\\u0062"',32,2,2,1))
+  const bounded = validator.compile('{"type":"object","properties":{"s":{"type":"string","maxLength":2}},"additionalProperties":false}')
+  assert.equal(bounded({s:'🌏🌏'}),true)
+  assert.equal(bounded({s:'🌏🍒a'}),false)
   assert.throws(() => parse('[0,0]',10,2,2))
   assert.throws(() => open(samples[0].replace('Ivy','Eve')))
   const {sha256,...body} = open(samples[0])
@@ -441,13 +456,22 @@ test('S08/S11 main frame service binds authority, checkpoints advance a single a
   const bridge=source('SaveBridge')(options,async text=>JSON.stringify(run('message',{text})),()=>false)
   const {api}=bridge
   assert(Object.isFrozen(api))
+  assert.deepEqual(Object.keys(api).sort(),
+    ['capacity','erase','list','model','read','schema','setCheckpointProvider','version','write'])
+  assert.deepEqual([api.version,api.model,api.capacity,api.schema],[1,'independent',1,1])
   const rows=await api.list()
+  assert.deepEqual(Object.keys(rows[0]).sort(),['label','savedAt','slot','status','token'])
   const req={slot:1,token:rows[0].token,label:'Test',payload:{score:9}}
+  for (const extra of [Infinity, NaN, undefined, 1n, () => null, Symbol('unserializable')]) {
+    await assert.rejects(api.write({...req,payload:{score:9,extra}}),{code:'INVALID'})
+  }
+  assert.deepEqual(await api.list(),rows)
   const job=api.write(req)
   api.setCheckpointProvider(()=>({...req,payload:{score:10}}))
   assert(run('freeze'))
   run('checkpoint',{text:bridge.checkpoint()})
-  await job
+  const ack=await job
+  assert.deepEqual(Object.keys(ack).sort(),['saveId','savedAt','token'])
   assert.throws(()=>run('checkpoint',{text:bridge.checkpoint()}))
   await assert.rejects(api.list())
   run('resume')

@@ -22,6 +22,9 @@ function saveCodec(sha) {
   }
   function bytes(s) {
     check(typeof s === 'string')
+    // The usual case for game data is ASCII. Skip millions of individual
+    // cross-code-unit checks in the interpreter for a full scorebook.
+    if (s.length >= 128 && !/[^\x00-\x7f]/.test(s)) return s.length
     let size = 0
     for (let i = 0; i < s.length; i++) {
       const n = s.codePointAt(i)
@@ -42,16 +45,21 @@ function saveCodec(sha) {
     check(typeof text === 'string' && text.length <= limit && bytes(text) <= limit)
     let at = 0, count = 0
     const number = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y
+    const delimiter = /["\\]/g
     function space() {
       while (text[at] === ' ' || text[at] === '\n' || text[at] === '\r' || text[at] === '\t') at++
     }
     function string(max) {
       const start = at
       check(text[at++] === '"')
-      while (at < text.length && text[at] !== '"') {
-        if (text[at] === '\\') at++
-        at++
+      for (;;) {
+        delimiter.lastIndex = at
+        const match = delimiter.exec(text)
+        check(match)
+        at = match.index
         check(at - start <= max * 6 + 1)
+        if (text[at] === '"') break
+        at += 2
       }
       check(at < text.length)
       const s = JSON.parse(text.slice(start, ++at))
