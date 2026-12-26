@@ -32,6 +32,8 @@ These operations work offline. For local integration copy [workspace.example.jso
 
 `verify` checks the pin, dashboard, release record, local links and exclusions, runs `python3 -m unittest discover -s tests` and exercises the diagnostic if Node.js 22.12+ is available. With committed Mac, Gallery and Universal checkouts configured, run `python3 teleos.py verify --integration` to add source and contract comparison, repeat official staging in disposable storage and test the committed Mac bridge with Node. Neither mode contacts the website.
 
+The [Settings action map](docs/settings.md) describes the two-pane screen under review and the shared input cases. The dashboard continues to describe the pinned Mac release.
+
 See the [source snapshots](reference/README.md), [gaps](reference/gaps.md) and [test evidence rules](docs/parity.md). With official public references configured, run `python3 teleos.py reference --gallery` to verify committed bytes and evidence paths.
 
 [Bundle guide](docs/bundles.md) covers fresh output names, forks, local overrides and the official Mac selection. The [compatibility suite](docs/compatibility-suite.md) adds an optional Node.js diagnostic.
