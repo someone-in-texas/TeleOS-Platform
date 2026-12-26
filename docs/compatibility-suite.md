@@ -1,5 +1,7 @@
 # Starter compatibility suite
 
+For the optional progress contract, follow the [Universal Saves checks and native matrix](save-checks.md). Keep [spec 1](SAVE-SPEC.md) fixtures unchanged when adding a newer generation.
+
 The [offline fixture catalog](../contract/fixtures/TeleOS-Shop.xml) references the Signal Bench cartridge twice and the Test Pad profile once. The synthetic Keys profile is a replacement. All are original MIT examples. Keep test data in disposable output. Never point tests at an installation, actual library or subscription.
 
 ```sh

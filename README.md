@@ -34,6 +34,8 @@ These operations work offline. For local integration copy [workspace.example.jso
 
 The [Settings action map](docs/settings.md) describes the two-pane screen under review and the shared input cases. The dashboard continues to describe the pinned Mac release.
 
+For Universal Saves development, read [specification 1](docs/SAVE-SPEC.md), the [transfer guide](docs/save-data.md), the [verification matrix](docs/save-checks.md) and the [Gallery migration plan](docs/gallery-saves.md). Use Node.js 24 for the save conformance suite. Keep earlier generations and their fixtures working as the spec evolves.
+
 See the [source snapshots](reference/README.md), [gaps](reference/gaps.md) and [test evidence rules](docs/parity.md). With official public references configured, run `python3 teleos.py reference --gallery` to verify committed bytes and evidence paths.
 
 [Bundle guide](docs/bundles.md) covers fresh output names, forks, local overrides and the official Mac selection. The [compatibility suite](docs/compatibility-suite.md) adds an optional Node.js diagnostic.

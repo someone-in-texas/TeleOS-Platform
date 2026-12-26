@@ -20,7 +20,9 @@ The Mac keys live in the existing preferences domain. Universal keeps volume and
 | Controls & AirPlay | Help & About | `help` | `help` | Use current bindings. Offer display help on Windows and Linux and AirPlay guidance on Mac. |
 | TeleOS Developer Log | Help & About | `teleOSLog` | `consoleLog` | Show the running version and build, credits and offline history. Identify Mac history separately on Universal. |
 
-The rail order is Sound, Display, Controllers, Keyboard & Mouse, Accessibility, Shops, Updates, System and Help & About. System reports the local edition, platform and runtime. Keep Controllers, Gallery, Play Stats, Discover, Settings, the desktop display switch and All Games on Home.
+The rail order is Sound, Display, Controllers, Keyboard & Mouse, Accessibility, Save Data, Shops, Updates, System and Help & About. System reports the local edition, platform and runtime. Keep Controllers, Gallery, Play Stats, Discover, Settings, the desktop display switch and All Games on Home.
+
+**Settings → Save Data** is enabled in the saves milestone. It contains All Saves, Import Saves, Export Selected, Back Up All Saves, Save History, Storage Management, Gallery and Saves for Uninstalled Games. **Game Details → Save Data** opens the same browser filtered to one title. Back returns to its caller. All information is available with a controller. Transfers, changes and deletion require a keyboard or mouse in a normal window with a fresh confirmation. Follow the [transfer guide](save-data.md) and [compatibility checks](save-checks.md).
 
 **Settings → Controllers** shows Manage controllers, Menu haptics, Restore lights on connect, Controller Types, Import Controller and Bluetooth Settings in that order. Restore lights on connect stays on by default and uses the existing `restoreLights` key on Mac and `lights` on Universal. Controller Types keeps its own import shortcut. Back returns to the row that opened the list, including after an import.
 
@@ -43,15 +45,15 @@ Mac keeps `checkGitHub` and `useGitHubCLI` off by default and retains its librar
 
 ## Review procedure
 
-Use a disposable library, preferences and browser store. Run the [shared navigation cases](../tests/fixtures/settings-v1.json) with both hosts. These cases use logical inputs, a zero-based row and the visible category IDs. Check the same examples with physical devices before claiming hardware support.
+Use a disposable library, preferences and browser store. Keep the [original Settings trace](../tests/fixtures/settings-v1.json) for the independent redesign and run the [saves-enabled trace](../tests/fixtures/settings-saves-v1.json) with both current hosts. These cases use logical inputs, a zero-based row and the visible category IDs. Check the same examples with physical devices before claiming hardware support.
 
 | ID | Exercise | Verify |
 | --- | --- | --- |
-| P01 | Open the gear, remapped shortcut, update badge and Help. Seed custom preferences first. | All eleven actions remain reachable. Preview leaves stored values untouched. No progress management UI or storage is added. |
+| P01 | Open the gear, remapped shortcut, update badge and Help. Seed custom preferences first. | All eleven actions remain reachable. Preview leaves stored values untouched. Check the added Save Data page only in the saves-enabled build. |
 | P02 | Use the keyboard, pointer, simulated pad and then a real pad. Hold a direction, unplug, reconnect, visit each child, cancel recording and return with Back. | No input carries into a new page. Parent category, row, scroll and invoking screen survive. Home and Capture still follow the active context. |
 | P03 | Exercise 850 × 480 content, a TV, long labels, both motion settings, zoom, window transitions and a suspended game. | Check both scroll areas, contrast, focus, accessible names and values, hints and disabled explanations. Check device restrictions again after the transition. |
 | P04 | Relaunch with the same disposable preferences, then read those preferences with the previous build. | Values and bindings survive. Navigation memory resets. The old list works without conversion. |
 
-To roll back a development checkout, revert only its Settings commit and rebuild the same isolated debug target. Keep its preferences and library. Each product can roll back independently. Keep approval, version changes and the parity dashboard separate from this exercise.
+For an isolated rollback check, open the same synthetic settings in the earlier development build. Follow the [managed progress rollback procedure](save-data.md#older-games-and-rollback) before changing host versions. Keep approval, version changes and the parity dashboard separate from this exercise.
 
 The shared fixture has SHA-256 `41af3fa04b74bc88a710ff5b10e38b711fb895079e5207bd9a9be3c1364196ba`. Hosts keep a byte-identical test copy so a clean checkout can run offline. Change the fixture revision deliberately and repeat both host runs if a navigation rule changes. The fixture is independent of the resource bundle lock and the Mac parity pin.
