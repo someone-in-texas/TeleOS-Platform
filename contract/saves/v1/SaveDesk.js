@@ -15,6 +15,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
   const exact = n => Number.isSafeInteger(n) ? n.toLocaleString('en-US') + ' bytes' : 'Size unavailable'
   const date = iso => iso ? iso.slice(0,16).replace('T',' ') + ' UTC' : 'Time unknown'
   const file = n => 'File ' + String(n).padStart(2,'0')
+  const quantity = (n,noun) => n + ' ' + noun + (n === 1 ? '' : 's')
   const label = (r,shared) => shared ? 'Entire scorebook' : r.label || file(r.slot)
   const message = (title,detail) => ({ title,detail,rows:[] })
   const names = {all:'All Saves',history:'Save History',storage:'Storage Management',
@@ -33,7 +34,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
   }
   function page(title,detail) { view = message(title,detail); actions = [] }
   function row(label,detail,value,onSelect,extra = {}) {
-    view.rows.push({ label,detail:detail || '',value:value || '', ...extra })
+    view.rows.push({ label,detail:detail || '',value:value || '', readOnly:!onSelect, ...extra })
     actions.push(onSelect || (()=>draw()))
   }
   function desktop(label,detail,callback,danger = false) {
@@ -78,8 +79,9 @@ function saveDesk(host, codec, validator, planner, db, busy) {
         try { check(g.c); db.ready(g.c,s.generation) }
         catch { reason='unsupported'; status='Check game version' }
       } else status='Uninstalled'
-      const count = shared && active.length ? '1 scorebook · ' + active[0].record.players.length + ' players' :
-        active.length + '/' + (s?.capacity || g.c?.slots || 0) + ' files'
+      const capacity = s?.capacity || g.c?.slots || 0
+      const count = shared && active.length ? '1 scorebook · ' + active[0].record.summary :
+        active.length + '/' + capacity + (capacity === 1 ? ' file' : ' files')
       const last = active.map(r=>r.record.savedAt).filter(Boolean).sort().at(-1)
       return {...g,title,s,active,bytes,history,shared,reason,status,running,count,last}
     })
@@ -114,12 +116,12 @@ function saveDesk(host, codec, validator, planner, db, busy) {
       row('Review selection',count ? 'Check the files and titles before exporting.' : 'Choose files below.',String(count),
         () => count ? child('reviewExport') : draw())
     }
-    if (storage) row('Gallery',photoSummary(),size(photoBytes()),()=>child('gallery'))
+    if (storage) row('Gallery',photoSummary(),size(photoBytes()),()=>child('gallery'),{icon:'photos'})
     if (sorted.length > 1) row('Sort by','Select to change order.',['Title','Last played','Size'][order],
       ()=>{ p.sort = (order+1)%3; return draw() })
     if (!sorted.length) row(history ? 'No versions yet' : 'No games here','Back to Save Data','',previous)
     for (const g of sorted) {
-      const details = history ? g.history + ' versions · ' + size(g.s.historyBytes) :
+      const details = history ? quantity(g.history,'version') + ' · ' + size(g.s.historyBytes) :
         storage ? (g.installed ? g.origin || 'Installed game' : 'Uninstalled') + ' · Saves ' + size(g.bytes) :
         (g.s ? g.count + ' · ' + (g.active.length ? date(g.last) + ' · ' : '') : '') + g.status
       row(g.title,details, storage ? (g.installed ? size(g.size) : '—') :
@@ -132,7 +134,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
     page(g.title, g.status + (s ? ' · ' + g.count + ' · ' + size(g.bytes) : ''))
     row(g.installed ? g.origin || 'Installed game' : 'Game uninstalled',g.installed ?
       exact(g.size) + (g.version ? ' · v' + g.version : '') : 'Reinstall this title to play these saves.',
-      g.installed ? size(g.size) : '')
+      g.installed ? size(g.size) : '',null,{icon:'game'})
     if (g.running) {
       row('Resume to save','Transfers require a closed game. Use Home to resume or close it.','')
     }
@@ -147,8 +149,8 @@ function saveDesk(host, codec, validator, planner, db, busy) {
           'Recent progress may be missing. This clears the warning and allows transfers of the last confirmed files.'))
     }
     row('Active saves',exact(s.activeBytes) + ' · ' + g.status,size(s.activeBytes))
-    row('Save History',s.history.length + ' versions · ' + size(s.pinnedBytes) + ' pinned',size(s.historyBytes),
-      chooser(g,'versions'))
+    row('Save History',quantity(s.history.length,'version') + ' · ' + size(s.pinnedBytes) + ' pinned',size(s.historyBytes),
+      chooser(g,'versions'),{icon:'history'})
     for (const slot of s.slots) {
       const r=slot.record
       const title = g.shared ? 'Scorebook' : file(slot.slot)
@@ -179,9 +181,9 @@ function saveDesk(host, codec, validator, planner, db, busy) {
     const title=label(r,g.shared)
     page(title,(history ? 'Inactive · ' : 'Active · ') + g.title + ' · ' + exact(r.size))
     row(history ? 'Saved version' : g.shared ? 'Whole scorebook' : file(r.slot),r.summary,size(r.size))
-    row('Last saved',date(r.savedAt),r.gameVersion ? 'Game v'+r.gameVersion : 'Version unknown')
-    row('Save format','API 1 · Exchange 2 · Payload schema '+r.schema,'')
-    row('Storage',exact(r.payloadBytes)+' game data · '+exact(r.size)+' with metadata','')
+    row('Last saved',date(r.savedAt),r.gameVersion ? 'Game v'+r.gameVersion : 'Version unknown',null,{icon:'history'})
+    row('Save format','API 1 · Exchange 2 · Payload schema '+r.schema,'',null,{icon:'info'})
+    row('Storage',exact(r.payloadBytes)+' game data · '+exact(r.size)+' with metadata','',null,{icon:'storage'})
     if (history) {
       row('Saved to History',history.reasons.join(' · '),history.pinned?'Pinned':'')
       const active = target?.record || (g.shared ? g.active[0]?.record : null)
@@ -222,7 +224,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
       if (target && target.slot <= g.s.capacity) desktop('Restore '+file(target.slot),
         'Keep the current version in History.',()=>restore('restore',target.slot),true)
       for (const s of empty) desktop((target?'Restore as copy · ':'Restore to ')+file(s.slot),
-        target?'Creates a new save identity.':'Recover this version in an empty file.',
+        target?'Creates a new save identity.':'Recover to an empty file. Deleted saves get a new identity.',
         ()=>restore(target?'copy':'restore',s.slot))
     }
     desktop(history.pinned?'Unpin version':'Pin version','Keep the newest ten unpinned versions per save.',
@@ -233,7 +235,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
         'This cannot be undone. Consider exporting a copy first.'),true)
   }
   function expiry(n) {
-    return n ? ' ' + n + ' older unpinned versions will expire. Cancel to pin or export them first.' : ''
+    return n ? ' ' + quantity(n,'older unpinned version') + ' will expire. Cancel to pin or export first.' : ''
   }
   function manage(g,command,title,warning) {
     const c=permitted(g), generation=g.s.generation
@@ -286,7 +288,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
     const excluded=all?backup(games):[]
     const records=[...selection.values()]
     page((excluded.length?'Partial · ':'')+(all?'Back Up All Saves':'Review export'),
-      records.length+' files · '+size(records.reduce((n,r)=>n+r.bytes,0))+' · '+excluded.length+
+      quantity(records.length,'file')+' · '+size(records.reduce((n,r)=>n+r.bytes,0))+' · '+excluded.length+
       ' excluded · Plaintext. Share only with people you trust.')
     const groups=new Map()
     for (const r of records) {
@@ -296,7 +298,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
     }
     if (records.length) desktop(all?'Create backup…':'Export…',
       'Choose a folder. Existing files are never replaced.',()=>{
-        return ask('Export '+records.length+' files?',
+        return ask('Export '+quantity(records.length,'file')+'?',
           'Anyone with this copy can read the selected progress, names and whole scorebooks. '+
           (all?'History and pins stay here. ':'') + excluded.length+' excluded.','Choose Folder',()=>{
             stage={ type:'export',groups:[...groups.values()],excluded,all,count:records.length }
@@ -324,7 +326,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
       const g=library().find(x=>x.id===group.id)
       const issue=group.result || (!g?.installed ? 'Install this game first' :
         g.reason ? g.status : g.c?.model!==group.model ? 'Incompatible model' : null)
-      row(g?.title||group.id,issue||'Compare incoming and local progress.',group.count+' files',issue?null:()=>{
+      row(g?.title||group.id,issue||'Compare incoming and local progress.',quantity(group.count,'file'),issue?null:()=>{
         const {review}=archive.preview(permitted(g),group)
         return child('compare',{id:g.id,group,review,choices:new Map()})
       },{game:g?.id})
@@ -379,9 +381,9 @@ function saveDesk(host, codec, validator, planner, db, busy) {
       action==='archive'?[{record:{saveId:row.saveId,revisionId:row.revision},pinned:pin}]:
         ['incoming','advance','switch'].includes(action)?[{record:row.current}]:[]))
     const updates=selected.filter(r=>['incoming','advance','switch'].includes(r.action)).length
-    const detail=updates+' active versions move to History. '+(review.rows.length-items.length)+' skipped.'+expiry(expired)
+    const detail=quantity(updates,'active version')+' will move to History. '+(review.rows.length-items.length)+' skipped.'+expiry(expired)
     page('Confirm changes',g.title+' · '+detail)
-    desktop('Import '+items.length+' files…','Only this game will change. Review every destination below.',()=>
+    desktop('Import '+quantity(items.length,'file')+'…','Only this game will change. Review every destination below.',()=>
       ask('Import into '+g.title+'?',detail+' Imported data is readable by this game.'+
         (g.shared?' All players and shared records change together.':''),'Import',()=>{
         const fresh=permitted(lookup(g.id))
@@ -404,7 +406,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
   const photos = () => env.photos?.items || []
   const photoBytes = () => env.photos?.failed ? null : photos().reduce((n,x)=>n+x.bytes,0)
   const photoSummary = () => env.photos?.failed ? 'Gallery unavailable' :
-    photos().length+' screenshots · '+(env.photos?.skipped||0)+' unreadable or duplicate'
+    quantity(photos().length,'screenshot')+' · '+(env.photos?.skipped||0)+' unreadable or duplicate'
   function gallery() {
     page('Gallery',photoSummary()+' · '+exact(photoBytes()))
     if (env.photos?.failed) {
@@ -413,7 +415,7 @@ function saveDesk(host, codec, validator, planner, db, busy) {
     }
     if (photos().length) desktop('Export gallery…','Copy all readable screenshots and their descriptions.',()=>{
       const digest=hash(photos())
-      return ask('Export '+photos().length+' screenshots?',
+      return ask('Export '+quantity(photos().length,'screenshot')+'?',
         'Includes game titles and capture times. Anyone with the copy can view these images. '+
         (env.photos.skipped||0)+' unavailable files will stay here.','Choose Folder',()=>{
           check(digest===hash(photos()),'STALE')
@@ -421,12 +423,12 @@ function saveDesk(host, codec, validator, planner, db, busy) {
         })
     })
     desktop('Import gallery…','Review an exported gallery. Existing photos are never replaced.',()=>effect('galleryPick'))
-    for(const item of photos()) row(item.title,item.detail,size(item.bytes),()=>child('photo',{item}))
+    for(const item of photos()) row(item.title,item.detail,size(item.bytes),()=>child('photo',{item}),{icon:'photos'})
   }
   function photo(p) {
     const {item}=p
     page(item.title,item.detail+' · '+exact(item.bytes))
-    row('Screenshot',item.detail,size(item.bytes))
+    row('Screenshot',item.detail,size(item.bytes),null,{icon:'photos'})
     desktop('Delete screenshot…','Permanent. Export the gallery first to keep a copy.',()=>
       ask('Delete this screenshot?',item.title+' · '+item.detail+'. This cannot be undone.','Delete',()=>{
         check(photos().some(x=>x.id===item.id && hash(x)===hash(item)),'STALE')
@@ -503,9 +505,9 @@ function saveDesk(host, codec, validator, planner, db, busy) {
       }
       if (action==='galleryPicked' && prev.type==='galleryPick') {
         const {count,conflicts,duplicates,bytes,digest}=command
-        const summary=duplicates+' already present · '+conflicts+' conflicts skipped · '+exact(bytes)
+        const summary=duplicates+' already present · '+quantity(conflicts,'conflict')+' skipped · '+exact(bytes)
         if (!count) return notice('No new screenshots',summary)
-        return ask('Add '+count+' screenshots?',summary+'. Existing screenshots will stay unchanged.',
+        return ask('Add '+quantity(count,'screenshot')+'?',summary+'. Existing screenshots will stay unchanged.',
           'Import',()=>effect('galleryCommit',{digest}))
       }
       if (action==='result' && ['publish','galleryExport','galleryDelete','galleryCommit'].includes(prev.type)) {
