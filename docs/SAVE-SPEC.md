@@ -2,7 +2,7 @@
 
 Development implementation for review. A cartridge opts in once to save progress on either host. A player moves an offline copy and decides what goes into play. There is no account, background transfer or automatic conflict winner. This document specifies behavior independently of the console release number.
 
-Start with the [player guide](save-data.md), [versioned contract](../contract/saves/v1/) and [compatibility checks](save-checks.md). The [bundled game and gallery plan](gallery-saves.md) separates shipping formats from proposed adapters.
+Start with the [player guide](save-data.md), [versioned contract](../contract/saves/v1/) and [compatibility checks](save-checks.md). The [Gallery compatibility notes](gallery-saves.md) distinguish local adapters from published cartridges.
 
 ## Compatibility promise
 
@@ -63,6 +63,23 @@ Save during play. On Home or close, freeze input, request one synchronous final 
 Read only allowlisted keys for a reviewed game adapter. Inventory twice in the original game origin. Bind approval to the exact inventory and installation. A read error differs from an absent key. Obtain consent where needed and atomically adopt all eligible files once. Reserve damaged and unsupported slots. Keep original keys unchanged by migration. Abort on changed input, failure or cancellation. Preserve later legacy changes separately after review. Never resurrect a retired ID or start over on a downgrade.
 
 Comet Run adopts only `comet.pilot.1.1` through `comet.pilot.1.6`. `comet.lastPilot`, `record` and `comet.race.*` stay local. The pilot includes campaign state, historical course order, sparse progress, Hangar, ghosts and the mid-flight layout. Unrecognized circuit versions stay protected. Games without an adapter keep their own saves. Never scan arbitrary web storage or treat custom game exports as TeleOS packages.
+
+### Reviewed adoption adapters
+
+In schema 1 each entry below has a fixed recovery set. The game can propose data only for its own slot. The host defines the exact ordered key names, reads the existing origin, checks each raw string with the strict JSON decoder and binds every copy and the proposed payload to the two-pass approval. Unknown or unreadable data stays protected. Never execute a game decoder in Settings or when previewing an import.
+
+| Cartridge | Original recovery sets | Selection and validation |
+| --- | --- | --- |
+| `games.splitstone` | `splitstone.campaign.v2.N` and its `.good` copy for N from 1 through 6 | Prefer the first valid campaign. Preserve the actual party, XP, world and puzzle state. |
+| `games.soccer-breaker` | `games.soccer-breaker.book.0` and `.1` | Select the greatest valid local revision. Protect a future format or room. Transfer the complete linked club. Validate active owners, award recipients, retired score credits, room identities, map dimensions, moving positions and checkpoints. Keep preferences local. |
+| `games.lantern-isles` | `lantern-isles.NAME`, `.bak` and `.tmp` for willow, alder and birch, then `lantern-isles.mindfulness.NAME` for each | Journeys occupy 1–3, calendars 4–6. Each calendar is a separate identity. Validate dates and activity IDs. Restrict all placement, return and restore paths to the matching kind. |
+| `games.sustain` | `sustain.story` and `sustain.first` | One cassette carries a current walk and an optional first completed recording. Preserve music, traces and timing. An invalid component protects the cassette. |
+
+The private first-open hook for these four existing games is the synchronous main-frame event `teleos:saves-legacy-v1`. Register before the first `list()` and unregister when it settles. The event supplies `slot`, ordered `copies`, per-copy `states` and a single `propose` callback. A proposal either chooses a valid zero-based source index and returns a label and complete payload, or reports damaged or unsupported data. A future version protects the whole recovery set. The host rechecks local values after the callback and compares the reviewed inventory again before commit. Refusing initial adoption is distinct from refusing a later source change. This hook grants no new public game methods or arbitrary key access. A new game needs only the declared API. An existing game's migration needs a separately reviewed adapter.
+
+Independent files are normally interchangeable. The Lantern Isles schema explicitly distinguishes journey and calendar payloads. A forged placement or a cross-kind identity is invalid. Export Selected can include a calendar without a journey. Back Up All Saves includes all eligible active calendars and warns about private activity dates. Never attach device preferences to a portable calendar.
+
+### Payload evolution
 
 For a different payload schema, require a complete deterministic chain for the exact game ID. Validate the source, every converted copy and the destination within the same budgets. Never execute cartridge code in preview. Missing steps, a future schema, a changed model or unavailable validator preserve the original and block activation. Retain files beyond a reduced capacity for backup. Re-enabling those slots must reveal their previous contents.
 
