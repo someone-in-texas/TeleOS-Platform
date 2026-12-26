@@ -12,6 +12,31 @@ def files(root):
 
 
 class ManifestTests(unittest.TestCase):
+    def test_optional_bounded_save_contract_for_local_and_shop_games(self):
+        data = files(FIXTURES / "Bench")
+        manifest = data["cartridge.xml"]
+        declaration = (b'<portableSaves api="1" model="independent" slots="6" schema="1" '
+                       b'validator="validators/pilot-v1.json"/>')
+        label = "site/validators/pilot-v1.json"
+        asset = (ROOT / "contract/saves/v1/fixtures/pilot-v1.json").read_bytes()
+        for shop in (False, True):
+            def admit(xml, raw=asset):
+                game = manifest.replace(b"</cartridge>", xml + b"</cartridge>")
+                return m.cartridge(m.parse(game, "cartridge"), {**data, label: raw}, shop)
+            self.assertEqual(admit(declaration)[0], "example.bench")
+            self.assertEqual(admit(declaration.replace(b'independent', b'shared').replace(b'"6"', b'"1"'))[0],
+                             "example.bench")
+            for xml in [declaration * 2, declaration.replace(b"independent", b"shared"),
+                        declaration.replace(b'"6"', b'"33"'), declaration.replace(b'api="1"', b'api="2"'),
+                        declaration.replace(b'validators/', b'../'), declaration.replace(b'/pilot', b'/missing')]:
+                with self.assertRaises(Invalid):
+                    admit(xml)
+            for raw in [b'', b' ' * 131073, b'{}', b'{"type":"object","additionalProperties":true}',
+                        b'{"type":"object","properties":{},"additionalProperties":false,"$ref":"x"}',
+                        b'{"type":"object","properties":{},"additionalProperties":false,"ty\\u0070e":"object"}']:
+                with self.assertRaises(Invalid):
+                    admit(declaration, raw)
+
     def test_valid_packages_and_repeated_shelf(self):
         for kind, folder, expected in (
             ("cartridge", "Bench", ("example.bench", "1.0.0")),

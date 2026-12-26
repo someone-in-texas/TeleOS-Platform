@@ -104,6 +104,8 @@ def run(configured=False):
         integration()
     if shutil.which("node"):
         compat.check(configured)
+        subprocess.run(["node", "--test", "contract/saves/v1/conformance.cjs"],
+                       cwd=ROOT, timeout=300, check=True)
     else:
         print("Skipped synthetic JS. Use Node.js 22.12+ to run the diagnostic.")
     print("Configured integration passed." if configured else "Offline Platform checks passed.")
