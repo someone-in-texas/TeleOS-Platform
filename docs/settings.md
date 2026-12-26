@@ -20,6 +20,8 @@ The Mac keys live in the existing preferences domain. Universal keeps volume and
 | Controls & AirPlay | Help & About | `help` | `help` | Use current bindings. Offer display help on Windows and Linux and AirPlay guidance on Mac. |
 | TeleOS Developer Log | Help & About | `teleOSLog` | `consoleLog` | Show the running version and build, credits and offline history. Identify Mac history separately on Universal. |
 
+Both Help & About and the system information panel show the current copyright year and a fixed link to www.teleos.games. The link opens in the default browser only from a keyboard or mouse in a normal window. Keep license notices intact.
+
 The rail order is Sound, Display, Controllers, Keyboard & Mouse, Accessibility, Save Data, Shops, Updates, System and Help & About. System reports the local edition, platform and runtime. Keep Controllers, Gallery, Play Stats, Discover, Settings, the desktop display switch and All Games on Home.
 
 **Settings → Save Data** is enabled in the saves milestone. It contains All Saves, Import Saves, Export Selected, Back Up All Saves, Save History, Storage Management, Gallery and Saves for Uninstalled Games. **Game Details → Save Data** opens the same browser filtered to one title. Back returns to its caller. All information is available with a controller. Transfers, changes and deletion require a keyboard or mouse in a normal window with a fresh confirmation. Follow the [transfer guide](save-data.md) and [compatibility checks](save-checks.md).
