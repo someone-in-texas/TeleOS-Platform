@@ -92,6 +92,20 @@ class Decisions(unittest.TestCase):
         self.assertIn("preview-label pending", self.decide()["issues"])
         self.assertEqual(self.decide("stable")["issues"], [])
 
+    def test_dashboard_names_the_affected_image_and_preserves_earlier_failures(self):
+        doc = self.sample(keys=["BUILD-01", "S01", "S12"])
+        doc.update(source="actions", image="ubuntu-24.04-arm", run=10, backend="xvfb",
+                   limitations=["virtual", "xvfb"])
+        doc["observations"][0].update(outcome="failed", reason="assertion")
+        doc["observations"][1].update(outcome="blocked", reason="incomplete")
+        digest = self.save(doc)
+        self.assertEqual(ev.validate(doc, self.policy, self.sha), 3)
+        line = parity.evidence_row(digest, doc, set(), False)
+        self.assertIn("virtualized · ubuntu-24.04-arm", line)
+        self.assertIn(digest + ".json) · earlier", line)
+        self.assertIn("0 / 3 | BUILD-01 failed, S01 blocked", line)
+        self.assertIn("current | 1 / 3", parity.evidence_row(digest, doc, {"S12"}, True))
+
     def test_native_scope_and_promises(self):
         self.complete(physical=True)
         self.assertEqual(self.decide("coordinated")["issues"], [])

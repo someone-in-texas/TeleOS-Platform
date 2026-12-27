@@ -1,0 +1,10 @@
+# TeleOS Platform changes
+
+## In development
+
+- **Universal Saves v1** documents portable files, optional game data, recovery and compatibility with older games. [Start with the save contract](docs/SAVE-SPEC.md).
+- **Compatibility evidence** separates the published Mac reference from new development observations. The [dashboard](parity/README.md#candidate-evidence) identifies the tested desktop, earlier attempts, reported failures and accepted results.
+- **Release checks** now distinguish a source preview, stable builds and a coordinated release. [Compare the criteria](release/README.md) before reviewing a candidate. A successful test run does not publish anything.
+- **Website checks** distinguish private development, public source previews and published releases. They are advisory and work with a committed site snapshot.
+
+Platform is useful for changes to TeleOS itself. To play or build games, [choose an edition](README.md).

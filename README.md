@@ -19,6 +19,8 @@ One console checkout is enough. Players and game creators can skip Platform, the
 
 ## Customizing TeleOS or contributing?
 
+See [what’s changed](CHANGELOG.md) and review the [current compatibility checks](parity/README.md#candidate-evidence).
+
 | I want to… | Start here |
 | --- | --- |
 | Change a menu, add an OS feature or fix a controller | The relevant [Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) or [Universal](https://github.com/someone-in-texas/TeleOS-Universal) source and its contributor instructions |

@@ -149,6 +149,19 @@ def link(loc):
     return "[" + label + "](" + MAC["url"] + "/blob/" + MAC["revision"] + "/" + quote(path) + ")"
 
 
+def evidence_row(digest, doc, accepted, current):
+    # Only format validated fields. Keep the OS image and negative outcomes
+    # visible even after another report supersedes the tested revision.
+    scope = "current" if current else "earlier"
+    issues = [row["id"] + " " + row["outcome"] for row in doc["observations"]
+              if row["outcome"] != "passed"]
+    method = doc["execution"] + " · " + doc["image"]
+    count = len(doc["observations"])
+    return (f'| {doc["target"]} | {doc["date"]} | {method} | '
+            f'[{doc["revision"][:12]}](../release/evidence/{digest}.json) · {scope} | '
+            f'{len(accepted)} / {count} | {", ".join(issues) or "—"} |')
+
+
 def candidate_section(rows):
     from . import readiness, release
     # Partial historical inventories can be viewed on their own. Never compute
@@ -173,15 +186,17 @@ def candidate_section(rows):
               "", "Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. "
               "The Mac row refers to the official app. Universal on macOS is development coverage.", ""]
     if review["reports"]:
-        lines += ["| Target | Date | Execution | Revision | Observations | Reviewed passes |",
-                  "| --- | --- | --- | --- | ---: | ---: |"]
+        policy, fingerprint = readiness.ev.load_policy()
+        lines += ["| Target | Date | Execution and image | Evidence by revision | Accepted / observed | Other outcomes |",
+                  "| --- | --- | --- | --- | ---: | --- |"]
         for name, doc, accepted in readiness.reports(review, readiness.REVIEW.parent / "evidence",
-                                                    *readiness.ev.load_policy()):
-            lines.append(f'| {doc["target"]} | {doc["date"]} | {doc["execution"]} | '
-                         f'{doc["revision"]} | [{len(doc["observations"])}](../release/evidence/{name}.json) '
-                         f'| {len(accepted)} |')
-        lines += ["", "Reports retain previous attempts, including obsolete revisions. "
-                  "Only current scope counts in the totals above.", ""]
+                                                    policy, fingerprint):
+            current = (doc["revision"] == readiness.candidate(review, doc["target"])
+                       and readiness.ev.identity(doc, policy, fingerprint))
+            lines.append(evidence_row(name, doc, accepted, current))
+        lines += ["", "Open a revision to inspect the full report. Each row represents one attempt. "
+                  "Earlier attempts and unaccepted observations give no credit. "
+                  "Only the current scope counts in the totals above.", ""]
     return lines
 
 
