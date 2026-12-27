@@ -1,0 +1,88 @@
+name: Platform verification
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Check depth
+        required: true
+        options: [quick, full]
+        default: quick
+      target:
+        type: choice
+        description: Review context (portable checks run once)
+        required: true
+        options: [all, linux-x64, linux-arm64, windows-x64, windows-arm64]
+        default: all
+      gate:
+        type: choice
+        description: Optional release decision (pending gates fail this run)
+        required: true
+        options: [report, preview, stable, coordinated]
+        default: report
+  schedule:
+    - cron: '17 9 * * 2'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platform-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'someone-in-texas/TeleOS-Platform' &&
+      github.repository_id == '1509102070' &&
+      github.repository_owner_id == '225304264' &&
+      github.event.repository.fork == false &&
+      github.event.deleted != true &&
+      ((github.event.repository.visibility == 'private' && github.event.repository.private == true &&
+        github.event_name != 'schedule') ||
+       (github.event.repository.visibility == 'public' && github.event.repository.private == false &&
+        (github.event_name != 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Select checks
+        id: plan
+        run: python3 -I contract/readiness/v1/routing.py TeleOS-Platform
+      - name: Verify local links
+        if: steps.plan.outputs.mode != 'duplicate'
+        run: python3 -I contract/readiness/v1/links.py
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: contains(fromJSON('["quick","full","pilot"]'), steps.plan.outputs.mode)
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Policy, inventory and fixture checks
+        if: contains(fromJSON('["pilot","review","quick","full"]'), steps.plan.outputs.mode)
+        env:
+          SUITE: ${{ steps.plan.outputs.mode }}
+          GATE: ${{ inputs.gate || 'report' }}
+        run: python3 -I tools/check_platform.py
+      - name: Retain a small verification receipt
+        if: success() && contains(fromJSON('["pilot","review","quick","full"]'), steps.plan.outputs.mode)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: platform-checks
+          path: out/readiness/verification.json
+          if-no-files-found: error
+          retention-days: 2
+      - name: Verification summary
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+          MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          printf 'Platform verification · %s · %s\n' "$MODE" "$STATUS" >> "$GITHUB_STEP_SUMMARY"
+          test "$STATUS" = success && test -n "$MODE"

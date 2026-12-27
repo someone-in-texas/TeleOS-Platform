@@ -20,6 +20,8 @@ The first two validate and report. The other commands are separate [release deci
 
 ## Before public distribution
 
+Review [workflow selection, costs and rollback](workflows.md) alongside the [evidence rules](evidence.md).
+
 1. Review both histories, diffs, branches, authorship and all tracked files, including lockfiles, test data, examples and generated reports. Exclude private roots, personal details, ignored plans, secrets, credentials, captured data, nested repositories, unsourced art and local build output. Resolve problems before requesting publication. Check links again when access changes.
 2. Audit licenses, commercial distribution and attribution for every included component and installer. Keep the [MIT notice](../LICENSE) with covered code and substantial copies. The [Mac media notice](../reference/mac/2.1.0/NOTICE) treats logos, embedded artwork, audio and video separately. Review [commercial use guidance](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/fc3e814f16f52e65c06a2c87944fab8f150630aa/COMMERCIAL-USE.md) and [bundle constraints](../docs/bundles.md). Preserve applicable Gallery, Electron, Chromium and third-party terms. Verify rights to ship each asset and avoid implied official endorsement.
 3. Use clean clones without private configuration. Recheck all documented commands, default bundles and notices, dependency locks, offline launch, accessibility, device permissions, security updates, native installer identities, signatures, rollback and uninstallation. Exercise existing installs and forks only on authorized disposable fixtures. Confirm data, preferences, contributor settings and origins survive. Check Windows and Linux x64 and ARM64 independently. Mac users should always get the official Mac guide by default.
