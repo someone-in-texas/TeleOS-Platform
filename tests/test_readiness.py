@@ -176,6 +176,18 @@ class Decisions(unittest.TestCase):
         with self.assertRaises(Problem):
             self.decide()
 
+    def test_linux_images_remain_distinct_and_match_cpu(self):
+        for target, suffix in (("linux-arm64", "-arm"), ("linux-x64", "")):
+            doc = self.sample(target, ["SETUP-01"])
+            doc.update(source="actions", run=14, backend="xvfb", limitations=["virtual", "xvfb"])
+            for release in ("22.04", "24.04"):
+                doc["image"] = "ubuntu-" + release + suffix
+                self.assertEqual(ev.validate(doc, self.policy, self.sha), 1)
+                for bad in [dict(backend="x11"), dict(limitations=["virtual"]), dict(image="ubuntu-latest"),
+                            dict(image="ubuntu-" + release + ("" if suffix else "-arm"))]:
+                    with self.assertRaises(Invalid):
+                        ev.validate(dict(doc, **bad), self.policy, self.sha)
+
     def test_malformed_observations_and_scope(self):
         for change in (
             lambda d: d.update(format=True),
