@@ -13,7 +13,7 @@ Choose the edition for the computer you’ll play on. Each one includes a guide 
 | Mac | [Install TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac#how-to-install) | [Make your first game](https://github.com/someone-in-texas/TeleOS-for-Mac#make-your-first-game) |
 | Windows or Linux PC | [Try TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal#how-to-install) | [Make a game with Universal](https://github.com/someone-in-texas/TeleOS-Universal#make-your-first-game) |
 
-**TeleOS for Mac** is the recommended Mac edition. **Universal** is a development preview for x64 and ARM64 PCs. Its source requires access while the repository is private.
+**TeleOS for Mac** is the recommended Mac edition. **Universal** is a development preview for x64 and ARM64 PCs.
 
 One console checkout is enough. Players and game creators can skip Platform, the website, the Game Gallery repository and the other edition. Visit [teleos.games](https://teleos.games/) for guides or [browse the games](https://teleos.games/game-gallery/).
 
