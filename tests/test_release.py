@@ -13,6 +13,11 @@ from tools import parity, release
 from tools.core import Problem, ROOT, read_json, scratch
 
 
+def open_items(output):
+    prefix = "  Open · "
+    return [line[len(prefix):] for line in output.getvalue().splitlines() if line.startswith(prefix)]
+
+
 class CoordinationTests(unittest.TestCase):
     def setUp(self):
         self.record = read_json(release.DEFAULT)
@@ -27,9 +32,21 @@ class CoordinationTests(unittest.TestCase):
         output = StringIO()
         with redirect_stdout(output):
             release.report()
-            with self.assertRaisesRegex(Problem, "requirements are unmet"):
-                release.report(coordinated=True)
         self.assertIn("universal has no recorded release", output.getvalue())
+        self.assertEqual(open_items(output), gaps)
+
+    def test_coordinated_report_lists_each_blocker_once(self):
+        from tools import readiness
+
+        gaps, _ = release.assess(self.record)
+        issues = readiness.evaluate(self.record, "coordinated")["issues"]
+        output = StringIO()
+        with redirect_stdout(output), self.assertRaisesRegex(Problem, "requirements are unmet"):
+            release.report(coordinated=True)
+        listed = open_items(output)
+        self.assertEqual(set(listed), set(gaps) | set(issues))
+        self.assertEqual(len(listed), len(set(listed)))
+        self.assertIn("Technical readiness blocked", output.getvalue())
 
     def test_schema_and_semantic_errors(self):
         for edit in (

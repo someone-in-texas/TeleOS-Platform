@@ -297,7 +297,8 @@ def report(record, mode, path=REVIEW, strict_gaps=()):
                 keys = [key for key, value in data.items() if value == state]
                 if keys:
                     print("   ", state, ", ".join(keys))
-    issues = [*strict_gaps, *result["issues"]]
+    # Shared prerequisites can also be listed by the compatibility review.
+    issues = list(dict.fromkeys([*strict_gaps, *result["issues"]]))
     for issue in issues:
         print("  Open ·", issue)
     audit = review["decisions"]["audit"]

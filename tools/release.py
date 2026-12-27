@@ -112,10 +112,10 @@ def report(path=DEFAULT, coordinated=False, *, mode=None, review=None):
             print(name, host["state"], host["version"], "build", host["build"], host["revision"])
         for target, status in host["targets"].items():
             print(" ", target, status["support"], status["evidence"], "%d/%d native" % coverage[target])
-    for gap in gaps:
-        print("  Open ·", gap)
     if coordinated and (number(product["version"]) >= (3, 0, 0) or gaps and Path(path) == DEFAULT):
         return readiness.report(record, "coordinated", review, gaps)
+    for gap in gaps:
+        print("  Open ·", gap)
     if not coordinated:
         candidate = readiness.evaluate(record, "stable", review)
         for target, tiers in candidate["targets"].items():
