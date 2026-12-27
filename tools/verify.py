@@ -70,6 +70,7 @@ def check_universal():
                 for path in git(ROOT, "ls-tree", "-r", "--name-only", "HEAD", "--", "contract").splitlines()}
     require(lock.get("files") == expected, "contract lock differs from committed files")
     bundles.verify_home(root, commit, prefix="reference/mac/home/")
+    bundles.verify_game_bundle(root, commit)
     print("Verified Universal", commit, "contract from", lock["revision"])
 
 

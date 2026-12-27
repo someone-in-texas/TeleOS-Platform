@@ -35,20 +35,32 @@ def home_files(pin):
     return files
 
 
-def verify_home(repo, revision, *, prefix=""):
-    """Compare committed regular files, including the complete Universal export."""
-    files = home_files(read_json(HOME))
+def verify_export(repo, revision, prefix, files, label):
+    """Compare only committed regular files, including any unexpected additions."""
     expected = {prefix + name: value for name, value in files.items()}
     paths = [prefix] if prefix else sorted(expected)
     lines = git(repo, "ls-tree", "-r", revision, "--", *paths).splitlines()
-    require(len(lines) == len(expected), "incomplete or extended Home export")
+    require(len(lines) == len(expected), f"incomplete or extended {label} export")
     for line in lines:
         mode, path = line.split("\t", 1)
-        require(mode.startswith("100644 blob ") and path in expected, "unexpected Home file")
+        require(mode.startswith("100644 blob ") and path in expected, f"unexpected {label} file")
         data = blob(repo, path, revision)
-        require(digest(data) == expected[path], "Home digest differs for " + path)
+        require(digest(data) == expected[path], f"{label} digest differs for " + path)
         check_content(data)
-    print("Verified", len(expected), "Home files against the Mac presentation contract.")
+    print("Verified", len(expected), label, "files against the pinned Mac selection.")
+
+
+def verify_home(repo, revision, *, prefix=""):
+    verify_export(repo, revision, prefix, home_files(read_json(HOME)), "Home")
+
+
+def verify_game_bundle(repo, revision):
+    """Compare the frozen inputs before Universal applies its versioned save adapter."""
+    profile = bundle.profile("official")
+    files = {item["source"] + "/" + name: value for item in profile["resources"]
+             for name, value in item["files"].items()}
+    files.update({item["source"]: item["sha256"] for item in profile["notices"]})
+    verify_export(repo, revision, "reference/mac/bundle/", files, "game bundle")
 
 
 def production(repo):

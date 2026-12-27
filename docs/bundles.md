@@ -26,6 +26,12 @@ python3 teleos.py bundle stage
 
 Platform reads only the pinned public commit into a temporary export. [Production selection](../tools/bundles.py) checks the build script digest and compares the exact path set to the [reviewed profile](../contract/profiles/official.json). The set is 52 Comet Run 4.0.1 files, the Switch Pro and Wireless HORIPAD XML profiles, and 14 Gallery files including its own NOTICE. The other four catalog games are listings. Orbit Arcade is Checks-only, Examples are optional and neither ships. Mac host resources (Info.plist, Bridge.js, PNGs, icon and audio), generated checkout links and private libraries are outside the configurable set. Universal owns its runtime independently.
 
+## Default game selection
+
+The normal Universal build uses the official selection offline. Its `reference/mac/bundle/` contains exactly the 70 approved Mac inputs, including the two legal files. After validating those originals, the application build applies the reviewed [Comet Run save changes](gallery-saves.md) and checks the resulting game digest. Never substitute that changed package for the historical reference. Compare the final host cartridges before a release. Other Gallery titles remain individual downloads.
+
+For console development, offer the [Signal Bench check](agent-console-development.md#try-signal-bench) in a separate development copy. The test cartridge and Test Pad stay out of the normal player selection. Launching a different build does not authorize any install, migration or deletion.
+
 ## Default Home appearance
 
 The [Home selection](../contract/home.json) defines the official presentation for both editions. Standard Universal builds use the same Twilight sky, controller mark, Night Window loop and six menu sounds as the pinned Mac build. Universal carries the reviewed files in `reference/mac/home/` with the matching license and media notice. A clean checkout can build this view offline. Players keep their sound, motion and contrast preferences.

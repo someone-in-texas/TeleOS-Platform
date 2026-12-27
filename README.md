@@ -31,7 +31,7 @@ See [what’s changed](CHANGELOG.md) and review the [current compatibility check
 
 ## Working on TeleOS core
 
-Read [the contributor guide](AGENTS.md) first. TeleOS for Mac defines the reference behavior. The [pin](reference/pin.json) identifies the reviewed public source and release. Connect other checkouts only for the work that needs them using the [workspace guide](docs/workspace.md).
+Start with [helping develop TeleOS](docs/agent-console-development.md) and the [working agreement](AGENTS.md). TeleOS for Mac defines the reference behavior. The [pin](reference/pin.json) identifies the reviewed public source and release. Connect other checkouts only for the work that needs them using the [workspace guide](docs/workspace.md).
 
 Use Git and Python 3.9+ with the standard library. Run commands at the repository root. On Windows substitute `py -3` for `python3`.
 

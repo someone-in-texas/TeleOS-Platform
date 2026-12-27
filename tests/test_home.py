@@ -43,3 +43,19 @@ class HomeTests(unittest.TestCase):
             original["Resources/Twilight.png"] = b"changed"
             with self.assertRaisesRegex(Problem, "Twilight"):
                 bundles.verify_home("universal", "build", prefix=prefix)
+
+    def test_standalone_game_selection_is_exact_and_versioned_separately(self):
+        with patch.object(bundles, "verify_export") as compare:
+            bundles.verify_game_bundle("universal", "build")
+        (repo, revision, prefix, files, label), _ = compare.call_args
+        self.assertEqual((repo, revision, prefix), ("universal", "build", "reference/mac/bundle/"))
+        self.assertEqual(len(files), 70)
+        self.assertEqual(sum(name.startswith("Cartridges/CometRun/") for name in files), 52)
+        self.assertEqual(sum(name.startswith("Controllers/") for name in files), 2)
+        self.assertEqual(sum(name.startswith("Shops/Game Gallery/") for name in files), 14)
+        for path in ("LICENSE", "NOTICE", "Shops/Game Gallery/NOTICE"):
+            self.assertIn(path, files)
+        self.assertEqual(files["NOTICE"], read_json(bundles.HOME)["files"]["NOTICE"])
+        with patch.object(bundles, "git", return_value=""):
+            with self.assertRaisesRegex(Problem, label):
+                bundles.verify_game_bundle("universal", "build")
