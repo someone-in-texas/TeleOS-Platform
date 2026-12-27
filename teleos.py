@@ -40,6 +40,8 @@ def main():
     site = commands.add_parser("site", help="advisory comparison with published releases")
     site.add_argument("--live", action="store_true", help="also read public teleos.games Markdown over HTTPS")
     site.add_argument("--config", help="optional workspace file for the local comparison")
+    site.add_argument("--public-source", action="append", choices=("mac", "universal", "platform"), default=[],
+                      help="include a public repository without assuming a release (repeat per project)")
     site.add_argument("--follow-up", metavar="UTC", help="planned reconciliation in YYYY-MM-DDThh:mm:ssZ")
     staging = commands.add_parser("bundle", help="validate, inspect or stage reviewed resources")
     bundle.options(staging, "official")
@@ -52,7 +54,7 @@ def main():
     if args.command == "site":
         try:
             from tools import advisory
-            advisory.report(args.live, args.follow_up, args.config)
+            advisory.report(args.live, args.follow_up, args.config, args.public_source)
         except Exception:
             print("Site advice unavailable. Check separately.")
         return 0

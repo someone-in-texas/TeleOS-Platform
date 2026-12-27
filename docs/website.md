@@ -2,13 +2,22 @@
 
 ```sh
 python3 teleos.py site
+python3 teleos.py site --public-source universal --public-source platform
 python3 teleos.py site --live
 python3 teleos.py site --follow-up 2026-12-23T21:00:00Z
 ```
 
 Use the first command with an optional Website entry in the [workspace file](workspace.md). Supply `--config FILE` to inspect another layout. Local mode checks root and origin, then reads selected committed text at the reported Website HEAD. It ignores dirty edits and never imports site modules, executes scripts, installs packages, builds the site or writes to it. A deliberately configured fork reports that fork's committed text. Omitting the checkout works offline.
 
-The comparison uses the **published** Mac version, build and tag in the [coordination record](../release/coordination.json). It checks the catalog, README, installation and terminal pages, agent instructions, prompt expansion, guide version, footer, release history and discovery metadata. It looks for the Mac README's current installation wording. A future release needs a deliberate update of the expectations and tests. Keep current Mac routing working. Historical links are valid. Absence of a direct link to today's tag is a review suggestion. Windows and Linux coverage is a future launch item while Universal has no recorded public release.
+The [coordination record](../release/coordination.json) supplies actual published versions, builds and tags. Source visibility is a separate, explicit input to this offline comparison. Use `--public-source` once per public project without a release, or to rehearse that scenario. The options do not query GitHub, change visibility or imply approval. Use `mac`, `universal` and `platform`. A recorded stable release takes precedence for that edition.
+
+| Expected state | What to check |
+| --- | --- |
+| Private | Keep public install links and edition claims on hold. An unpublished edition defaults to private unless explicitly selected. |
+| Public source preview | Link the selected source and guide. Name the preview and its limits. Avoid advertising an installer or published tag. |
+| Published stable | Match each edition's own version, release history and complete tag. Keep historical links. |
+
+Platform is a source repository for contributors. Make clear that players and game authors only need one console. Once both editions are public, use the shared agent prompt for all operating systems and verify Mac, Windows and Linux routing plus both Universal architectures. Compare the catalog, installation and terminal pages, agent instructions, prompt expansion, guide version, footer and discovery metadata. A guide series such as 3.0 can describe upcoming work while the published version is still 2.1.0. Review that difference before updating the site.
 
 `--live` adds five bounded read-only HTTPS requests to teleos.games for the guide index, agents, installation, terminal and open-source Markdown. No credentials, script execution or redirects. The checker uses narrow text patterns. It cannot prove the generated site's correctness. A template change, a missing page or malformed content may require manual review. Check the reported version against the actual public release before changing a newer site.
 

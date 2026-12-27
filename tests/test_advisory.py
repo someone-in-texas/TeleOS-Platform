@@ -19,6 +19,75 @@ class SiteTests(unittest.TestCase):
     def setUp(self):
         self.released = read_json(release.DEFAULT)["published"]
 
+    def test_source_visibility_is_explicit_and_independent_of_releases(self):
+        for edition, url, title in (("mac", site.MAC, "TeleOS for Mac"),
+                                    ("universal", site.UNIVERSAL, "TeleOS Universal")):
+            docs = {"content/install.md": f"{title} source preview for x64 and ARM64. [source]({url})"}
+            prefix = "Mac" if edition == "mac" else "Universal"
+            checks = {row[0]: row for row in site.analyze(docs, {})}
+            self.assertEqual(checks[prefix + " visibility"][1:3], ("private", "linked"))
+            checks = {row[0]: row for row in site.analyze(docs, {}, public_sources=[edition])}
+            self.assertEqual(checks[prefix + " visibility"][1], "public source preview")
+            self.assertEqual(checks[prefix + " preview label"][-1], "current")
+            self.assertEqual(checks[prefix + " release claims"][-1], "current")
+            self.assertNotIn("Direct release link", str(checks))
+            docs["content/open-source.md"] = f"{url}/releases/latest"
+            checks = {row[0]: row for row in site.analyze(docs, {}, public_sources=[edition])}
+            self.assertIn("remove installer", checks[prefix + " release claims"][-1])
+            self.assertEqual(site.states({edition: {}}, [edition])[edition], "published stable")
+        self.assertEqual(site.states({}, ["platform"])["platform"], "public source")
+        with self.assertRaises(ValueError):
+            site.states({}, ["typo"])
+
+    def test_two_public_sources_have_one_exact_prompt_and_no_implied_tag(self):
+        guide = "/blob/main/docs/agent-install-instructions.md"
+        catalog = (f"export const repo = '{site.MAC}'\nexport const universal = '{site.UNIVERSAL}'\n"
+                   f"export const installPrompt = '{site.SHARED}'\nexport const guideVersion = '3.0'")
+        docs = {"src/catalog.mjs": catalog,
+                "content/install.md": f"TeleOS Universal source preview · Windows and Linux · x64 and ARM64 {site.UNIVERSAL}",
+                "content/open-source.md": f"Choose one console. [Shared contracts]({site.PLATFORM})"}
+        for path in ("content/agents.md", "src/discovery.mjs", "scripts/build.mjs"):
+            docs[path] = "Windows and Linux " + site.UNIVERSAL + guide + "\n" + site.MAC + guide
+        def result():
+            return {row[0]: row for row in site.analyze(docs, self.released, False, ["universal", "platform"])}
+        checks = result()
+        for key in ["Catalog installation prompt", "Universal CPUs", "Universal installation references",
+                    "Windows", "Linux", "Platform role"]:
+            self.assertEqual(checks[key][-1], "current", key)
+        self.assertNotIn("Universal Direct release link", checks)
+        self.assertIn("guide series only", checks["Guide series"][-1])
+        docs["src/catalog.mjs"] = catalog.replace("saves.", "saves. Edited")
+        docs["content/agents.md"] += "-copy"
+        docs["scripts/build.mjs"] = site.UNIVERSAL + guide + "-backup"
+        self.assertNotEqual(result()["Catalog installation prompt"][-1], "current")
+        self.assertNotEqual(result()["Universal installation references"][-1], "current")
+
+    def test_stable_versions_and_complete_tags_are_edition_specific(self):
+        self.released["universal"] = {"version": "3.0.1", "tag": "v3.0.1-build.80"}
+        docs = {path: site.SHARED + "\n" + site.AGENT + "\n" + site.UNIVERSAL + "/blob/main/docs/agent-install-instructions.md"
+                for path in site.LIVE}
+        docs[site.LIVE[-1]] += (f"\nTeleOS Universal 3.0.1. [history]({site.UNIVERSAL}/releases)"
+                                f" [release]({site.UNIVERSAL}/releases/tag/v3.0.1-build.80)")
+        checks = {row[0]: row for row in site.analyze(docs, self.released, True)}
+        self.assertEqual(checks["Universal Direct release link"][-1], "current")
+        self.assertEqual(checks["Universal version"][-1], "current")
+        self.assertEqual(checks["Universal visibility"][1], "published stable")
+        self.assertNotEqual(checks["Direct release link"][-1], "current")
+        self.assertNotIn("Universal preview label", checks)
+        docs[site.LIVE[-1]] = docs[site.LIVE[-1]].replace("build.80", "build.801").replace("3.0.1.", "3.0.1-rc.1")
+        newer = {row[0]: row for row in site.analyze(docs, self.released, True)}
+        self.assertNotEqual(newer["Universal Direct release link"][-1], "current")
+        self.assertNotEqual(newer["Universal version"][-1], "current")
+
+    def test_offline_source_preview_keeps_missing_links_advisory(self):
+        with patch.object(site, "online", side_effect=AssertionError), patch.object(site, "committed", return_value={}), \
+                redirect_stdout(StringIO()) as out:
+            site.inspect("local", None, "universal")
+        self.assertIn("mac · published stable", out.getvalue())
+        self.assertIn("universal · public source preview", out.getvalue())
+        self.assertIn("platform · private", out.getvalue())
+        self.assertIn("No observations", out.getvalue())
+
     def test_missing_stale_newer_and_malformed_fields(self):
         for value, action in [("", "review"), ("1.9.9", "stale"), ("2.10.1", "newer"),
                               ("2.1.0", "current"), ("bad", "review")]:
