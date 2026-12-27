@@ -145,7 +145,16 @@ def analyze(docs, released, live=False, public_sources=()):
 
     prompt_action = "compare the common prompt and edition routing" if shared else "compare to the Mac README"
     if live:
-        check_version("Published guide index", match(r"guides cover TeleOS " + GUIDE, page("/llms.txt")))
+        index = page("/llms.txt")
+        if "guides cover TeleOS" in index or not shared:
+            check_version("Published guide index", match(r"guides cover TeleOS " + GUIDE, index))
+        else:
+            # The shared index routes readers to both editions. Verify the build on the release page.
+            routes = ("agents.md", "install/index.md", "docs/compatibility/index.md", "open-source/index.md")
+            present("Published guide index", "edition and version links",
+                    all(f"](https://teleos.games/{route})" in index for route in routes)
+                    and all(links_agent(index, url) for url in (MAC, UNIVERSAL)),
+                    "review the edition guides, compatibility and release links")
         for path in LIVE[1:]:
             check_version(path, match(r"TeleOS " + GUIDE, page(path)))
         if status["mac"] != "private":
@@ -154,6 +163,11 @@ def analyze(docs, released, live=False, public_sources=()):
             present("Agent installation references", "Mac guide", all(links_agent(page(p), MAC) for p in LIVE[:2]),
                     "review agent Markdown and the guide index")
         notes = page("/open-source/index.md")
+        if shared and mac.get("tag") and mac.get("build"):
+            release_link = f"{MAC}/releases/tag/{mac['tag']}"
+            display = f"TeleOS for Mac {version}, build {mac['build']}"
+            present("Published Mac build", display, f"[{display}]({release_link})" in notes,
+                    "check that the displayed Mac version and build link to their own tag")
         metadata = page("/agents.md")
         references = [page(p) for p in LIVE[:2]]
         install = page("/install/index.md")
@@ -230,10 +244,10 @@ def analyze(docs, released, live=False, public_sources=()):
         if state == "public source preview":
             # Scope the preview label to the named edition on the same line.
             title = "TeleOS for Mac" if key == "mac" else "TeleOS Universal"
-            wording = any(title in line and "source preview" in line.lower()
+            wording = any(title in line and re.search(r"\b(?:source|development) preview\b", line, re.I)
                           for line in (install + "\n" + notes).splitlines())
-            present(label + " preview label", "source preview", wording,
-                    "label the source preview and explain its limits")
+            present(label + " preview label", "preview identified", wording,
+                    "label the development preview and explain its limits")
             present(label + " release claims", "no advertised release",
                     url + "/releases/" not in visible,
                     "remove installer and release links until a stable tag is published")
@@ -264,7 +278,7 @@ def analyze(docs, released, live=False, public_sources=()):
         if "universal" in released:
             present(os_name, "published guidance", found, "review the released Universal guide and architectures")
         elif status["universal"] == "public source preview":
-            present(os_name, "source preview guidance", found, "show the source preview for this OS")
+            present(os_name, "preview guidance", found, "show the preview for this OS")
         else:
             checks.append((os_name, "private", "mentioned" if found else "absent",
                            "future launch only — wait for public source or stable release"))

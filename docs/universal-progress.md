@@ -2,13 +2,13 @@
 
 [Compatibility dashboard](../parity/README.md) · [Reproduce the checks](#reproduce) · [Test a native desktop](#check-the-desktop-on-a-native-machine) · [Evidence limits](#evidence-limits)
 
-**Development status.** See the [current candidate evidence](../parity/README.md#candidate-evidence) for exact revisions, software coverage and remaining hardware checks. Use [the release rules](../release/evidence.md) for source preview, stable and exhaustive parity. The following historical reports combine observations across builds. Run `python3 teleos.py parity --id BUILD-01` for the packaging criteria, method and previous test revisions.
+**Development status.** See the [current candidate evidence](../parity/README.md#candidate-evidence) for exact revisions, software coverage and remaining hardware checks. Use [the release rules](../release/evidence.md) for the development preview, stable and exhaustive parity. The following historical reports combine observations across builds. Run `python3 teleos.py parity --id BUILD-01` for the packaging criteria, method and previous test revisions.
 
 ## Preview status
 
-**[Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal/blob/ef11d04809b905094185a542674f2dfffe1031a0/README.md#how-to-install)** · 0.0.0 build 91 · 27 December 2026
+**[Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal/blob/733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04/README.md#how-to-install)** · 0.0.0 build 91 · 27 December 2026
 
-The [full verification run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/52181024299) tested the documented player setup, Comet Run, [Settings](settings.md), [saves](save-checks.md) and recovery from interrupted updates. Four hosts exchanged synthetic saves across all 16 origin and destination pairs. Each desktop also checked a clean source checkout and the notices included with it.
+The [full verification run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/52184439204) tested the documented player setup, Comet Run, [Settings](settings.md), [saves](save-checks.md) and recovery from interrupted updates. Four hosts exchanged synthetic saves across all 16 origin and destination pairs. Each desktop also checked a clean source checkout and the notices included with it.
 
 | Virtual desktop | Tier 1 | Tier 2 |
 | --- | --- | --- |
@@ -19,7 +19,9 @@ The [full verification run](https://github.com/someone-in-texas/TeleOS-Universal
 
 All four still need visual comparisons across window sizes, a native menu comparison and a complete keyboard walkthrough. The Linux virtual displays lacked WebGL for the shader test. Ubuntu 24.04 ran the transfer checks only. If the desktop fails to start there, keep the system sandbox enabled. Windows Server cannot establish Windows 11 desktop behavior.
 
-The [review](../release/review.json) covers this development preview only. Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/ef11d04809b905094185a542674f2dfffe1031a0/docs/targets.md#preview-status). The official Mac edition has its own installation guide and release process.
+The [review](../release/review.json) covers this development preview only. Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04/docs/testing.md).
+
+[TeleOS 3.0.0 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) is the official Mac release. The [coordination record](../release/coordination.json) identifies build 21. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
 
 ## Earlier checkpoints
 

@@ -84,6 +84,9 @@ class CoordinationTests(unittest.TestCase):
                 release.assess(self.record)
 
     def test_review_and_complete_native_evidence_at_each_exact_revision(self):
+        # Reproduce the pre-3.0 native gate with its matching frozen Mac reference.
+        self.record = read_json(ROOT / "tests/fixtures/coordination-v21.json")
+        self.host = self.record["implementations"]["universal"]
         with TemporaryDirectory(dir=scratch()) as folder:
             directory = Path(folder)
             inventory = read_json(parity.INVENTORY)

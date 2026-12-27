@@ -17,7 +17,20 @@ from tools.core import ROOT, read_json, scratch
 
 class SiteTests(unittest.TestCase):
     def setUp(self):
-        self.released = read_json(release.DEFAULT)["published"]
+        # The version comparisons below exercise a published 2.1 baseline.
+        self.released = read_json(ROOT / "tests/fixtures/coordination-v21.json")["published"]
+
+    def test_published_mac_with_a_development_preview(self):
+        published = read_json(release.DEFAULT)["published"]
+        mac = published["mac"]
+        docs = {"content/install.md": f"TeleOS Universal **development preview** {site.UNIVERSAL}",
+                "content/open-source.md": f"[Current Mac]({site.MAC}/releases/tag/{mac['tag']})"}
+        def observations():
+            return {row[0]: row for row in site.analyze(docs, {"mac": mac}, public_sources=["universal"])}
+        self.assertEqual(observations()["Direct release link"][-1], "current")
+        self.assertEqual(observations()["Universal preview label"][-1], "current")
+        docs["content/install.md"] = f"TeleOS Universal {site.UNIVERSAL}\nUnrelated development preview"
+        self.assertNotEqual(observations()["Universal preview label"][-1], "current")
 
     def test_source_visibility_is_explicit_and_independent_of_releases(self):
         for edition, url, title in (("mac", site.MAC, "TeleOS for Mac"),
@@ -133,6 +146,29 @@ class SiteTests(unittest.TestCase):
             self.assertNotEqual(checks(text)["README Mac build"][-1], "current", text)
         docs["src/catalog.mjs"] = "export const macBuild = 20 + 1"
         self.assertNotEqual(checks("2.1.0, build 20.")["Catalog Mac build"][-1], "current")
+
+    def test_shared_guide_index_and_exact_build_link(self):
+        routes = ("agents.md", "install/index.md", "docs/compatibility/index.md", "open-source/index.md")
+        index = "\n".join(f"[page](https://teleos.games/{route})" for route in routes)
+        for url in (site.MAC, site.UNIVERSAL):
+            index += f"\n[guide]({url}/blob/main/docs/agent-install-instructions.md)"
+        current = f"[TeleOS for Mac 2.1.0, build 20]({site.MAC}/releases/tag/v2.1.0)"
+        docs = {"/llms.txt": index, "/open-source/index.md": current}
+
+        def result(label):
+            rows = site.analyze(docs, self.released, live=True, public_sources=["universal"])
+            return {row[0]: row[-1] for row in rows}[label]
+
+        self.assertEqual(result("Published guide index"), "current")
+        self.assertEqual(result("Published Mac build"), "current")
+        for bad in (*routes, site.MAC, site.UNIVERSAL):
+            docs["/llms.txt"] = index.replace(bad, bad + "-extra")
+            self.assertNotEqual(result("Published guide index"), "current", bad)
+        docs["/llms.txt"] = "These guides cover TeleOS 2.0.0.\n" + index
+        self.assertIn("stale", result("Published guide index"))
+        for change in ("build 20", "v2.1.0", "2.1.0,"):
+            docs["/open-source/index.md"] = current.replace(change, change + "1")
+            self.assertNotEqual(result("Published Mac build"), "current", change)
 
     def test_live_missing_agent_and_older_link(self):
         docs = {path: "These guides cover TeleOS 2.1.0.\n" + site.PROMPT for path in site.LIVE}

@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+  "product": {
+    "version": "2.1.0",
+    "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1},
+    "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation"]
+  },
+  "published": {
+    "mac": {
+      "version": "2.1.0", "build": 20,
+      "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+      "tag": "v2.1.0", "published": "2026-12-22T22:04:58Z"
+    }
+  },
+  "implementations": {
+    "mac": {
+      "version": "2.1.0", "build": 20,
+      "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+      "state": "published",
+      "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1},
+      "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation"],
+      "targets": {"mac": {"support": "official", "evidence": "source"}}
+    },
+    "universal": {
+      "version": "0.0.0", "build": 75,
+      "revision": "9d1248f4fd74bfecfac1ef7e471ee44ed2d4095c",
+      "state": "development",
+      "contracts": {"bundle": 1}, "capabilities": [],
+      "targets": {
+        "windows-x64": {"support": "primary", "evidence": "payload"},
+        "windows-arm64": {"support": "primary", "evidence": "payload"},
+        "linux-x64": {"support": "primary", "evidence": "emulated"},
+        "linux-arm64": {"support": "primary", "evidence": "virtualized"},
+        "macos-x64": {"support": "development", "evidence": "payload"},
+        "macos-arm64": {"support": "development", "evidence": "probe"}
+      }
+    }
+  },
+  "review": "pending"
+}

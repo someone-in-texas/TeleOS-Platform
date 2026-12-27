@@ -2,31 +2,32 @@
   "format": 1,
   "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
   "product": {
-    "version": "2.1.0",
-    "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1},
-    "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation"]
+    "version": "3.0.0",
+    "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
+    "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"]
   },
   "published": {
     "mac": {
-      "version": "2.1.0", "build": 20,
-      "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
-      "tag": "v2.1.0", "published": "2026-12-22T22:04:58Z"
+      "version": "3.0.0", "build": 21,
+      "revision": "a975714d529d7f6a1937ba1f6787cdfbc6b80f5f",
+      "tag": "v3.0.0", "published": "2026-12-27T23:03:05Z"
     }
   },
   "implementations": {
     "mac": {
-      "version": "2.1.0", "build": 20,
-      "revision": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
+      "version": "3.0.0", "build": 21,
+      "revision": "a975714d529d7f6a1937ba1f6787cdfbc6b80f5f",
       "state": "published",
-      "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1},
-      "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation"],
-      "targets": {"mac": {"support": "official", "evidence": "source"}}
+      "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
+      "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
+      "targets": {"mac": {"support": "official", "evidence": "probe"}}
     },
     "universal": {
       "version": "0.0.0", "build": 91,
-      "revision": "ef11d04809b905094185a542674f2dfffe1031a0",
+      "revision": "733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04",
       "state": "development",
-      "contracts": {"bundle": 1}, "capabilities": [],
+      "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1, "bundle": 1},
+      "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
       "targets": {
         "windows-x64": {"support": "primary", "evidence": "virtualized"},
         "windows-arm64": {"support": "primary", "evidence": "virtualized"},

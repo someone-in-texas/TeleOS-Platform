@@ -1,6 +1,6 @@
 # Release coordination
 
-[The example record](coordination.json) is a reviewed point in development, governed by [schema 1](model.schema.json). It has no download endpoints or updater integration. Nothing here installs, promotes, tags, deploys or changes another repository. Use these commands in Platform.
+[The coordination record](coordination.json) is a reviewed point in development, governed by [schema 1](model.schema.json). It has no download endpoints or updater integration. Nothing here installs, promotes, tags, deploys or changes another repository. Use these commands in Platform.
 
 ```sh
 python3 teleos.py release
@@ -10,7 +10,7 @@ python3 teleos.py release --stable
 python3 teleos.py release --coordinated
 ```
 
-The first two validate and report. The other commands are separate [release decisions](evidence.md). Choose a source preview, a stable candidate or exhaustive native parity. They fail until the applicable evidence and reviews are complete. Use `--review PATH` to assess a separate evidence index. Each index is bound to its policy and exact product commits. No console build requires a release decision. Website status is independent. Inspect the site separately with `python3 teleos.py site`.
+The first two validate and report. Mac 3.0 and the Universal development preview have separate distribution decisions. The historical 2.1 reference stays fixed until a new comparison is approved. The other commands are separate [release decisions](evidence.md). Choose a development preview, a stable candidate or exhaustive native parity. They fail until the applicable evidence and reviews are complete. Use `--review PATH` to assess a separate evidence index. Each index is bound to its policy and exact product commits. No console build requires a release decision. Website status is independent. Inspect the site separately with `python3 teleos.py site`.
 
 - **Baseline** is the full [frozen public Mac revision](../reference/pin.json). **Product** names the common version, game-facing contract versions and intended capabilities. Align observable behavior across operating systems. Keep build tools such as bundle schema 1 separate from game APIs.
 - **Published** records actual public tags, build numbers, revisions and UTC publication times. Mac currently has the only release. Confirm release provenance against GitHub and the tagged source before editing. Keep a published tag immutable. Never list a planned release here. Check the site against published versions, even when development is far ahead.
