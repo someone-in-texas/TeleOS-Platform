@@ -1,6 +1,8 @@
 # TeleOS Platform changes
 
-## In development
+## Universal development preview · 27 December 2026
+
+- **Build 91** passed every critical software check on Windows and Linux virtual machines for x64 and ARM64. See the [test results and hardware limitations](docs/universal-progress.md#preview-status).
 
 - **Home** uses a [shared selection of artwork and sound](docs/bundles.md#default-home-appearance). The integration check compares both editions to the reviewed Mac files, including their notices.
 - **Universal Saves v1** documents portable files, optional game data, recovery and compatibility with older games. [Start with the save contract](docs/SAVE-SPEC.md).

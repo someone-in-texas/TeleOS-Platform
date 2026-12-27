@@ -23,14 +23,14 @@
       "targets": {"mac": {"support": "official", "evidence": "source"}}
     },
     "universal": {
-      "version": "0.0.0", "build": 75,
-      "revision": "9d1248f4fd74bfecfac1ef7e471ee44ed2d4095c",
+      "version": "0.0.0", "build": 91,
+      "revision": "ef11d04809b905094185a542674f2dfffe1031a0",
       "state": "development",
       "contracts": {"bundle": 1}, "capabilities": [],
       "targets": {
-        "windows-x64": {"support": "primary", "evidence": "payload"},
-        "windows-arm64": {"support": "primary", "evidence": "payload"},
-        "linux-x64": {"support": "primary", "evidence": "emulated"},
+        "windows-x64": {"support": "primary", "evidence": "virtualized"},
+        "windows-arm64": {"support": "primary", "evidence": "virtualized"},
+        "linux-x64": {"support": "primary", "evidence": "virtualized"},
         "linux-arm64": {"support": "primary", "evidence": "virtualized"},
         "macos-x64": {"support": "development", "evidence": "payload"},
         "macos-arm64": {"support": "development", "evidence": "probe"}

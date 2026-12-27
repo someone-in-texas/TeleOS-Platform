@@ -6,13 +6,28 @@
 
 ## Preview status
 
-This section records the earlier development preview. It does not claim a public release. For 3.0 also read [the save checks](save-checks.md) and [Settings changes](settings.md).
+**[Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal/blob/ef11d04809b905094185a542674f2dfffe1031a0/README.md#how-to-install)** · 0.0.0 build 91 · 27 December 2026
+
+The [full verification run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/52181024299) tested the documented player setup, Comet Run, [Settings](settings.md), [saves](save-checks.md) and recovery from interrupted updates. Four hosts exchanged synthetic saves across all 16 origin and destination pairs. Each desktop also checked a clean source checkout and the notices included with it.
+
+| Virtual desktop | Tier 1 | Tier 2 |
+| --- | --- | --- |
+| Windows Server 2025 x64 | 119/119 | 24/27 |
+| Windows 11 ARM64 | 119/119 | 24/27 |
+| Ubuntu 22.04 x64 on X11 | 118/118 | 23/27 |
+| Ubuntu 22.04 ARM64 on X11 | 118/118 | 23/27 |
+
+All four still need visual comparisons across window sizes, a native menu comparison and a complete keyboard walkthrough. The Linux virtual displays lacked WebGL for the shader test. Ubuntu 24.04 ran the transfer checks only. If the desktop fails to start there, keep the system sandbox enabled. Windows Server cannot establish Windows 11 desktop behavior.
+
+The [review](../release/review.json) covers this development preview only. Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/ef11d04809b905094185a542674f2dfffe1031a0/docs/targets.md#preview-status). The official Mac edition has its own installation guide and release process.
+
+## Earlier checkpoints
 
 The [Universal source preview](https://github.com/someone-in-texas/TeleOS-Universal/blob/42bdfd8a0a76e8fd4fe48bf947888cfde21b6fc3/README.md#how-to-install) includes changes since Build 75. Closing a panel restores focus to the relevant control. A key press, click or scroll cancels a pending controller install confirmation. Moving the pointer alone keeps it open. Play Stats avoids announcing the same totals twice after a date change.
 
 On Apple Silicon, the [Home comparisons](https://github.com/someone-in-texas/TeleOS-Universal/blob/42bdfd8a0a76e8fd4fe48bf947888cfde21b6fc3/docs/resources.md#compare-home-input-priority) at `42bdfd8` matched the pinned Mac logic on 6,776 navigation paths, 228 single presses and 2,800 input priority decisions. The comparisons use synthetic input. They cannot establish how a physical controller or a screen reader behaves.
 
-The [coordination record](../release/coordination.json) stays at Build 75, the latest revision with reports from Apple Silicon and both Linux environments. Later diagnostics include a [combined Linux x64 timeout](linux-x64.md#combined-controller-and-shop-check) and [incomplete Windows ARM64 checks](windows-checks.md#arm64-input-sessions-and-console-checks). The next step for each primary target is a [native desktop report](#check-the-desktop-on-a-native-machine).
+Build 75 had reports from Apple silicon and both Linux environments. Later diagnostics included a [combined Linux x64 timeout](linux-x64.md#combined-controller-and-shop-check) and [incomplete Windows ARM64 checks](windows-checks.md#arm64-input-sessions-and-console-checks). The next step for each primary target is a [native desktop report](#check-the-desktop-on-a-native-machine).
 
 ## Latest development reports
 
