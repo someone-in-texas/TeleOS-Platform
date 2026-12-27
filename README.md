@@ -1,19 +1,35 @@
 # TeleOS Platform
 
-**Development tools for contributors working on the TeleOS console itself.** Platform tracks how the Mac and Universal editions handle the same games, controllers and shops.
+[TeleOS website](https://teleos.games/) · [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) · [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal)
+
+TeleOS turns a computer into a living-room game console. **Platform** is where contributors define what a game can expect on every edition, from the first button press to loading a save on another computer.
 
 ## Want to play or make a game?
 
-Start with [TeleOS](https://teleos.games/) or go straight to your edition.
+Choose the edition for the computer you’ll play on. Each one includes a guide for making your first game.
 
-- **On macOS**, [TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac#how-to-install) is the official, recommended edition. Its [first game guide](https://github.com/someone-in-texas/TeleOS-for-Mac#make-your-first-game) starts from the same checkout.
-- **On Windows or Linux**, [TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal#how-to-install) is a **development preview**. You can try it from source with the included Signal Bench game. Both x64 and ARM64 still need testing on physical PCs.
+| Your computer | Play | Create |
+| --- | --- | --- |
+| Mac | [Install TeleOS for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac#how-to-install) | [Make your first game](https://github.com/someone-in-texas/TeleOS-for-Mac#make-your-first-game) |
+| Windows or Linux PC | [Try TeleOS Universal](https://github.com/someone-in-texas/TeleOS-Universal#how-to-install) | [Make a game with Universal](https://github.com/someone-in-texas/TeleOS-Universal#make-your-first-game) |
 
-Players, game creators and agents helping them can skip this repository. Use the chosen edition and, for game development, the game's own folder. You don't need a second console checkout or copies of Platform, the website or the Game Gallery.
+**TeleOS for Mac** is the recommended Mac edition. **Universal** is a development preview for x64 and ARM64 PCs. Its source requires access while the repository is private.
+
+One console checkout is enough. Players and game creators can skip Platform, the website, the Game Gallery repository and the other edition. Visit [teleos.games](https://teleos.games/) for guides or [browse the games](https://teleos.games/game-gallery/).
+
+## Customizing TeleOS or contributing?
+
+| I want to… | Start here |
+| --- | --- |
+| Change a menu, add an OS feature or fix a controller | The relevant [Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) or [Universal](https://github.com/someone-in-texas/TeleOS-Universal) source and its contributor instructions |
+| Change how both editions handle a game or save | [Shared contracts](contract/), [Universal Saves](docs/SAVE-SPEC.md) and [Settings](docs/settings.md) |
+| Build a custom selection of games or profiles | [Bundle guide](docs/bundles.md) |
+| Reproduce a compatibility problem | [Dashboard](parity/README.md), [test evidence](docs/parity.md) and [preview status](docs/universal-progress.md#preview-status) |
+| Improve the website or player guides | [TeleOS Website](https://github.com/someone-in-texas/TeleOS-Website) and the [site comparison guide](docs/website.md) |
 
 ## Working on TeleOS core
 
-Start with the [compatibility dashboard](parity/README.md) to find a behavior or the [workspace guide](docs/workspace.md) to connect a checkout. The [preview status](docs/universal-progress.md#preview-status) separates recent changes from results on specific machines. TeleOS for Mac defines the current behavior. The [pin](reference/pin.json) records the reviewed public revision and its release separately.
+Read [the contributor guide](AGENTS.md) first. TeleOS for Mac defines the reference behavior. The [pin](reference/pin.json) identifies the reviewed public source and release. Connect other checkouts only for the work that needs them using the [workspace guide](docs/workspace.md).
 
 Use Git and Python 3.9+ with the standard library. Run commands at the repository root. On Windows substitute `py -3` for `python3`.
 
