@@ -6,7 +6,15 @@ Run `python3 teleos.py parity` to see the pin and per-target status totals. Use 
 
 Stable IDs identify observable outcomes. Each item names its evidence, Mac test or manual check reference, proposed test method, acceptance criterion and target states. Each group names the remaining obstacle to verification. Identical means the observable contract must match. Equivalent allows a native OS interaction with the same result. Hardware needs capability checks and device evidence, including absence and fallback. Decision requires a reviewed platform behavior such as installer or shortcut routing. Keep IDs stable and add new ones for new scope.
 
+## Candidate evidence
+
+Use the [release decision guide](../release/evidence.md) for the three modes, changed-file mapping, candidate review and volunteer reports. The [versioned policy](../contract/readiness/v1/policy.json) adds separate software and physical tests, Settings P01–P04 and saves S01–S18. The [dashboard](../parity/README.md) computes current coverage independently of historical results. A classified virtualized observation can satisfy tested software behavior for preview and stable. Exhaustive native parity remains available separately.
+
+**Visual default.** Match TeleOS for Mac on first launch, including the Home background, logo, game artwork, spacing, focus and motion. Use approved shared assets and the same unmodified games. Compare at matched logical sizes and display scales. Document necessary OS adaptations and any unavailable resources. A diagnostic theme is a test input. Identify it clearly in evidence and keep player customizations intact.
+
 ## Result files
+
+The following rules describe historical format 1 and the native inventory. Preserve those reports unchanged.
 
 Universal has an optional local collector. In a clean checkout follow its `docs/targets.md` prerequisites, then run `npm run desktop:check -- --plan linux-arm64` to preview the commands. Replace the target with the actual desktop. Use `--native` in place of `--plan` only after confirming the OS, CPU and process are native. Use a separate checkout and dependency install for each OS. To exercise the unchanged Comet Run, stage the reviewed assets and add `--bundle official`.
 

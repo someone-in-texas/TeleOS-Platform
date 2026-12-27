@@ -5,15 +5,17 @@
 ```sh
 python3 teleos.py release
 python3 teleos.py release --file release/coordination.json
+python3 teleos.py release --preview
+python3 teleos.py release --stable
 python3 teleos.py release --coordinated
 ```
 
-The first two validate and report. The last **should fail during parity**. Use it only for an explicit coordinated stable review. No console build runs it. Website status is independent. Inspect the site separately with `python3 teleos.py site`.
+The first two validate and report. The other commands are separate [release decisions](evidence.md). Choose a source preview, a stable candidate or exhaustive native parity. They fail until the applicable evidence and reviews are complete. Use `--review PATH` to assess a separate evidence index. Each index is bound to its policy and exact product commits. No console build requires a release decision. Website status is independent. Inspect the site separately with `python3 teleos.py site`.
 
 - **Baseline** is the full [frozen public Mac revision](../reference/pin.json). **Product** names the common version, game-facing contract versions and intended capabilities. Align observable behavior across operating systems. Keep build tools such as bundle schema 1 separate from game APIs.
 - **Published** records actual public tags, build numbers, revisions and UTC publication times. Mac currently has the only release. Confirm release provenance against GitHub and the tagged source before editing. Keep a published tag immutable. Never list a planned release here. Check the site against published versions, even when development is far ahead.
 - **Implementations** records the exact revisions under review. The Universal development version comes from package.json. The host uses an internal coordination build number. Build 3 records the [first console checkpoint](../docs/universal-progress.md) and carries no release claims. A platform correction can keep the product version and increase just that host's build. Preserve existing Mac version and update rules. Never move a release tag, silently swap its artifacts or change developer forks. If a version-only updater needs a new version, plan a compatible coordinated version change separately.
-- **Targets** distinguishes official Mac, the four primary Universal targets and two development-only macOS targets. Source inspection, deterministic app payload assembly, untested, blocked, virtualized, emulated and a probe run carry no parity credit. A native claim requires all [inventory rows](../parity/README.md) backed by matching native results at that exact revision. The report counts only observed manual or automated passes. An ARM runner must run native code. Virtual machines, emulation, cross-assembly and tests on another OS never substitute.
+- **Targets** distinguishes official Mac, the four primary Universal targets and two development-only macOS targets. A historical native claim requires all [inventory rows](../parity/README.md) backed by matching native results at that exact revision. The separate candidate review accepts same-architecture virtual software results for preview and stable. No virtual result counts as native or physical evidence.
 - **Review** starts pending. Update the reviewed Mac pin deliberately for a changed reference build. Validate both hosts against the same unmodified resources, licenses and identifiers. Check capabilities, supported hardware and documented fallbacks. Resolve regressions and repeat affected tests. Only then record approval. The coordinated check also requires matching product versions, complete common contracts, equal capabilities, reviewed candidate or published builds, and native coverage for Mac and all four primary targets. It cannot verify a reviewer's judgment or the provenance of a newly entered release without human review.
 
 ## Before public distribution

@@ -149,12 +149,50 @@ def link(loc):
     return "[" + label + "](" + MAC["url"] + "/blob/" + MAC["revision"] + "/" + quote(path) + ")"
 
 
+def candidate_section(rows):
+    from . import readiness, release
+    # Partial historical inventories can be viewed on their own. Never compute
+    # release coverage against a reduced or changed denominator.
+    if readiness.inventory_digest(rows) != readiness.ev.load_policy()[0]["inventory"]:
+        return ["Candidate totals unavailable for this inventory. Review the policy scope.", ""]
+    result = readiness.evaluate(read_json(release.DEFAULT), "stable")
+    review = result["review"]
+    lines = [
+        "## Candidate evidence", "",
+        "Each cell uses the [reviewed evidence](../release/review.json) for one revision and the "
+        "[release policy](../contract/readiness/v1/policy.json). A pass in a same-CPU virtual machine "
+        "can verify software. Only physical checks can verify hardware. "
+        "See the [release modes](../release/README.md) for the decision rules.", "",
+        "| Target | Tier 1 · critical | Tier 2 · expected | Tier 3 · devices |",
+        "| --- | --- | --- | --- |"
+    ]
+    for target, tiers in result["targets"].items():
+        lines.append("| " + target + " | " + " | ".join(readiness.summary(x) for x in tiers.values()) + " |")
+    lines += ["", " · ".join(name.title() + " " + (sha or "pending")
+                             for name, sha in review["candidates"].items()),
+              "", "Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. "
+              "The Mac row refers to the official app. Universal on macOS is development coverage.", ""]
+    if review["reports"]:
+        lines += ["| Target | Date | Execution | Revision | Observations | Reviewed passes |",
+                  "| --- | --- | --- | --- | ---: | ---: |"]
+        for name, doc, accepted in readiness.reports(review, readiness.REVIEW.parent / "evidence",
+                                                    *readiness.ev.load_policy()):
+            lines.append(f'| {doc["target"]} | {doc["date"]} | {doc["execution"]} | '
+                         f'{doc["revision"]} | [{len(doc["observations"])}](../release/evidence/{name}.json) '
+                         f'| {len(accepted)} |')
+        lines += ["", "Reports retain previous attempts, including obsolete revisions. "
+                  "Only current scope counts in the totals above.", ""]
+    return lines
+
+
 def dashboard(data=None):
     data = data if data is not None else read_json(INVENTORY)
     rows = list(items(data))
     release = MAC["release"]
     lines = [
         "# TeleOS compatibility dashboard", "",
+        *candidate_section(rows),
+        "## Historical Mac comparison", "",
         f'**{len(rows)} requirements** against [Mac {MAC["version"]} build {MAC["build"]}]'
         f'({MAC["url"]}/tree/{MAC["revision"]}) at `{MAC["revision"]}`. '
         f'[Released {release["tag"]}]({MAC["url"]}/releases/tag/{release["tag"]}) at '
@@ -166,7 +204,7 @@ def dashboard(data=None):
         "E = CPU emulation · "
         "P = partial native evidence · "
         "A = automated native pass · M = manual native confirmation · F = failure. "
-        "Virtualized, emulated and partial evidence earn no release credit. Linked cells open observations. "
+        "These legacy V, E and P cells never earn pass credit. Linked cells open observations. "
         "Mac is the official reference. "
         "The last two columns cover voluntary Universal development on macOS.", "",
         "| Target | " + " | ".join(s.title() for s in STATES) + " |",
@@ -218,8 +256,17 @@ def report(args):
                 "stale dashboard, run python3 teleos.py parity --write and review the diff")
     rows = list(items())
     if args.id:
+        from . import readiness
+        checks = readiness.ev.load_policy()[0]["checks"]
+        require(args.id in checks, "unknown requirement")
+        for code, rule in checks.items():
+            if code == args.id or code.startswith(args.id + "."):
+                print(code, "Tier", rule["tier"], rule["targets"], "/".join(rule["evidence"]))
+                print(rule["method"], "·", rule["reason"])
         row = next((r for r in rows if r["id"] == args.id), None)
-        require(row is not None, "unknown requirement")
+        if row is None:
+            return
+        print("Historical Mac comparison")
         print(row["id"], row["class"], "—", row["acceptance"])
         print("Test —", row["method"])
         for key in ("evidence", "checks"):

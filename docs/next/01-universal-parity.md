@@ -4,6 +4,8 @@ Use this as a separate implementation request only when the maintainer starts it
 
 ## Establish the comparison
 
+Start with the [current release policy](../../release/evidence.md), [candidate dashboard](../../parity/README.md#candidate-evidence) and [Settings](../settings.md) and [save requirements](../save-checks.md). Match the Mac appearance by default. Treat the original inventory as the historical comparison. A virtualized result can verify a specific software check after review. Preserve the native procedure below for device and coordinated testing. Never substitute a green workflow for product review.
+
 For work already in progress, read the [development checkpoint](../universal-progress.md) and the linked observations first. Check the current revisions and run the applicable smoke tests. Continue from the unverified behavior in each slice. Preserve working implementations and their regression tests.
 
 TeleOS for Mac is the behavior reference. Start from Platform [pin.json](../../reference/pin.json), [the inventory](../../parity/inventory.json), [known gaps](../../reference/gaps.md) and [evidence rules](../parity.md). The reviewed baseline for this task is public Mac 2.1.0 build 20, `fc3e814f16f52e65c06a2c87944fab8f150630aa`. The Gallery seed is `b787ae33de420c4ab0c47ee071278cb2bbbc7076`. Comet Run 4.0.1 uses the same tree `3ae0d89cd96d642a41c9d0e33c611f6953beb17a` at the Mac pin and the earlier listing revision. No automatic pin advancement. If the approved baseline changed, reconcile this task with the review record before implementing affected behavior.

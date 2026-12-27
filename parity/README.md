@@ -1,10 +1,28 @@
 # TeleOS compatibility dashboard
 
+## Candidate evidence
+
+Each cell uses the [reviewed evidence](../release/review.json) for one revision and the [release policy](../contract/readiness/v1/policy.json). A pass in a same-CPU virtual machine can verify software. Only physical checks can verify hardware. See the [release modes](../release/README.md) for the decision rules.
+
+| Target | Tier 1 · critical | Tier 2 · expected | Tier 3 · devices |
+| --- | --- | --- | --- |
+| windows-x64 | 119 untested / 119 | 27 untested / 27 | 27 untested / 27 |
+| windows-arm64 | 119 untested / 119 | 27 untested / 27 | 27 untested / 27 |
+| linux-x64 | 118 untested / 118 | 27 untested / 27 | 26 untested / 26 |
+| linux-arm64 | 118 untested / 118 | 27 untested / 27 | 26 untested / 26 |
+| mac | 115 untested / 115 | 27 untested / 27 | 22 untested / 22 |
+
+Mac pending · Universal 8ba5b50ce2c79639b1d01f2812ec639ddeacea7e
+
+Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. The Mac row refers to the official app. Universal on macOS is development coverage.
+
+## Historical Mac comparison
+
 **114 requirements** against [Mac 2.1.0 build 20](https://github.com/someone-in-texas/TeleOS-for-Mac/tree/fc3e814f16f52e65c06a2c87944fab8f150630aa) at `fc3e814f16f52e65c06a2c87944fab8f150630aa`. [Released v2.1.0](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v2.1.0) at `fc3e814f16f52e65c06a2c87944fab8f150630aa`.
 
 Generated from [inventory.json](inventory.json). See [gaps](../reference/gaps.md) and [evidence policy](../docs/parity.md). The source and check links describe the Mac reference. A linked check may still need to be ported or run.
 
-S = source inspection only · – = untested · B = blocked · V = same-CPU virtual machine · E = CPU emulation · P = partial native evidence · A = automated native pass · M = manual native confirmation · F = failure. Virtualized, emulated and partial evidence earn no release credit. Linked cells open observations. Mac is the official reference. The last two columns cover voluntary Universal development on macOS.
+S = source inspection only · – = untested · B = blocked · V = same-CPU virtual machine · E = CPU emulation · P = partial native evidence · A = automated native pass · M = manual native confirmation · F = failure. These legacy V, E and P cells never earn pass credit. Linked cells open observations. Mac is the official reference. The last two columns cover voluntary Universal development on macOS.
 
 | Target | Inspected | Untested | Blocked | Virtualized | Emulated | Partial | Automated | Manual | Failed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

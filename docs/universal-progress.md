@@ -2,9 +2,11 @@
 
 [Compatibility dashboard](../parity/README.md) · [Reproduce the checks](#reproduce) · [Test a native desktop](#check-the-desktop-on-a-native-machine) · [Evidence limits](#evidence-limits)
 
-**Development preview.** The dashboard combines observations across builds. No target has passed parity review. Run `python3 teleos.py parity --id BUILD-01` to see the packaging checks, their outcomes and the exact revisions tested. Substitute any ID from the dashboard.
+**Development status.** See the [current candidate evidence](../parity/README.md#candidate-evidence) for exact revisions, software coverage and remaining hardware checks. Use [the release rules](../release/evidence.md) for source preview, stable and exhaustive parity. The following historical reports combine observations across builds. Run `python3 teleos.py parity --id BUILD-01` for the packaging criteria, method and previous test revisions.
 
 ## Preview status
+
+This section records the earlier development preview. It does not claim a public release. For 3.0 also read [the save checks](save-checks.md) and [Settings changes](settings.md).
 
 The [Universal source preview](https://github.com/someone-in-texas/TeleOS-Universal/blob/42bdfd8a0a76e8fd4fe48bf947888cfde21b6fc3/README.md#how-to-install) includes changes since Build 75. Closing a panel restores focus to the relevant control. A key press, click or scroll cancels a pending controller install confirmation. Moving the pointer alone keeps it open. Play Stats avoids announcing the same totals twice after a date change.
 
