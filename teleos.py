@@ -28,9 +28,15 @@ def main():
     audit.add_argument("--against", metavar="SHA", help="show affected tests at a public Mac revision")
     results = commands.add_parser("results", help="validate an evidence report")
     results.add_argument("file")
+    results.add_argument("--revision", help="require this exact tested product commit")
+    results.add_argument("--target", choices=parity.TARGETS)
     coordination = commands.add_parser("release", help="report recorded releases and compatibility gaps")
     coordination.add_argument("--file", default=release.DEFAULT, help="alternate coordination record")
-    coordination.add_argument("--coordinated", action="store_true", help="require approved native parity evidence")
+    coordination.add_argument("--review", help="separate reviewed evidence index")
+    modes = coordination.add_mutually_exclusive_group()
+    modes.add_argument("--coordinated", action="store_true", help="require approved native parity evidence")
+    modes.add_argument("--preview", action="store_true", help="assess a labeled source preview")
+    modes.add_argument("--stable", action="store_true", help="assess the stable product candidates")
     site = commands.add_parser("site", help="advisory comparison with published releases")
     site.add_argument("--live", action="store_true", help="also read public teleos.games Markdown over HTTPS")
     site.add_argument("--config", help="optional workspace file for the local comparison")
@@ -51,7 +57,8 @@ def main():
             print("Site advice unavailable. Check separately.")
         return 0
     if args.command == "release":
-        release.report(args.file, args.coordinated)
+        mode = "preview" if args.preview else "stable" if args.stable else None
+        release.report(args.file, args.coordinated, mode=mode, review=args.review)
     if args.command == "compat":
         compat.check(args.reference)
     if args.command == "bundle":
@@ -61,8 +68,8 @@ def main():
     if args.command == "reference":
         baseline.audit(args)
     if args.command == "results":
-        from tools.core import read_json
-        print(parity.validate_result(read_json(args.file)), "valid observations")
+        from tools import readiness
+        readiness.results(args.file, args.revision, args.target)
     if args.command == "doctor":
         return 0 if workspace.doctor(config=args.config, share=args.share) else 1
     if args.command == "work":

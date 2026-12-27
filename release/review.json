@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "policy": "f1d346b8ec0ea87eb124f3a297095a71057cfdada8f90fe0c84334fdcf9c9b3e",
+  "candidates": {
+    "mac": null,
+    "universal": "8ba5b50ce2c79639b1d01f2812ec639ddeacea7e"
+  },
+  "decisions": {
+    "comparisons": "pending",
+    "clean-setup": "pending",
+    "limitations": "pending",
+    "preview-label": "pending",
+    "distribution": "pending",
+    "maintainer": "pending",
+    "audit": "pending",
+    "authorization": "pending"
+  },
+  "reports": [],
+  "exceptions": [],
+  "resolutions": [],
+  "carry": []
+}

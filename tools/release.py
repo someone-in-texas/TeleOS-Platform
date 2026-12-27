@@ -1,5 +1,6 @@
 """Offline coordination record. No updater, website or publication operations."""
 from datetime import datetime
+from pathlib import Path
 from contract import schema
 from . import parity
 from .core import PIN, ROOT, read_json, require
@@ -90,10 +91,14 @@ def assess(record):
     return gaps, coverage
 
 
-def report(path=DEFAULT, coordinated=False):
+def report(path=DEFAULT, coordinated=False, *, mode=None, review=None):
+    from . import readiness
     record = read_json(path)
     gaps, coverage = assess(record)
     product = record["product"]
+    review = review or readiness.REVIEW
+    if mode in ("preview", "stable"):
+        return readiness.report(record, mode, review)
     print("Compatibility target", product["version"], "at", record["baseline"])
     print("Contracts", ", ".join(k + " " + str(v) for k, v in product["contracts"].items()))
     print("Capabilities", ", ".join(product["capabilities"]))
@@ -109,5 +114,12 @@ def report(path=DEFAULT, coordinated=False):
             print(" ", target, status["support"], status["evidence"], "%d/%d native" % coverage[target])
     for gap in gaps:
         print("  Open ·", gap)
+    if coordinated and (number(product["version"]) >= (3, 0, 0) or gaps and Path(path) == DEFAULT):
+        return readiness.report(record, "coordinated", review, gaps)
+    if not coordinated:
+        candidate = readiness.evaluate(record, "stable", review)
+        for target, tiers in candidate["targets"].items():
+            print(target, "reviewed candidate", " · ".join(
+                "T%d %s" % (tier, readiness.summary(data)) for tier, data in tiers.items()))
     require(not coordinated or not gaps, "Coordinated release requirements are unmet.")
     print("Valid coordination record." if gaps else "Compatibility requirements met. Publication is separate.")
