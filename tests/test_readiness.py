@@ -147,6 +147,44 @@ class Decisions(unittest.TestCase):
         with self.assertRaises(Problem):
             self.decide()
 
+    def test_resolution_is_scoped_to_the_evidence_allowed_by_each_gate(self):
+        self.complete(physical=True)
+        bad = self.sample(keys=["S01"])
+        bad["observations"][0].update(outcome="failed", reason="assertion", risk="recovery")
+        failure = self.save(bad)
+        replacement = self.save(self.sample(keys=["S01"]))
+        self.review["resolutions"].append(dict(target="linux-arm64", id="S01", failure=failure,
+            replacement=replacement, reason="Verified recovery on the fixed virtual desktop"))
+        self.assertFalse(self.decide()["issues"])
+        issue = "linux-arm64 S01 recovery"
+        self.assertIn(issue, self.decide("coordinated")["issues"])
+        self.review["candidates"]["universal"] = "c" * 40
+        self.assertIn(issue, self.decide()["issues"])
+        self.review["reports"][-1]["accepted"] = []
+        with self.assertRaises(Problem):
+            self.decide()
+
+    def test_hosted_desktop_retry_cannot_close_a_different_image_failure(self):
+        self.complete()
+        bad = self.sample(keys=["BUILD-01"])
+        bad.update(source="actions", image="ubuntu-24.04-arm", run=1, backend="xvfb",
+                   limitations=["virtual", "xvfb"])
+        good = dict(deepcopy(bad), image="ubuntu-22.04-arm", run=2)
+        bad["observations"][0].update(outcome="failed", reason="assertion")
+        failure, replacement = self.save(bad), self.save(good)
+        self.review["resolutions"].append(dict(target="linux-arm64", id="BUILD-01", failure=failure,
+            replacement=replacement, reason="The replacement ran on an older desktop image"))
+        self.assertIn("linux-arm64 BUILD-01 failed", self.decide()["issues"])
+
+    def test_older_observation_cannot_overwrite_a_later_block(self):
+        blocked = self.sample(keys=["S01"])
+        blocked["date"] = "2026-01-02"
+        blocked["observations"][0].update(outcome="blocked", reason="incomplete")
+        self.save(blocked)
+        self.save(self.sample(keys=["S01"]))
+        with self.assertRaises(Problem):
+            self.decide()
+
     def test_exact_threshold_and_exclusions(self):
         for n, d, expected in ((0, 0, False), (94, 99, False), (19, 20, True), (26, 27, True),
                                (25, 27, False), (100, 100, True)):

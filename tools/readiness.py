@@ -164,6 +164,7 @@ def candidate(review, target):
 def collect(review, folder, policy, fingerprint, native):
     history = defaultdict(list)
     indexed = {}
+    accepted_passes = set()
     for name, doc, accepted in reports(review, folder, policy, fingerprint):
         target = doc["target"]
         current = doc["revision"] == candidate(review, target) and ev.identity(doc, policy, fingerprint)
@@ -172,9 +173,14 @@ def collect(review, folder, policy, fingerprint, native):
             state = obs["outcome"]
             if state == "passed" and key not in accepted:
                 state = "untested"
+            if state == "passed":
+                accepted_passes.add((name, target, key))
             if not current or (native and doc["execution"] != "native"):
                 state = "stale"
             row = (name, state, obs, doc)
+            previous = history[target, key]
+            require(not previous or previous[-1][3]["date"] <= doc["date"],
+                    "order reports by observation date for " + target + " " + key)
             history[target, key].append(row)
             indexed[name, target, key] = row
     resolved = set()
@@ -183,10 +189,16 @@ def collect(review, folder, policy, fingerprint, native):
         bad = indexed.get((item["failure"], target, key))
         good = indexed.get((item["replacement"], target, key))
         rows = history[target, key]
-        require(bad and good and bad[2]["outcome"] == "failed" and good[1] == "passed"
+        require(bad and good and bad[2]["outcome"] == "failed"
+                and (good[0], target, key) in accepted_passes
                 and good[3]["date"] >= bad[3]["date"] and rows.index(good) > rows.index(bad),
-                "resolving a failure requires a later accepted pass on the current candidate")
-        resolved.add((bad[0], target, key))
+                "resolving a failure requires a later accepted pass")
+        # A valid review stays readable after a candidate change and in stricter
+        # modes. Only an eligible replacement can close the incident here.
+        same_image = (bad[3]["source"] != "actions" or good[3]["source"] != "actions"
+                      or bad[3]["image"] == good[3]["image"])
+        if good[1] == "passed" and same_image:
+            resolved.add((bad[0], target, key))
     for item in review["carry"]:
         target, key = item["target"], item["id"]
         old = indexed.get((item["from"], target, key))
