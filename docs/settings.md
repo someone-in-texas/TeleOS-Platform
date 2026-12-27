@@ -4,6 +4,8 @@ This is a development review of the two-pane console screen. The [Mac reference]
 
 ## Action map
 
+Home shows up to 20 covers. With more games installed, a four-square **All Games** tile appears just before **Add Game**. It opens the list at game 20 in the current order. The bottom **All Games** button and **G** still start at the top. **Go To** or resuming a game farther down the list can temporarily put its cover in the last slot.
+
 The Mac keys live in the existing preferences domain. Universal keeps volume and switches inside `settings` in its existing format 1 profile. The shortcut dictionary is separate on both hosts. No migration or new persistent navigation key is needed.
 
 | Previous choice | New page | Mac key or command | Universal key or command | Default and behavior |

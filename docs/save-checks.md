@@ -26,7 +26,7 @@ The development run uses an Apple M5 on macOS 27.2.1, arm64, native Swift/WebKit
 | S11 | Browser and old-host paths, protected unreadable keys, six files across separate processes, checkpoint and lifecycle probes. | Hardware checks with older custom backups and platform-specific crash recovery. |
 | S12–S14 | Two simulated 100-handoff runs with autosaves, six occupied slots, skew, replay, divergence, lineage truncation, retention, pinning and restoration. | Repeat on native machines with removable media. |
 | S15–S16 | Synthetic whole books, campaign and story adapters, typed calendar placements, linked players, malformed references, validator examples and size limits. See [Gallery evidence](gallery-saves.md). | Repeat with installed packages and directed transfers on native targets. |
-| S17–S18 | Both navigation routes, uninstalled and game-managed labels, partial backups, index verification, retry and gallery conflict checks. | A real uninstall and reinstall in a test installation on each target and cross-filesystem retry. |
+| S17–S18 | Both navigation routes, uninstalled and game-managed labels, partial backups, index verification, retry and gallery conflict checks. The shared suite exercises 1,000 screenshots, group totals, title collisions, renamed games, page limits, cancellation and changed membership. | A real uninstall and reinstall in a test installation on each target, per-game and whole-gallery round trips, and cross-filesystem retry. |
 
 ## Directed native matrix
 
