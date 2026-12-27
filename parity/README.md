@@ -6,13 +6,13 @@ Each cell uses the [reviewed evidence](../release/review.json) for one revision 
 
 | Target | Tier 1 · critical | Tier 2 · expected | Tier 3 · devices |
 | --- | --- | --- | --- |
-| windows-x64 | 104 passed, 1 failed, 1 stale, 13 untested / 119 | 21 passed, 6 untested / 27 | 27 untested / 27 |
-| windows-arm64 | 106 passed, 1 failed, 1 stale, 11 untested / 119 | 21 passed, 6 untested / 27 | 27 untested / 27 |
+| windows-x64 | 116 passed, 3 untested / 119 | 24 passed, 3 untested / 27 | 27 untested / 27 |
+| windows-arm64 | 116 passed, 3 untested / 119 | 24 passed, 3 untested / 27 | 27 untested / 27 |
 | linux-x64 | 115 passed, 3 untested / 118 | 23 passed, 1 blocked, 3 untested / 27 | 26 untested / 26 |
 | linux-arm64 | 115 passed, 3 untested / 118 | 23 passed, 1 blocked, 3 untested / 27 | 26 untested / 26 |
 | mac | 115 untested / 115 | 27 untested / 27 | 22 untested / 22 |
 
-Mac pending · Universal 6ffda8f5b1fac282249157e534cb03e657ab3543
+Mac pending · Universal c22c0e52ef45c4d71368aefc41f78ff6bf3d80b7
 
 Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. The Mac row refers to the official app. Universal on macOS is development coverage.
 
@@ -51,14 +51,46 @@ Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. 
 | linux-x64 | 2026-12-27 | virtualized · ubuntu-24.04 | [48769a326e02](../release/evidence/22e8ab6a7db9b46a80bb5bc8632398c247a3819e7a1884fd60d40b575cfb79b9.json) · earlier | 0 / 1 | — |
 | windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [48769a326e02](../release/evidence/85c64f34f4c0a82dcb23d69f99dfef32ec14c720a4b5bc247fb58dc5be6f04e3.json) · earlier | 0 / 1 | — |
 | windows-x64 | 2026-12-27 | virtualized · windows-2025 | [48769a326e02](../release/evidence/d11f79bc6ed233b1da7a979e44293f05ff370a728675c8af78231b7258d4896e.json) · earlier | 0 / 1 | — |
-| linux-arm64 | 2026-12-27 | virtualized · ubuntu-22.04-arm | [6ffda8f5b1fa](../release/evidence/5aeb2d72d7363d826129d1d2154bd22bcac6177b94130244d66fc6f74873ba27.json) · current | 137 / 138 | WEB-09.shader blocked |
-| linux-x64 | 2026-12-27 | virtualized · ubuntu-22.04 | [6ffda8f5b1fa](../release/evidence/925fd0158d049ebcb75500ff525a0b21784323e3551b037d9654433ddbe17c87.json) · current | 137 / 138 | WEB-09.shader blocked |
-| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [6ffda8f5b1fa](../release/evidence/537fe308b99612308a732bb0ed8f60f9febeadc970b852746d507517fa8f8c5f.json) · current | 126 / 127 | SETUP-04 failed |
-| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [6ffda8f5b1fa](../release/evidence/1fb611bb7128ca90b784743bcd64d18e2ce9877c70abd417a2525b9db37217b1.json) · current | 124 / 127 | SETUP-04 failed |
-| linux-arm64 | 2026-12-27 | virtualized · ubuntu-24.04-arm | [6ffda8f5b1fa](../release/evidence/5f7f11c816b4ef42a6cf3cb1c5bdc83f7d6562711050b40ff9bf1e61a7d5d6e2.json) · current | 1 / 1 | — |
-| linux-x64 | 2026-12-27 | virtualized · ubuntu-24.04 | [6ffda8f5b1fa](../release/evidence/2104572e4f7d3a5cf46dfd8a617fa68da4e12a90ea4fca11d0543f502793892c.json) · current | 1 / 1 | — |
-| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [6ffda8f5b1fa](../release/evidence/dfa68d1a9da8cf941d99e543371d65ff8fdbfa5a1758e71cb3122aff0d5cacf7.json) · current | 1 / 1 | — |
-| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [6ffda8f5b1fa](../release/evidence/0ac84d8f6187f72248d920072f7105cc594e2cd52c5d131b0d4574e9789f61c5.json) · current | 1 / 1 | — |
+| linux-arm64 | 2026-12-27 | virtualized · ubuntu-22.04-arm | [6ffda8f5b1fa](../release/evidence/5aeb2d72d7363d826129d1d2154bd22bcac6177b94130244d66fc6f74873ba27.json) · earlier | 137 / 138 | WEB-09.shader blocked |
+| linux-x64 | 2026-12-27 | virtualized · ubuntu-22.04 | [6ffda8f5b1fa](../release/evidence/925fd0158d049ebcb75500ff525a0b21784323e3551b037d9654433ddbe17c87.json) · earlier | 137 / 138 | WEB-09.shader blocked |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [6ffda8f5b1fa](../release/evidence/537fe308b99612308a732bb0ed8f60f9febeadc970b852746d507517fa8f8c5f.json) · earlier | 126 / 127 | SETUP-04 failed |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [6ffda8f5b1fa](../release/evidence/1fb611bb7128ca90b784743bcd64d18e2ce9877c70abd417a2525b9db37217b1.json) · earlier | 124 / 127 | SETUP-04 failed |
+| linux-arm64 | 2026-12-27 | virtualized · ubuntu-24.04-arm | [6ffda8f5b1fa](../release/evidence/5f7f11c816b4ef42a6cf3cb1c5bdc83f7d6562711050b40ff9bf1e61a7d5d6e2.json) · earlier | 1 / 1 | — |
+| linux-x64 | 2026-12-27 | virtualized · ubuntu-24.04 | [6ffda8f5b1fa](../release/evidence/2104572e4f7d3a5cf46dfd8a617fa68da4e12a90ea4fca11d0543f502793892c.json) · earlier | 1 / 1 | — |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [6ffda8f5b1fa](../release/evidence/dfa68d1a9da8cf941d99e543371d65ff8fdbfa5a1758e71cb3122aff0d5cacf7.json) · earlier | 1 / 1 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [6ffda8f5b1fa](../release/evidence/0ac84d8f6187f72248d920072f7105cc594e2cd52c5d131b0d4574e9789f61c5.json) · earlier | 1 / 1 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [69b48a6247a2](../release/evidence/715582cf9b791cf65c7ddf3ee183c8a642e7002d193cb2e512069607ad988578.json) · earlier | 0 / 5 | BUILD-02 failed |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [6c78a801bb7f](../release/evidence/b65776d62d6717012b04850d4c48edb616c870af0c221200bde176b0f1d51545.json) · earlier | 0 / 139 | — |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [5bee23b47104](../release/evidence/a4e31d4055aefb3abb8f453be4096b4da753d0dba00e076dc95bfd79d4ead1e9.json) · earlier | 0 / 139 | — |
+| linux-arm64 | 2026-12-27 | virtualized · ubuntu-22.04-arm | [c848ba82f2b7](../release/evidence/07d8c6800b141043c45efaaf2dda7c3145b96abdcaa7772723dac67394db195a.json) · earlier | 0 / 138 | WEB-09.shader blocked |
+| linux-x64 | 2026-12-27 | virtualized · ubuntu-22.04 | [c848ba82f2b7](../release/evidence/ca8071948bcb05493660a10684e7b8c2fa81044593161b4982bd0d6eafc107fb.json) · earlier | 0 / 138 | WEB-09.shader blocked |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [c848ba82f2b7](../release/evidence/8290049aaa65f5908bb1b709a75cf282a340a5350aaab046b7f85cbaa0ac778f.json) · earlier | 0 / 139 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [c848ba82f2b7](../release/evidence/94d09496f71948788afdc456992da53f28b6cc3c649907d72f4278e0e92410fe.json) · earlier | 0 / 75 | SETUP-01 failed |
+| linux-arm64 | 2026-12-27 | virtualized · ubuntu-24.04-arm | [c848ba82f2b7](../release/evidence/0c89ed6824674fcdda9d18ca8afe518ae8eaa817afa8c2689dd86a6345eb8274.json) · earlier | 0 / 1 | — |
+| linux-x64 | 2026-12-27 | virtualized · ubuntu-24.04 | [c848ba82f2b7](../release/evidence/e6752235227706fba51b1c6879b9572bebaa0829aaa779785ee9b0ee5b7934c5.json) · earlier | 0 / 1 | — |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [c848ba82f2b7](../release/evidence/f88bbc37115094b915cfa33185e2e6f1bcefd978b7954870879b2c9570f2ae3e.json) · earlier | 0 / 1 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [c848ba82f2b7](../release/evidence/3db4658400bda7c4af0f460ec8eec33d1a912f9c449dc59b7776c6aec6635d4c.json) · earlier | 0 / 1 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [cc0e843fdca4](../release/evidence/c5364cf7cef121ede725289dc869754e1f827a3e2d4cdfeaf809b99b596c0c14.json) · earlier | 0 / 127 | SETUP-04 failed |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [a8ce838e5668](../release/evidence/ee348482d25b723b5509341531823c0963640b1cbb912267b1d819cc56240ffd.json) · earlier | 0 / 63 | BUILD-05 failed |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [7e851a9048e1](../release/evidence/1282a9aac1b113500219811817a761a8bef78af630f863920e6c33d06797ff79.json) · earlier | 0 / 127 | SETUP-04 failed |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [7094ae01e68f](../release/evidence/fb692622e057be829b30d6914bf4c33c45ad38578a1d20e1e959e4272d7f0dca.json) · earlier | 0 / 49 | BUILD-02 failed, SETUP-02 failed, SETUP-04 failed |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [bfdf90250531](../release/evidence/82a9629464521aa367fc9ff67b0a37fbc43bbf9737a5e71453d8f3776b2c6709.json) · earlier | 0 / 139 | — |
+| linux-arm64 | 2026-12-27 | virtualized · ubuntu-22.04-arm | [79dfc3c1794c](../release/evidence/c0260686ef7c303ecdea39a8bbe652c5f305b87dcfd862226bd7b406655c7fd5.json) · earlier | 0 / 138 | WEB-09.shader blocked |
+| linux-x64 | 2026-12-27 | virtualized · ubuntu-22.04 | [79dfc3c1794c](../release/evidence/2862e45f87e110ab9285c4640ae0441df67a2fe69fecd34d5bf003323011e562.json) · earlier | 0 / 138 | WEB-09.shader blocked |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [79dfc3c1794c](../release/evidence/ce45845b7ded305ceae7402a2afbd657a5d22ea66d5aaee2fe94a3c7acee6b04.json) · earlier | 0 / 139 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [79dfc3c1794c](../release/evidence/dfac181717e5f265f149d018bdabcac3bdb3511c43305ba4ebedc828dd258c89.json) · earlier | 0 / 127 | SETUP-04 failed |
+| linux-arm64 | 2026-12-27 | virtualized · ubuntu-24.04-arm | [79dfc3c1794c](../release/evidence/220b6302c097a0864c3014324e38d4507021acc80b0e056c944922f85ef2cb3b.json) · earlier | 0 / 1 | — |
+| linux-x64 | 2026-12-27 | virtualized · ubuntu-24.04 | [79dfc3c1794c](../release/evidence/08b1224e6b34d82a070e88d9a52491291b8ee50b1fdf6097f6490cf06af0e7e9.json) · earlier | 0 / 1 | — |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [79dfc3c1794c](../release/evidence/49c1e8c61f2180ca95fc1557e6ea301b4203116758b5c7a95c61e2d55e38f7cf.json) · earlier | 0 / 1 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [79dfc3c1794c](../release/evidence/5fa80c8c4b7934054e832e9ced4951df287a13f7490ca3a417d659b30021ccac.json) · earlier | 0 / 1 | — |
+| linux-arm64 | 2026-12-27 | virtualized · ubuntu-22.04-arm | [c22c0e52ef45](../release/evidence/ed5a9b2b1edeb2d3093c751879a8cb8b26e452b6e66bb970926065a4be67805c.json) · current | 137 / 138 | WEB-09.shader blocked |
+| linux-x64 | 2026-12-27 | virtualized · ubuntu-22.04 | [c22c0e52ef45](../release/evidence/d5c237b167a1170915488ad6874adf3a85b6dc3dd17becf7f5fe498140d2b7ad.json) · current | 137 / 138 | WEB-09.shader blocked |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [c22c0e52ef45](../release/evidence/901b994958549f1a72e232931026037dd3841e7b1781760fe94c6ffdec88d472.json) · current | 139 / 139 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [c22c0e52ef45](../release/evidence/9901fafef6859ad3e20bdf4bdd0e6588024b4c7434d80fe319e47c8f7f5154b0.json) · current | 139 / 139 | — |
+| linux-arm64 | 2026-12-27 | virtualized · ubuntu-24.04-arm | [c22c0e52ef45](../release/evidence/9624b2f91501e5dee8f5d33c99c0622a697f7e9a0efd40a1c9604fc10f89ec64.json) · current | 1 / 1 | — |
+| linux-x64 | 2026-12-27 | virtualized · ubuntu-24.04 | [c22c0e52ef45](../release/evidence/15222dfc0f2aeba4aa0141d7c34cfc1ce382332ce997ec416e6792c483d46494.json) · current | 1 / 1 | — |
+| windows-arm64 | 2026-12-27 | virtualized · windows-11-arm | [c22c0e52ef45](../release/evidence/6c8704c0a615519f2d1ee538809d3f051a96159664a83f9081e4ee8287e97e26.json) · current | 1 / 1 | — |
+| windows-x64 | 2026-12-27 | virtualized · windows-2025 | [c22c0e52ef45](../release/evidence/a47825c33a412f16b3e66002f4bc7d6fc81661a816aefd6bd33f50b6dde8298a.json) · current | 1 / 1 | — |
 
 Open a revision to inspect the full report. Each row represents one attempt. Earlier attempts and unaccepted observations give no credit. Only the current scope counts in the totals above.
 
