@@ -1,9 +1,10 @@
 """Bind the official symbolic root to a committed-only public export."""
 from pathlib import Path
+import re
 import tempfile
 
 from contract import bundle
-from contract.safety import safe
+from contract.safety import check_content, safe
 from .baseline import MAC, blob
 from .core import ROOT, digest, git, read_json, require, scratch
 from .workspace import reference
@@ -11,10 +12,43 @@ from .workspace import reference
 # This reviewed script copies whole game and profile trees, then lists the
 # production shop separately from a CHECKS-only shop. Never run it here.
 BUILD_SHA256 = "922c6e03ff2e9a7920622899d4df13a6b041a666f07c68b4e3c4847396134787"
+HOME = ROOT / "contract/home.json"
 GALLERY = ["TeleOS-Shop.xml", "NOTICE"] + ["assets/" + name for name in (
     "rings.webp", "starlane.mp3", "teleos.png", "soccer-breaker.webp", "lantern-isles.webp",
     "comet-run.webp", "splitstone.webp", "sustain.webp", "sustain-piano.webp", "sustain-station.webp",
     "sustain-motel.webp", "sustain-lake.webp")]
+
+
+def home_files(pin):
+    """The host presentation is independent of cartridges and their library identities."""
+    require(isinstance(pin, dict) and set(pin) == {"format", "default", "revision", "source", "files"}
+            and type(pin["format"]) is int and pin["format"] == 1 and pin["default"] == "mac"
+            and pin["source"] == MAC["url"] and pin["revision"] == MAC["revision"],
+            "review the default Home selection against the Mac pin")
+    names = {"LICENSE", "NOTICE", "Resources/Mark.png", "Resources/Twilight.png"}
+    names.update("Resources/Audio/" + name + ".m4a"
+                 for name in ("NightWindow", "back", "capture", "home", "launch", "move", "select"))
+    files = pin["files"]
+    require(isinstance(files, dict) and set(files) == names
+            and all(isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) for value in files.values()),
+            "review Home artwork, audio and notices")
+    return files
+
+
+def verify_home(repo, revision, *, prefix=""):
+    """Compare committed regular files, including the complete Universal export."""
+    files = home_files(read_json(HOME))
+    expected = {prefix + name: value for name, value in files.items()}
+    paths = [prefix] if prefix else sorted(expected)
+    lines = git(repo, "ls-tree", "-r", revision, "--", *paths).splitlines()
+    require(len(lines) == len(expected), "incomplete or extended Home export")
+    for line in lines:
+        mode, path = line.split("\t", 1)
+        require(mode.startswith("100644 blob ") and path in expected, "unexpected Home file")
+        data = blob(repo, path, revision)
+        require(digest(data) == expected[path], "Home digest differs for " + path)
+        check_content(data)
+    print("Verified", len(expected), "Home files against the Mac presentation contract.")
 
 
 def production(repo):
@@ -35,6 +69,7 @@ def production(repo):
 
 def export(repo, folder):
     paths = production(repo)
+    verify_home(repo, MAC["revision"])
     for path in sorted(paths | {"LICENSE", "NOTICE"}):
         target = folder / path
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -26,6 +26,14 @@ python3 teleos.py bundle stage
 
 Platform reads only the pinned public commit into a temporary export. [Production selection](../tools/bundles.py) checks the build script digest and compares the exact path set to the [reviewed profile](../contract/profiles/official.json). The set is 52 Comet Run 4.0.1 files, the Switch Pro and Wireless HORIPAD XML profiles, and 14 Gallery files including its own NOTICE. The other four catalog games are listings. Orbit Arcade is Checks-only, Examples are optional and neither ships. Mac host resources (Info.plist, Bridge.js, PNGs, icon and audio), generated checkout links and private libraries are outside the configurable set. Universal owns its runtime independently.
 
+## Default Home appearance
+
+The [Home selection](../contract/home.json) defines the official presentation for both editions. Standard Universal builds use the same Twilight sky, controller mark, Night Window loop and six menu sounds as the pinned Mac build. Universal carries the reviewed files in `reference/mac/home/` with the matching license and media notice. A clean checkout can build this view offline. Players keep their sound, motion and contrast preferences.
+
+Home belongs to the host. Switching between Signal Bench and Comet Run does not change the look, and switching the look does not change a game manifest, library or save. Universal's `--plain` option selects the diagnostic background without the media. Explicit developer profiles keep that view unless given `--theme`. Neither mode obtains content from another installation.
+
+For a new selection, review the Mac artwork and audio, notices and source revision together. `python3 teleos.py verify` checks the selection offline. `python3 teleos.py verify --integration` also compares every committed file in Universal with its hash and checks the Mac source blobs. Repeat the visual and accessibility checks on each desktop. Matching resource bytes alone cannot establish that a renderer drew the right thing.
+
 ## Define a selection
 
 Copy a profile to a new ignored `*.local.json` at the project root. The default is the official selection. An explicit `--profile FILE` selects one complete replacement, including an ignored local override. There is no implicit merge, local auto-discovery or default inheritance. Keep only desired items, append new items or replace an item and remove unused notices. For example, to add Keys to the fork append the one resource from the minimal example. An intentionally empty pair of arrays ships no optional content.

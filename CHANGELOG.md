@@ -2,6 +2,7 @@
 
 ## In development
 
+- **Home** uses a [shared selection of artwork and sound](docs/bundles.md#default-home-appearance). The integration check compares both editions to the reviewed Mac files, including their notices.
 - **Universal Saves v1** documents portable files, optional game data, recovery and compatibility with older games. [Start with the save contract](docs/SAVE-SPEC.md).
 - **Compatibility evidence** separates the published Mac reference from new development observations. The [dashboard](parity/README.md#candidate-evidence) identifies the tested desktop, earlier attempts, reported failures and accepted results.
 - **Release checks** now distinguish a source preview, stable builds and a coordinated release. [Compare the criteria](release/README.md) before reviewing a candidate. A successful test run does not publish anything.

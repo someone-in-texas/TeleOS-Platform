@@ -69,6 +69,7 @@ def check_universal():
     expected = {path: digest(git_bytes(ROOT, "cat-file", "blob", "HEAD:" + path))
                 for path in git(ROOT, "ls-tree", "-r", "--name-only", "HEAD", "--", "contract").splitlines()}
     require(lock.get("files") == expected, "contract lock differs from committed files")
+    bundles.verify_home(root, commit, prefix="reference/mac/home/")
     print("Verified Universal", commit, "contract from", lock["revision"])
 
 
@@ -93,6 +94,7 @@ def integration():
 def run(configured=False):
     local_checks()
     baseline.check_snapshot()
+    bundles.home_files(read_json(bundles.HOME))
     require(parity.dashboard().encode() == parity.DASHBOARD.read_bytes(), "stale parity dashboard")
     rows = parity.validate_result(read_json(ROOT / "parity/example-result.json"))
     print("Validated example observations", rows)

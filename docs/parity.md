@@ -10,7 +10,7 @@ Stable IDs identify observable outcomes. Each item names its evidence, Mac test 
 
 Use the [release decision guide](../release/evidence.md) for the three modes, changed-file mapping, candidate review and volunteer reports. The [versioned policy](../contract/readiness/v1/policy.json) adds separate software and physical tests, Settings P01–P04 and saves S01–S18. The [dashboard](../parity/README.md) computes current coverage independently of historical results. A classified virtualized observation can satisfy tested software behavior for preview and stable. Exhaustive native parity remains available separately.
 
-**Visual default.** Match TeleOS for Mac on first launch, including the Home background, logo, game artwork, spacing, focus and motion. Use approved shared assets and the same unmodified games. Compare at matched logical sizes and display scales. Document necessary OS adaptations and any unavailable resources. A diagnostic theme is a test input. Identify it clearly in evidence and keep player customizations intact.
+**Visual default.** Match TeleOS for Mac on first launch, including the Home background, logo, game artwork, spacing, focus and motion. Use the [default Home selection](bundles.md#default-home-appearance) and the same unmodified games. Compare at matched logical sizes and display scales. Document necessary OS adaptations and any unavailable resources. A diagnostic theme is a test input. Identify it clearly in evidence and keep player customizations intact.
 
 ## Result files
 
