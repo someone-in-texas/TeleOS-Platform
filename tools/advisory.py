@@ -159,10 +159,25 @@ def analyze(docs, released, live=False, public_sources=()):
         install = page("/install/index.md")
     else:
         check_version("Catalog", match(r"^export const version\s*=\s*['\"]" + VERSION + r"['\"]", catalog))
-        check_version("README guides", match(r"guides target TeleOS " + GUIDE, page("README.md")))
+        readme = page("README.md")
+        check_version("README guides", match(r"guides target TeleOS " + GUIDE, readme))
         if mac:
-            compare("README build", str(mac["build"]), match(r"guides target TeleOS [0-9.]+, build ([0-9]{1,12})",
-                                                             page("README.md")), "confirm the documentation build")
+            # An upcoming guide series may be different from the edition pictured in the tour.
+            reference = r"\bpublished Mac reference (?:is|remains? at) "
+            build = r", build ([0-9]{1,12})(?=[.]?(?:\s|$))"
+            published = re.search(reference, readme)
+            if published:
+                pair = re.compile(VERSION + build).match(readme, published.end())
+                check_version("README Mac reference", pair[1] if pair else None)
+                compare("README Mac build", str(mac["build"]), pair[2] if pair and pair[1] == version else None,
+                        "check the published Mac build")
+            else:
+                compare("README build", str(mac["build"]), match(r"guides target TeleOS [0-9.]+" + build, readme),
+                        "confirm the documentation build")
+            if re.search(r"^export const macBuild\b", catalog, re.M):
+                compare("Catalog Mac build", str(mac["build"]),
+                        match(r"^export const macBuild\s*=\s*([0-9]{1,12});?[ \t]*$", catalog),
+                        "check the published Mac build")
         repo = match(r"^export const repo\s*=\s*['\"]([^'\"]+)['\"]", catalog)
         prompt = re.search(r"^export const installPrompt\s*=\s*([`'\"])([^\n]+)\1;?$", expanded("src/catalog.mjs"), re.M)
         if status["mac"] != "private":

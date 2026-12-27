@@ -114,6 +114,26 @@ class SiteTests(unittest.TestCase):
         docs["src/catalog.mjs"] = catalog.replace("this Mac", "any machine")
         self.assertIn("compare to", site.analyze(docs, self.released)[3][-1])
 
+    def test_draft_guides_do_not_lend_their_version_to_an_older_mac_build(self):
+        docs = {"src/catalog.mjs": "export const macBuild = 20\nexport const guideVersion = '3.0'"}
+
+        def checks(reference):
+            docs["README.md"] = ("The guides target TeleOS 3.0. The screenshot tour and published Mac reference "
+                                 "remain at " + reference)
+            return {row[0]: row for row in site.analyze(docs, self.released)}
+
+        current = checks("2.1.0, build 20.")
+        for label in ("README Mac reference", "README Mac build", "Catalog Mac build"):
+            self.assertEqual(current[label][-1], "current")
+        for label in ("README guides", "Guide series"):
+            self.assertIn("guide series only", current[label][-1])
+        self.assertIn("stale", checks("2.0.0, build 20.")["README Mac reference"][-1])
+        for text in ("2.0.0, build 20.", "2.1.0-rc.1, build 20.", "2.1.0, build 200.",
+                     "2.1.0, build 20.1", "2.1.0, build 20beta", "2.1.0. Example build 20."):
+            self.assertNotEqual(checks(text)["README Mac build"][-1], "current", text)
+        docs["src/catalog.mjs"] = "export const macBuild = 20 + 1"
+        self.assertNotEqual(checks("2.1.0, build 20.")["Catalog Mac build"][-1], "current")
+
     def test_live_missing_agent_and_older_link(self):
         docs = {path: "These guides cover TeleOS 2.1.0.\n" + site.PROMPT for path in site.LIVE}
         docs[site.LIVE[-1]] += f"[history]({site.MAC}/releases/tag/v2.0.0)"
