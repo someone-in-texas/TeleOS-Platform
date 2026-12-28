@@ -12,7 +12,7 @@ Each cell uses the [reviewed evidence](../release/review.json) for one revision 
 | linux-arm64 | 118 stale / 118 | 24 stale, 3 untested / 27 | 26 untested / 26 |
 | mac | 115 untested / 115 | 27 untested / 27 | 22 untested / 22 |
 
-Mac 65a2a118ff8d23734bd50a681121dd61d11a1ae5 · Universal 62be8cbe411776c63556ace9fc81be338d52da91
+Mac 50f6489add0e154e1cb581502441a954a3f73c62 · Universal 62be8cbe411776c63556ace9fc81be338d52da91
 
 Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. The Mac row refers to the official app. Universal on macOS is development coverage.
 
