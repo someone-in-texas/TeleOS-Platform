@@ -2,7 +2,7 @@
 
 ## TeleOS 3.0.1 candidates · 28 December 2026
 
-- Mac build 22 and Universal preview build 92 install [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) in `MyCartridges`. A compatible newer release can ship independently. Both installers keep the same [offline copy](docs/bundles.md#default-game-selection).
+- Mac build 23 and Universal preview build 93 install [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) in `MyCartridges`. A compatible newer release can ship independently. Both installers keep the same [offline copy](docs/bundles.md#default-game-selection).
 - The Home icon, controller mappings and [six pilot slots](docs/gallery-saves.md) carry over. Remove the game from the library or reinstall it through the Game Gallery.
 - Universal now asks for the same [contributor confirmation](docs/agent-console-development.md) as Mac. New checkouts start with contributor mode off.
 - [Candidate checks](parity/README.md#candidate-evidence) start a fresh review. The December 27 results remain available for the earlier builds.
