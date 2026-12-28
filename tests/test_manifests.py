@@ -164,10 +164,10 @@ class ManifestTests(unittest.TestCase):
         profile = json.loads((ROOT / "contract/profiles/official.json").read_text())
         shop = next(row for row in profile["resources"] if row["kind"] == "shop")
         self.assertEqual(m.GALLERY[shop["version"]], shop["files"]["TeleOS-Shop.xml"])
-        self.assertEqual(set(m.GALLERY), {"1.2.0", "1.2.1"})
-        self.assertEqual(len(set(m.GALLERY.values())), 2)
+        self.assertEqual(set(m.GALLERY), {"1.2.0", "1.2.1", "1.2.2"})
+        self.assertEqual(len(set(m.GALLERY.values())), 3)
         base = files(FIXTURES)[m.MANIFEST["shop"]].replace(b"example.signal-shop", b"org.teleos.game-gallery")
-        for version in ("1.2.0", "1.2.1", "1.2.2"):
+        for version in (*m.GALLERY, "1.2.3"):
             fake = base.replace(b"<version>1.0.0", b"<version>" + version.encode())
             with self.assertRaisesRegex(Invalid, "unreviewed Gallery"):
                 m.validate("shop", {m.MANIFEST["shop"]: fake})
