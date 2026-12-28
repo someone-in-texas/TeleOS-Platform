@@ -4,6 +4,8 @@
 
 The two Comet Run placements in [Game Gallery 1.2.2](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/1a9021fcd656c63bcdce39b9383766e200dcd0e9) select the root of [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/91a4250f5a5adeff37ee7ddf550b48f5dfb5940d). The other four games retain their existing versions. The change of source keeps `teleos.comet-run`, the schema 1 validator, all six pilot slots and the Home icon. [Both hosts](bundles.md#default-game-selection) carry the same 105 package files, including the license and notice.
 
+All five games can [bring old progress into Save Data](save-data.md#older-games-and-rollback) when opened in 3.0.1. Check a clean first import with a controller in full screen and a damaged file in a normal window. Follow the [first import checks](save-checks.md#check-the-first-import) on both hosts.
+
 Test a synthetic pilot from 4.1.0, resume a checkpoint, remove the game while keeping saves, reinstall from the Gallery and load the same slot. Repeat on both hosts. Keep an original copy and verify that a custom project with the same ID is never overwritten.
 
 ## Published rollout
@@ -42,7 +44,7 @@ Keep the former storage untouched. The shared [contract](SAVE-SPEC.md) lists eve
 ## Checklist for future game updates
 
 1. Verify the public source revision, author guidance, cartridge ID, update policy and shipped storage behavior. Record supported legacy shapes, corruption behavior, create, erase, autosave, close and recovery paths. Build synthetic examples without using personal saves.
-2. Write a payload contract, bounded validator, version policy and migration map. Preserve original bytes. Inventory twice and require reviewed consent. Simulate cancellation, changed inputs, a failed transaction and a second launch. Keep damaged slots reserved. A later old-game edit or an erase must never silently resurrect progress.
+2. Write a payload contract, bounded validator, version policy and migration map. Preserve original bytes. Inventory twice and follow the [first import rules](SAVE-SPEC.md#legacy-and-payload-evolution). Check for a single notice after a clean import and desktop review for a damaged backup. Simulate cancellation, changed inputs, a failed transaction and a second launch. Keep damaged slots reserved. A later old-game edit or an erase must never silently resurrect progress.
 3. Implement one [save API](SAVE-SPEC.md) adapter and a tested browser or legacy-host path. Define semantics for shared links and older schemas. Exercise acknowledgments, checkpoints, queue draining, rapid resume, no space and stale tokens.
 4. Check the exact same package through local install, shop preview and update on both hosts. Run the [native matrix](save-checks.md) with each game, including different slot positions, replay, unexported divergence, controller inspection, desktop confirmations, history and rollback. Attach a testable transfer guide and a concise migration warning.
 5. Keep release work separate. Prepare version changes, digests, release notes and catalog edits only after game and host reviews. Recheck every pin, use the same tested game bytes, and coordinate the host, game, catalog and eventual website changes.

@@ -60,13 +60,17 @@ Save during play. On Home or close, freeze input, request one synchronous final 
 
 ### Legacy and payload evolution
 
-Read only allowlisted keys for a reviewed game adapter. Inventory twice in the original game origin. Bind approval to the exact inventory and installation. A read error differs from an absent key. Obtain consent where needed and atomically adopt all eligible files once. Reserve damaged and unsupported slots. Keep original keys unchanged by migration. Abort on changed input, failure or cancellation. Preserve later legacy changes separately after review. Never resurrect a retired ID or start over on a downgrade.
+Read only allowlisted keys for the game being opened, in its original storage origin. Inventory twice and bind the decision to the exact installation, catalog generation, source copies and validated proposals. A read error differs from an absent key. Abort on changed input, failure or cancellation. Atomically adopt all eligible files once and leave the original keys untouched. Never resurrect a retired ID or start over on a downgrade.
+
+In TeleOS 3.0.1 the host can do this automatically for Comet Run and the four schema 1 adapters below. The game must have no catalog in this profile, at least one readable file and a valid proposal or pilot for every nonempty slot. A damaged companion copy requires review even if a fallback works. After a successful automatic commit, show a brief count of imported saves without taking input or leaving full screen. Keep the receipt private to the host. Empty inventories and unchanged launches need no notice.
+
+Use windowed desktop review with **Cancel** selected for damaged or unsupported data, later changes to original files and a change of installation source. Identify the affected slots and explain what continuing will do. On initial adoption reserve unreadable slots. After adoption, preserve readable edits as pinned copies in Save History and keep active saves intact. Only an explicit initial cancellation can leave the game using its original files. A full-screen restriction never implies cancellation. Manual imports, restore and erasure keep their own confirmation rules.
 
 Comet Run adopts only `comet.pilot.1.1` through `comet.pilot.1.6`. `comet.lastPilot`, `record` and `comet.race.*` stay local. The pilot includes campaign state, historical course order, sparse progress, Hangar, ghosts and the mid-flight layout. Unrecognized circuit versions stay protected. Games without an adapter keep their own saves. Never scan arbitrary web storage or treat custom game exports as TeleOS packages.
 
 ### Reviewed adoption adapters
 
-In schema 1 each entry below has a fixed recovery set. The game can propose data only for its own slot. The host defines the exact ordered key names, reads the existing origin, checks each raw string with the strict JSON decoder and binds every copy and the proposed payload to the two-pass approval. Unknown or unreadable data stays protected. Never execute a game decoder in Settings or when previewing an import.
+In schema 1 each entry below has a fixed recovery set. The game can propose data only for its own slot. The host defines the exact ordered key names, reads the existing origin, checks each raw string with the strict JSON decoder and compares every copy and the proposed payload across both passes. Unknown or unreadable data stays protected. Never execute a game decoder in Settings or when previewing an import.
 
 | Cartridge | Original recovery sets | Selection and validation |
 | --- | --- | --- |
