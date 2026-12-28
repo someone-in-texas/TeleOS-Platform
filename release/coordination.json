@@ -15,16 +15,16 @@
   },
   "implementations": {
     "mac": {
-      "version": "3.0.1", "build": 23,
-      "revision": "7d15f3a0fbdcd82290b489e15e8979f237b7867d",
+      "version": "3.0.1", "build": 24,
+      "revision": "9148132a1d6d32cee1d44fba02f27d49b28bb1ed",
       "state": "development",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
       "targets": {"mac": {"support": "official", "evidence": "probe"}}
     },
     "universal": {
-      "version": "3.0.1", "build": 93,
-      "revision": "b1ad61d0d5dfd8d3404b18970d5afd3f90742ebf",
+      "version": "3.0.1", "build": 94,
+      "revision": "3dbc9d846aac7ae705f9c98a3a5816fd37300002",
       "state": "development",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1, "bundle": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
