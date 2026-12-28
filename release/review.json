@@ -2,18 +2,18 @@
   "format": 1,
   "policy": "f1d346b8ec0ea87eb124f3a297095a71057cfdada8f90fe0c84334fdcf9c9b3e",
   "candidates": {
-    "mac": "a975714d529d7f6a1937ba1f6787cdfbc6b80f5f",
-    "universal": "733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04"
+    "mac": "65a2a118ff8d23734bd50a681121dd61d11a1ae5",
+    "universal": "62be8cbe411776c63556ace9fc81be338d52da91"
   },
   "decisions": {
-    "comparisons": "approved",
-    "clean-setup": "approved",
-    "limitations": "approved",
-    "preview-label": "approved",
+    "comparisons": "pending",
+    "clean-setup": "pending",
+    "limitations": "pending",
+    "preview-label": "pending",
     "distribution": "pending",
     "maintainer": "pending",
-    "audit": "approved",
-    "authorization": "approved"
+    "audit": "pending",
+    "authorization": "pending"
   },
   "reports": [
     {

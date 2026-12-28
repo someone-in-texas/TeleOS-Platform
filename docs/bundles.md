@@ -28,7 +28,11 @@ Platform reads only the pinned public commit into a temporary export. [Productio
 
 ## Default game selection
 
-The normal Universal build uses the official selection offline. Its `reference/mac/bundle/` contains exactly the 70 approved Mac inputs, including the two legal files. After validating those originals, the application build applies the reviewed [Comet Run save changes](gallery-saves.md) and checks the resulting game digest. Never substitute that changed package for the historical reference. Compare the final host cartridges before a release. Other Gallery titles remain individual downloads.
+The normal Universal build uses the official selection offline. Its `reference/mac/bundle/` contains exactly the 70 approved Mac inputs, including the two legal files. Keep this historical selection intact when updating a game.
+
+In the 3.0.1 candidates, Universal verifies that selection, then substitutes the reviewed [Comet Run starter](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/blob/main/docs/DISTRIBUTION.md) for production. Mac and Universal carry the same offline archive and installer record. Each host builds on its own. No second checkout is needed.
+
+On first setup the host looks for the highest newer release compatible with its TeleOS version. It checks repository identity, package size, SHA-256, paths and cartridge metadata before installing. If that fails, the verified local package works offline. The game has one Home entry in `MyCartridges`. Existing projects and [pilot data](gallery-saves.md) take priority. Test both an upgrade from the former `Cartridges` layout and a clean install. Remove the game, restart, then reinstall from the Game Gallery. A restart must respect removal. Other Gallery titles remain individual downloads.
 
 For console development, offer the [Signal Bench check](agent-console-development.md#try-signal-bench) in a separate development copy. The test cartridge and Test Pad stay out of the normal player selection. Launching a different build does not authorize any install, migration or deletion.
 

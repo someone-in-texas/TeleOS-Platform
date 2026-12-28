@@ -2,7 +2,7 @@
   "format": 1,
   "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
   "product": {
-    "version": "3.0.0",
+    "version": "3.0.1",
     "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
     "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"]
   },
@@ -15,24 +15,24 @@
   },
   "implementations": {
     "mac": {
-      "version": "3.0.0", "build": 21,
-      "revision": "a975714d529d7f6a1937ba1f6787cdfbc6b80f5f",
-      "state": "published",
+      "version": "3.0.1", "build": 22,
+      "revision": "65a2a118ff8d23734bd50a681121dd61d11a1ae5",
+      "state": "development",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
       "targets": {"mac": {"support": "official", "evidence": "probe"}}
     },
     "universal": {
-      "version": "0.0.0", "build": 91,
-      "revision": "733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04",
+      "version": "3.0.1", "build": 92,
+      "revision": "62be8cbe411776c63556ace9fc81be338d52da91",
       "state": "development",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1, "bundle": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
       "targets": {
-        "windows-x64": {"support": "primary", "evidence": "virtualized"},
-        "windows-arm64": {"support": "primary", "evidence": "virtualized"},
-        "linux-x64": {"support": "primary", "evidence": "virtualized"},
-        "linux-arm64": {"support": "primary", "evidence": "virtualized"},
+        "windows-x64": {"support": "primary", "evidence": "payload"},
+        "windows-arm64": {"support": "primary", "evidence": "payload"},
+        "linux-x64": {"support": "primary", "evidence": "payload"},
+        "linux-arm64": {"support": "primary", "evidence": "payload"},
         "macos-x64": {"support": "development", "evidence": "payload"},
         "macos-arm64": {"support": "development", "evidence": "probe"}
       }

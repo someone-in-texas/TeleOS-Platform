@@ -1,5 +1,13 @@
 # Universal Saves rollout for the TeleOS Game Gallery
 
+## TeleOS 3.0.1 candidates · 28 December 2026
+
+The two Comet Run placements in [Game Gallery 1.2.2](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/0d1e97f541cb8dbecc6dcf300ad140ffe5aaac98) select the root of [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/9599a1be98695ce49ab1794d09375ae8f342e2c8). The other four games retain their existing versions. The change of source keeps `teleos.comet-run`, the schema 1 validator, all six pilot slots and the Home icon. [Both hosts](bundles.md#default-game-selection) carry the same 89 package files, including the license and notice.
+
+Test a synthetic pilot from 4.1.0, resume a checkpoint, remove the game while keeping saves, reinstall from the Gallery and load the same slot. Repeat on both hosts. Keep an original copy and verify that a custom project with the same ID is never overwritten.
+
+## Published rollout
+
 **27 December 2026.** All five games in [TeleOS Game Gallery 1.2.1](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/4be6c5bd381f4e9cb8ebd6fca56d5306b7027330) support [Universal Saves v1](SAVE-SPEC.md). Each listing points to a version newer than the one in Gallery 1.2.0. Repeated placements use the same cartridge ID and source revision.
 
 Use [TeleOS 3.0 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) or the [Universal development preview](universal-progress.md#preview-status) for managed saves. Back up existing progress before importing. After a game offers to bring older progress into TeleOS, open it and check the result before removing any original files.

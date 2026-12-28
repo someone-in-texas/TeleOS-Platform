@@ -9,7 +9,7 @@ Ask what the contributor wants to try if their goal is unclear. Explain the rele
 | Interest | Where to start |
 | --- | --- |
 | Try a PC or controller | Offer Universal’s [Compatibility Check](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/testing.md) and let the tester decide whether to share the report. |
-| Change Windows or Linux behavior | Use a separate [Universal](https://github.com/someone-in-texas/TeleOS-Universal) checkout and its [contributor guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-console-development.md). |
+| Change Windows or Linux behavior | Use a separate [Universal](https://github.com/someone-in-texas/TeleOS-Universal) checkout. Read [AGENTS.md](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/AGENTS.md) and follow its contributor confirmation before source changes. Then use the [contributor guide](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/agent-console-development.md). |
 | Change the Mac console | Use a fresh [Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) source checkout on macOS. Read [AGENTS.md](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/AGENTS.md) first and follow its contributor confirmation before source changes. |
 | Improve a shared contract or compare editions | Use [Platform's working agreement](../AGENTS.md), [workspace guide](workspace.md) and [parity inventory](../parity/README.md). Begin with the checked-in pin and the relevant rows. |
 

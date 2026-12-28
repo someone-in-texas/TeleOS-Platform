@@ -58,7 +58,6 @@ class CoordinationTests(unittest.TestCase):
             lambda r: r["product"]["capabilities"].append("home"),
             lambda r: r["published"]["mac"].update(tag="v9.0.0"),
             lambda r: r["published"]["mac"].update(published="2026-13-32T00:00:00Z"),
-            lambda r: r["published"]["mac"].update(revision="a" * 40),
             lambda r: r["implementations"]["universal"].update(state="published"),
             lambda r: r["implementations"]["universal"].update(build=0),
             lambda r: r["implementations"]["universal"].update(revision="0" * 40),
@@ -71,6 +70,16 @@ class CoordinationTests(unittest.TestCase):
             edit(record)
             with self.assertRaises((Problem, Invalid)):
                 release.assess(record)
+
+    def test_published_host_requires_its_exact_public_revision(self):
+        # The working candidate can already be a later build.
+        entry = self.record["published"]["mac"]
+        host = self.record["implementations"]["mac"]
+        host.update({key: entry[key] for key in release.IDENTITY}, state="published")
+        release.assess(self.record)
+        entry.update(revision="a" * 40)
+        with self.assertRaisesRegex(Problem, "matching published record|published Mac tag or revision changed"):
+            release.assess(self.record)
 
     def test_independent_platform_rebuild(self):
         self.host.update(version="2.1.0", build=6, state="candidate")
