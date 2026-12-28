@@ -24,7 +24,7 @@
     },
     "universal": {
       "version": "3.0.1", "build": 92,
-      "revision": "62be8cbe411776c63556ace9fc81be338d52da91",
+      "revision": "0de6582cd60a2e6add4170fb8c090803927ef241",
       "state": "development",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1, "bundle": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
