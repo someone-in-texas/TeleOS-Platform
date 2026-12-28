@@ -16,7 +16,7 @@
   "implementations": {
     "mac": {
       "version": "3.0.1", "build": 22,
-      "revision": "50f6489add0e154e1cb581502441a954a3f73c62",
+      "revision": "f386919ec475485bb40254d92d9790eafb872f1d",
       "state": "development",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
