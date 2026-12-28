@@ -2,7 +2,7 @@
 
 ## TeleOS 3.0.1 candidates · 28 December 2026
 
-The two Comet Run placements in [Game Gallery 1.2.2](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/0d1e97f541cb8dbecc6dcf300ad140ffe5aaac98) select the root of [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/9599a1be98695ce49ab1794d09375ae8f342e2c8). The other four games retain their existing versions. The change of source keeps `teleos.comet-run`, the schema 1 validator, all six pilot slots and the Home icon. [Both hosts](bundles.md#default-game-selection) carry the same 89 package files, including the license and notice.
+The two Comet Run placements in [Game Gallery 1.2.2](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/cee402e1a1d1b06b0fa1ca5c9fccdea1f473f236) select the root of [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/b0d4a3089df35c67f3e0180a6b70256726ba7aaa). The other four games retain their existing versions. The change of source keeps `teleos.comet-run`, the schema 1 validator, all six pilot slots and the Home icon. [Both hosts](bundles.md#default-game-selection) carry the same 105 package files, including the license and notice.
 
 Test a synthetic pilot from 4.1.0, resume a checkpoint, remove the game while keeping saves, reinstall from the Gallery and load the same slot. Repeat on both hosts. Keep an original copy and verify that a custom project with the same ID is never overwritten.
 
