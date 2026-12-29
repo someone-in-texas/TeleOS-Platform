@@ -25,11 +25,11 @@ class Decisions(unittest.TestCase):
         self.record = read_json(release.DEFAULT)
         self.record["review"] = "approved"
         product = self.record["product"]
-        product["version"] = "3.0.0"
         product["contracts"]["saves"] = 1
         product["capabilities"] = sorted(r.CAPABILITIES)
         for name, host in self.record["implementations"].items():
-            host.update(deepcopy(product), revision=self.review["candidates"][name], state="candidate", build=171)
+            host.update(deepcopy(product), revision=self.review["candidates"][name],
+                        state="candidate", build=host["build"] + 1)
         directory = TemporaryDirectory(dir=scratch())
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
@@ -45,7 +45,7 @@ class Decisions(unittest.TestCase):
                      helper=proc("1.0"), app=None)
         if mac:
             procs = dict.fromkeys(procs)
-            procs["app"] = proc("3.0.0")
+            procs["app"] = proc(self.record["product"]["version"])
         rows = ev.scope(self.policy, target)
         if keys is None:
             keys = [k for k, row in rows.items() if physical or row["tier"] != 3]
