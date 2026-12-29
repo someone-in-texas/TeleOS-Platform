@@ -47,12 +47,13 @@ function saveService(host) {
     if (damaged.length) reason.push(damaged.join(', ') + ' may be damaged.')
     if (unsupported.length) reason.push(unsupported.join(', ') +
       (unsupported.length === 1 ? ' uses' : ' use') + ' a format this version cannot read.')
+    if (!info.adopted && info.blocked) reason.push(info.blocked === 1 ?
+      'New saves cannot use that slot.' : 'New saves cannot use those slots.')
     if (recovered.length) reason.push('TeleOS could only read some copies of ' + recovered.join(', ') + '.')
     if (info.adopted) {
       if (info.changed) reason.push('The original files changed. Your current saves will stay active.')
       if (info.readable) reason.push('Continue keeps the readable changes as pinned copies in History.')
     } else {
-      if (damaged.length || unsupported.length) reason.push('Those slots will stay protected.')
       if (info.readable) reason.push('Continue copies ' + info.readable +
         (info.readable === 1 ? ' readable file' : ' readable files') + ' into Save Data.')
       else reason.push('No files can be imported. Continue uses Save Data for new progress.')

@@ -496,6 +496,7 @@ test('S06 problems name the affected files, cancel is lossless and later changes
   assert.equal(review.ask,'adopt')
   assert.match(review.reason,/File 2 may be damaged/)
   assert.match(review.reason,/File 3 uses a format/)
+  assert.match(review.reason,/New saves cannot use those slots/)
   assert.match(review.reason,/1 readable file/)
   assert.doesNotMatch(review.reason,/Ivy|0 protected/)
   assert.throws(()=>first.send({method:'adopt',values}),{code:'STALE'})
@@ -518,6 +519,16 @@ test('S06 problems name the affected files, cancel is lossless and later changes
   const moved=d.begin({...comet,source:'different game source'})
   assert.match(moved.send({method:'inventory',values}).reason,/trust this replacement game/)
   assert.deepEqual(moved.call('cancel',{legacy:true}),{error:'CANCELLED'})
+})
+
+test('S06 one unreadable file explains the unavailable slot and leaves the original active on Cancel',()=>{
+  const d=harness(),{send,call}=d.begin(comet)
+  const review=send({method:'inventory',values:[null,null,'?',null,null,null]})
+  assert.equal(review.ask,'adopt')
+  assert.match(review.reason,/File 3 may be damaged\. New saves cannot use that slot\./)
+  assert.match(review.reason,/No files can be imported/)
+  assert.deepEqual(call('cancel',{legacy:true}),{error:'LEGACY'})
+  assert.equal(d.state.data.size,0)
 })
 
 test('S08/S11 main frame service binds authority, checkpoints advance a single accepted chain and late calls fail',async()=>{
@@ -952,6 +963,7 @@ test('S06 damaged companions require review and a changed backup or proposal inv
   assert.equal(review.ask,'adopt')
   assert.match(review.reason,/some copies of Willow Journey/)
   assert.match(review.reason,/Backup/)
+  assert.doesNotMatch(review.reason,/cannot use that slot/)
   for (const change of [f=>{f.copies[0][2]='{}'},f=>{f.values[0].label='New name'}]) {
     const f=files()
     assert.deepEqual(f.read('inventory'),{value:true})
