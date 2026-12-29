@@ -6,13 +6,11 @@
 
 ## Preview status
 
-**3.0.1 build 96 · development.** Both hosts now install the [independently maintained starter](bundles.md#default-game-selection). [Clean first imports](save-data.md#older-games-and-rollback) show a four-second notice during play. The Universal candidate has payload checks for all six targets and a development probe on Apple silicon. Repeat the Windows and Linux checks on this revision. The virtual desktop results below apply to build 91.
+**[Universal 3.0.1 build 96](https://github.com/someone-in-texas/TeleOS-Universal/blob/d186f664f7f6072b14ad9746290ffa98a8674098/README.md#how-to-install) · development preview.** Mac and Universal install the [independently maintained Comet Run](bundles.md#default-game-selection). [Clean first imports](save-data.md#older-games-and-rollback) show a four-second notice during play.
 
-### Published preview
+### Preview verification
 
-**[Universal development preview](https://github.com/someone-in-texas/TeleOS-Universal/blob/733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04/README.md#how-to-install)** · 0.0.0 build 91 · 27 December 2026
-
-The [full verification run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/52184439204) tested the documented player setup, Comet Run, [Settings](settings.md), [saves](save-checks.md) and recovery from interrupted updates. Four hosts exchanged synthetic saves across all 16 origin and destination pairs. Each desktop also checked a clean source checkout and the notices included with it.
+The [full verification run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/52416827820) tested the documented setup, Comet Run, the Gallery, [Settings](settings.md), [saves](save-checks.md) and recovery from interrupted updates. Each virtual desktop exported a synthetic pilot and checked all four exports, covering all 16 transfer routes.
 
 | Virtual desktop | Tier 1 | Tier 2 |
 | --- | --- | --- |
@@ -23,7 +21,7 @@ The [full verification run](https://github.com/someone-in-texas/TeleOS-Universal
 
 All four still need visual comparisons across window sizes, a native menu comparison and a complete keyboard walkthrough. The Linux virtual displays lacked WebGL for the shader test. Ubuntu 24.04 ran the transfer checks only. If the desktop fails to start there, keep the system sandbox enabled. Windows Server cannot establish Windows 11 desktop behavior.
 
-The [build 91 review](https://github.com/someone-in-texas/TeleOS-Platform/blob/cb4b05e617a37ad9e268403381dbd563e23dec8f/release/review.json) covers that development preview only. Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04/docs/testing.md).
+Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. A separate Apple silicon development run exercised the packaged console and offline game. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/d186f664f7f6072b14ad9746290ffa98a8674098/docs/testing.md) or [the earlier build 91 results](https://github.com/someone-in-texas/TeleOS-Platform/blob/cb4b05e617a37ad9e268403381dbd563e23dec8f/docs/universal-progress.md#preview-status).
 
 [TeleOS 3.0.0 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) is the official Mac release. The [coordination record](../release/coordination.json) records the published build 21 separately from the build 27 candidate. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
 

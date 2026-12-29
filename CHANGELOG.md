@@ -6,7 +6,7 @@
 - The Home icon, controller mappings and [six pilot slots](docs/gallery-saves.md) carry over. Remove the game from the library or reinstall it through the Game Gallery.
 - Open a supported game with older saves to [bring progress into Save Data](docs/save-data.md#older-games-and-rollback). A clean first import shows a checkmark and keeps the originals. When progress needs review, the window explains which files need attention and starts on Cancel.
 - Universal now asks for the same [contributor confirmation](docs/agent-console-development.md) as Mac. New checkouts start with contributor mode off.
-- [Candidate checks](parity/README.md#candidate-evidence) start a fresh review. The December 27 results remain available for the earlier builds.
+- Universal build 96 passed every critical software check on the four [Windows and Linux virtual desktops](docs/universal-progress.md#preview-status), including all 16 save transfers. The [dashboard](parity/README.md#candidate-evidence) lists the remaining hardware checks.
 
 ## TeleOS 3.0 for Mac and the Universal development preview · 27 December 2026
 
