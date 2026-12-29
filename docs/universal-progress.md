@@ -6,7 +6,7 @@
 
 ## Preview status
 
-**3.0.1 build 95 · development.** Both hosts now install the [independently maintained starter](bundles.md#default-game-selection). The Universal candidate has payload checks for all six targets and a development probe on Apple silicon. Repeat the Windows and Linux checks on this revision. The virtual desktop results below apply to build 91.
+**3.0.1 build 96 · development.** Both hosts now install the [independently maintained starter](bundles.md#default-game-selection). [Clean first imports](save-data.md#older-games-and-rollback) show a four-second notice during play. The Universal candidate has payload checks for all six targets and a development probe on Apple silicon. Repeat the Windows and Linux checks on this revision. The virtual desktop results below apply to build 91.
 
 ### Published preview
 
@@ -25,7 +25,7 @@ All four still need visual comparisons across window sizes, a native menu compar
 
 The [build 91 review](https://github.com/someone-in-texas/TeleOS-Platform/blob/cb4b05e617a37ad9e268403381dbd563e23dec8f/release/review.json) covers that development preview only. Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04/docs/testing.md).
 
-[TeleOS 3.0.0 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) is the official Mac release. The [coordination record](../release/coordination.json) records the published build 21 separately from the build 25 candidate. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
+[TeleOS 3.0.0 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) is the official Mac release. The [coordination record](../release/coordination.json) records the published build 21 separately from the build 26 candidate. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
 
 ## Earlier checkpoints
 
