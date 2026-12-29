@@ -1,5 +1,9 @@
 # Universal Saves rollout for the TeleOS Game Gallery
 
+## TeleOS 3.0.2 development
+
+Splitstone 1.3.1, Soccer Breaker 1.1.1, Lantern Isles 1.4.1 and Sustain 1.3.1 declare their [own source keys and limits](save-migration.md). The same game decoders and schema 1 validators remain in use. Check the first review in a window with Cancel selected. The published Gallery pins below are unchanged. Keep testing those unmodified versions and the bundled game.
+
 ## TeleOS 3.0.1 · 29 December 2026
 
 The two Comet Run placements in [Game Gallery 1.2.2](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/1a9021fcd656c63bcdce39b9383766e200dcd0e9) select the root of [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/91a4250f5a5adeff37ee7ddf550b48f5dfb5940d). The other four games retain their existing versions. The change of source keeps `teleos.comet-run`, the schema 1 validator, all six pilot slots and the Home icon. [Both hosts](bundles.md#default-game-selection) carry the same 105 package files, including the license and notice.

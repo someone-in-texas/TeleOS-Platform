@@ -68,9 +68,17 @@ Use windowed desktop review with **Cancel** selected for damaged or unsupported 
 
 Comet Run adopts only `comet.pilot.1.1` through `comet.pilot.1.6`. `comet.lastPilot`, `record` and `comet.race.*` stay local. The pilot includes campaign state, historical course order, sparse progress, Hangar, ghosts and the mid-flight layout. Unrecognized circuit versions stay protected. Games without an adapter keep their own saves. Never scan arbitrary web storage or treat custom game exports as TeleOS packages.
 
+### Cartridge migration declaration
+
+The optional [saveMigration version 1 declaration and decoder](save-migration.md) is available in TeleOS 3.0.2. The closed JSON grammar is checked by the [offline reader](../contract/validators.py) and [runtime validator](../contract/saves/v1/SaveValidator.js). It adds no save API member. The game supplies the ordered recovery sets, size and version ceilings, optional receipt keys and decoder. A declaration replaces the older fallback in full. Only the game main document receives the synchronous event. Neither imports nor Settings execute cartridge code.
+
+Review every new declared transfer in a window with Cancel first, even when all originals are readable. Show the selected key, destination, label, protected entries and conflicts. Bind the decision to the installation, catalog generation, ordered source and receipt digests, chosen copy, status, label and validated payload. A missing decoder, changed input or failed read cannot commit. Revalidate before the atomic transaction. Keep the original keys read-only.
+
+Track adoption by installation, slot, ordered source keys and input digest separately from import receipts. Recognize the matching positional receipt from older releases. A prior catalog never becomes a clean first adoption. Preserve active saves and reserve changed readable copies in pinned History. A lost acknowledgement, erasure or replay of an older accepted input cannot silently place it back in play. Roll back progress and receipt together on failure.
+
 ### Reviewed adoption adapters
 
-In schema 1 each entry below has a fixed recovery set. The game can propose data only for its own slot. The host defines the exact ordered key names, reads the existing origin, checks each raw string with the strict JSON decoder and compares every copy and the proposed payload across both passes. Unknown or unreadable data stays protected. Never execute a game decoder in Settings or when previewing an import.
+The following schema 1 releases shipped before the declaration. [Frozen compatibility rules](../contract/saves/v1/SaveLegacy.js) preserve their approved recovery sets, pilot conversion, import checks, labels and privacy notices. Keep new games out of this list. For these old packages only, the host defines the ordered key names, reads the existing origin, checks each raw string with the strict JSON decoder and compares every copy and the proposed payload across both passes. Unknown or unreadable data stays protected. Never execute a game decoder in Settings or when previewing an import.
 
 | Cartridge | Original recovery sets | Selection and validation |
 | --- | --- | --- |
@@ -79,7 +87,7 @@ In schema 1 each entry below has a fixed recovery set. The game can propose data
 | `games.lantern-isles` | `lantern-isles.NAME`, `.bak` and `.tmp` for willow, alder and birch, then `lantern-isles.mindfulness.NAME` for each | Journeys occupy 1–3, calendars 4–6. Each calendar is a separate identity. Validate dates and activity IDs. Restrict all placement, return and restore paths to the matching kind. |
 | `games.sustain` | `sustain.story` and `sustain.first` | One cassette carries a current walk and an optional first completed recording. Preserve music, traces and timing. An invalid component protects the cassette. |
 
-The private first-open hook for these four existing games is the synchronous main-frame event `teleos:saves-legacy-v1`. Register before the first `list()` and unregister when it settles. The event supplies `slot`, ordered `copies`, per-copy `states` and a single `propose` callback. A proposal either chooses a valid zero-based source index and returns a label and complete payload, or reports damaged or unsupported data. A future version protects the whole recovery set. The host rechecks local values after the callback and compares the reviewed inventory again before commit. Refusing initial adoption is distinct from refusing a later source change. This hook grants no new public game methods or arbitrary key access. A new game needs only the declared API. An existing game's migration needs a separately reviewed adapter.
+The existing main-frame decoder event is also used by the declared path. The [cartridge migration guide](save-migration.md) specifies the input states, proposal fields and receipt behavior. New games without old progress need only the save declaration and normal API.
 
 Independent files are normally interchangeable. The Lantern Isles schema explicitly distinguishes journey and calendar payloads. A forged placement or a cross-kind identity is invalid. Export Selected can include a calendar without a journey. Back Up All Saves includes all eligible active calendars and warns about private activity dates. Never attach device preferences to a portable calendar.
 

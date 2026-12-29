@@ -30,6 +30,10 @@ The development run uses an Apple M5 on macOS 27.2.1, arm64, native Swift/WebKit
 
 ## Check the first import
 
+For a 3.0.2 [declared transfer](save-migration.md), start in a window. Use an unrelated synthetic ID and repeat with each updated game. Confirm that only the named keys are read and Cancel comes first. Check the source key, chosen copy, destination, label and conflicts. Try changing a backup, marker, validator or manifest while reviewing. Check interruption before and after commit, an existing catalog without an adoption ledger, a recognized game receipt, deletion and returning to an earlier installation. Reopen twice and compare active files, original bytes, History and receipts.
+
+For the previously shipped cartridges, keep the automatic checks below.
+
 1. Use a fresh profile for each [reviewed adapter](SAVE-SPEC.md#legacy-and-payload-evolution). Start with readable synthetic progress in the game's old storage. Open it in full screen. Expect one checkmark and the correct number of files after the copy. Check that input stays in the game, the originals are unchanged and the game can read the new saves. Reopen and verify no second import or notice. Try an empty profile and expect no notice.
 2. Repeat with a damaged file, an unsupported format and a damaged companion alongside a readable fallback. In a normal window check that the review identifies the issue and defaults to **Cancel**. Cancel the first import and verify the original storage stays active. Continue on another launch and verify readable files and reserved slots. Full screen must never approve or cancel a review for the player.
 3. After adoption, change an original file and review it. Confirm that readable changes go to pinned history and the active save stays intact. Check the trust warning for a change of installation source. Change an input between checks and simulate a failed commit in separate runs. Neither may produce a success notice or a partial import.
