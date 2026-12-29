@@ -25,7 +25,7 @@ All four still need visual comparisons across window sizes, a native menu compar
 
 The [build 91 review](https://github.com/someone-in-texas/TeleOS-Platform/blob/cb4b05e617a37ad9e268403381dbd563e23dec8f/release/review.json) covers that development preview only. Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/733c9e4ea7bb0d3ad9a8e21b4d3a201520290b04/docs/testing.md).
 
-[TeleOS 3.0.0 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) is the official Mac release. The [coordination record](../release/coordination.json) records the published build 21 separately from the build 26 candidate. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
+[TeleOS 3.0.0 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.0) is the official Mac release. The [coordination record](../release/coordination.json) records the published build 21 separately from the build 27 candidate. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
 
 ## Earlier checkpoints
 
