@@ -19,7 +19,7 @@ Use the chosen game project and disposable progress. Use an isolated browser pro
 ## Quick pass
 
 1. Start at the nearest useful point. Check the changed behavior and one likely failure. Look for missing assets and new errors.
-2. For a menu edit, enter with a controller or simulated pad. Leave the pointer still. From the changed control and its immediate neighbors, try each relevant arrow, reverse it and check the landing. Activate once, cancel and reopen. If the action opens a prompt, hold the opening button across the transition. Verify the focus is still visible.
+2. For a menu edit, enter with a controller or simulated pad. Leave the pointer still. From the changed control and its immediate neighbors, try each relevant arrow, reverse it and check the landing. Activate once, cancel and reopen. If the action opens a prompt, [hold through the transition and try rapid taps](#catch-accidental-presses-across-screens). The question should stay visible and wait for a fresh press.
 3. For a gameplay edit, play the changed moment, retry once and leave cleanly. For a save edit, use a fictional slot and check it after a cold reopen.
 4. Give the author the shortest useful result. Include the path to reproduce a failure. Save broader coverage for when it helps.
 
