@@ -20,25 +20,28 @@ class ManifestTests(unittest.TestCase):
         label = "site/validators/pilot-v1.json"
         asset = (ROOT / "contract/saves/v1/fixtures/pilot-v1.json").read_bytes()
         for shop in (False, True):
-            def admit(xml, raw=asset):
+            def admit(xml, raw=asset, sources=None):
                 game = manifest.replace(b"</cartridge>", xml + b"</cartridge>")
-                return m.cartridge(m.parse(game, "cartridge"), {**data, label: raw}, shop)
+                inputs = {**data, label: raw}
+                if sources is not None:
+                    inputs["site/teleos-save-migration.json"] = sources
+                return m.cartridge(m.parse(game, "cartridge"), inputs, shop)
             self.assertEqual(admit(declaration)[0], "example.bench")
             self.assertEqual(admit(declaration.replace(b'independent', b'shared').replace(b'"6"', b'"1"'))[0],
                              "example.bench")
-            migration = (b'<saveMigration>{"version":1,"slots":[{"slot":6,"keys":["progress","fallback"],'
-                         b'"maxBytes":4096,"versions":{"format":2},"receipt":"old.6"}]}</saveMigration>')
-            self.assertEqual(admit(declaration + migration)[0], "example.bench")
-            for bad in [migration * 2, migration.replace(b'fallback', b'progress'),
+            migration = (b'{"version":1,"slots":[{"slot":6,"keys":["progress","fallback"],'
+                         b'"maxBytes":4096,"versions":{"format":2},"receipt":"old.6"}]}')
+            self.assertEqual(admit(declaration, sources=migration)[0], "example.bench")
+            for bad in [b'', b' ' * 32769, b'\xff', migration * 2, migration.replace(b'fallback', b'progress'),
                         migration.replace(b'old.6', b'progress'), migration.replace(b'4096', b'8388609'),
                         migration.replace(b'"format":2', b'"format":false'), migration.replace(b':6', b':7'),
                         migration.replace(b'progress', b'https://other'), migration.replace(b':1,', b':2,'),
                         migration.replace(b':1,', b':1,"version":1,'),
                         migration.replace(b'"slot"', b'"origin":"other","slot"')]:
                 with self.assertRaises(Invalid):
-                    admit(declaration + bad)
+                    admit(declaration, sources=bad)
             with self.assertRaises(Invalid):
-                admit(migration)
+                admit(b"", sources=migration)
             for xml in [declaration * 2, declaration.replace(b"independent", b"shared"),
                         declaration.replace(b'"6"', b'"33"'), declaration.replace(b'api="1"', b'api="2"'),
                         declaration.replace(b'validators/', b'../'), declaration.replace(b'/pilot', b'/missing')]:

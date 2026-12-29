@@ -70,7 +70,7 @@ Comet Run adopts only `comet.pilot.1.1` through `comet.pilot.1.6`. `comet.lastPi
 
 ### Cartridge migration declaration
 
-The optional [saveMigration version 1 declaration and decoder](save-migration.md) is available in TeleOS 3.0.2. The closed JSON grammar is checked by the [offline reader](../contract/validators.py) and [runtime validator](../contract/saves/v1/SaveValidator.js). It adds no save API member. The game supplies the ordered recovery sets, size and version ceilings, optional receipt keys and decoder. A declaration replaces the older fallback in full. Only the game main document receives the synchronous event. Neither imports nor Settings execute cartridge code.
+The optional [`teleos-save-migration.json` version 1 declaration and decoder](save-migration.md) is available in TeleOS 3.0.2. The closed JSON grammar is checked by the [offline reader](../contract/validators.py) and [runtime validator](../contract/saves/v1/SaveValidator.js). It adds no save API member. The game supplies the ordered recovery sets, size and version ceilings, optional receipt keys and decoder. A declaration replaces the older fallback in full. Only the game main document receives the synchronous event. Neither imports nor Settings execute cartridge code.
 
 Review every new declared transfer in a window with Cancel first, even when all originals are readable. Show the selected key, destination, label, protected entries and conflicts. Bind the decision to the installation, catalog generation, ordered source and receipt digests, chosen copy, status, label and validated payload. A missing decoder, changed input or failed read cannot commit. Revalidate before the atomic transaction. Keep the original keys read-only.
 

@@ -4,16 +4,27 @@ Use this optional TeleOS 3.0.2 extension when a game already stores progress in 
 
 ## Declare the sources
 
-Add one `saveMigration` element alongside the existing `portableSaves` in `cartridge.xml`. It contains plain JSON data. The example has one file whose validator requires a nonnegative integer score. The game knows how to read version 1 of its older local format.
+Keep the existing `portableSaves` in `cartridge.xml`. The example has one file whose validator requires a nonnegative integer score.
 
 ```xml
 <portableSaves api="1" model="independent" slots="1" schema="1" validator="validators/score-v1.json"/>
-<saveMigration>
-  {"version": 1, "slots": [
-    {"slot": 1, "keys": ["game.score", "game.score.bak"],
-     "labels": ["Score", "Last good copy"], "maxBytes": 4096, "versions": {"version": 1}}
-  ]}
-</saveMigration>
+```
+
+Ship a plain UTF-8 file named **`teleos-save-migration.json`** directly inside the runtime root. For `<runtime type="web" root="site"/>`, that means `site/teleos-save-migration.json`. Include it in builds, ZIPs and shop packages. This keeps the manifest readable by earlier shop and game readers. Only 3.0.2 and later recognize the file. Check the packaged game before publishing. A missing file leaves the game on its previous save path.
+
+```json
+{
+  "version": 1,
+  "slots": [
+    {
+      "slot": 1,
+      "keys": ["game.score", "game.score.bak"],
+      "labels": ["Score", "Last good copy"],
+      "maxBytes": 4096,
+      "versions": {"version": 1}
+    }
+  ]
+}
 ```
 
 - Use one to 32 distinct one-based destinations within the declared capacity. A shared book uses slot 1. Omit slots with no older data.

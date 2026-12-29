@@ -87,12 +87,12 @@ def declaration(attributes):
         check(re.fullmatch("[1-9][0-9]{0,9}", value) and int(value) <= limit, "invalid save " + name)
 
 
-def migration(text, slots):
-    """Mirror saveValidator.migration on a captured manifest, without running game code."""
-    check(text and len(text.encode()) <= 32 * 1024, "missing or oversized save migration")
+def migration(data, slots):
+    """Validate the optional runtime data file without executing the game."""
+    check(0 < len(data) <= 32 * 1024, "missing or oversized save migration")
     try:
-        spec = json.loads(text, object_pairs_hook=unique)
-    except (ValueError, RecursionError) as error:
+        spec = json.loads(data.decode("utf-8"), object_pairs_hook=unique)
+    except (ValueError, RecursionError, UnicodeError) as error:
         raise Invalid("invalid save migration") from error
 
     def number(n, low, high):

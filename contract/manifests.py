@@ -128,7 +128,7 @@ def number(node, name, low, high, default=None):
 
 def cartridge(root, files, shop_listing=False):
     shape(root, "schema id", "title version developer updated genre description controls players runtime "
-          "developerLog icon input updatePolicy repository minimumTeleOSVersion portableSaves saveMigration")
+          "developerLog icon input updatePolicy repository minimumTeleOSVersion portableSaves")
     identity = identifier(root.get("id"))
     field(root, "title", 80, True)
     version = field(root, "version", 32)
@@ -156,10 +156,10 @@ def cartridge(root, files, shop_listing=False):
         shape(saves, "api model slots schema validator")
         validators.declaration(saves.attrib)
         validators.validator(files.get(base + safe(saves.get("validator")), b""))
-    migration = root.find("saveMigration")
+    migration = files.get(base + "teleos-save-migration.json")
     if migration is not None:
-        check(saves is not None and not migration.attrib and not len(migration), "invalid save migration")
-        validators.migration(migration.text, int(saves.get("slots")))
+        check(saves is not None, "save migration requires portableSaves")
+        validators.migration(migration, int(saves.get("slots")))
     entry = runtime.get("entry", "index.html")
     pages = [entry]
     log = root.find("developerLog")
