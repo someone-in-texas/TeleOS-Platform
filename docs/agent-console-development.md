@@ -15,6 +15,14 @@ Ask what the contributor wants to try if their goal is unclear. Explain the rele
 
 Use only the authorized source tree. Check the Git root, both origins, branch, local work and exact files each time. Never enable contributor access in another copy, point a development build at a real library or publish on a contributor’s behalf.
 
+## Keep game rules in cartridges
+
+When a game needs a new feature, describe the capability another cartridge would need and define one contract for both hosts. Put storage keys, conversions, labels and gameplay decisions in the cartridge. Keep authorization, resource limits, validation, confirmations, durable writes and recovery in TeleOS. Run game code only in its game document.
+
+Check identity to enforce ownership and isolate storage. Avoid branching on a particular game ID, title, path, key prefix or file fingerprint to choose console behavior. The installer may name the cartridges it bundles (currently only Comet Run). Bundling gives a game no special runtime privileges.
+
+In review, demonstrate the feature with an unrelated synthetic cartridge and test the older, unmodified packages. If a shipped package still needs a compatibility rule, isolate it, document which releases depend on it and test its removal conditions. Do not extend that list for new games. Examples, fixtures and compatibility reports can name the games they cover.
+
 ## Try Signal Bench
 
 For input or Home and resume work, offer **Signal Bench**. Its visible counter resets when the document reloads. No progress backup is needed for this test game. Comet Run remains the normal bundled game.

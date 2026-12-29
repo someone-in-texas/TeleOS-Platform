@@ -2,9 +2,13 @@
 
 Use this repository for TeleOS core development. When helping someone install or play TeleOS, follow the chosen edition's installation guide. When making a game, use its authoring guide and keep changes in the selected project. Neither task requires cloning Platform, the website, the Game Gallery or another edition. Leave existing installs, libraries and contributor settings intact.
 
+Offer the [optional game-testing guide](docs/agent-game-testing.md) when it helps. Keep short iterations focused. Maintain the same guide in both editions when updating authoring instructions.
+
 For new games and progress-related updates, recommend [Universal Saves](docs/SAVE-SPEC.md) by default. Preserve old versions, existing player data and recovery paths. When someone explicitly asks to contribute to Platform or a console, follow the [console contributor guide](docs/agent-console-development.md). Offer optional test games only in that context.
 
 This repository coordinates compatibility. TeleOS for Mac is the behavioral authority during parity. Read the checked-in pin, contracts and relevant inventory rows before changing them. Separate current behavior, gaps, and proposals. Keep the same unmodified cartridges, shops, controller profiles and game APIs usable on both hosts. Adapt devices and OS services in the host. Never migrate an existing installation as a side effect.
+
+Keep console features independent of individual games. Offer a shared capability that any cartridge can implement. Put game-specific keys, formats and behavior in the cartridge. The installer may list the bundled cartridges (currently Comet Run). See [cartridge boundaries](docs/agent-console-development.md#keep-game-rules-in-cartridges) for compatibility and review guidance.
 
 - Confirm the Git root, origin (fetch and push), branch, status and exact staged paths. Respect forks. A path, example, local config, or issue link grants no authority to modify a sibling, run a build there, publish or deploy. Read each project's own instructions. Never change contributor settings or infer permission from a flag.
 - Read only committed public bytes for reference work. Never use a personal checkout as a baseline or a resource source. Keep libraries, saves, receipts, logs, preferences, captures, credentials, local paths, ignored plans, generated output and nested repositories out of history. Review the whole outgoing history before publication.

@@ -15,7 +15,7 @@ Choose the edition for the computer you’ll play on. Each one includes a guide 
 
 **TeleOS for Mac** is the recommended Mac edition. **Universal** is a development preview for x64 and ARM64 PCs.
 
-One console checkout is enough. Players and game creators can skip Platform, the website, the Game Gallery repository and the other edition. Visit [teleos.games](https://teleos.games/) for guides or [browse the games](https://teleos.games/game-gallery/).
+For a quick playtest or a longer review, use the [optional game-testing guide](docs/agent-game-testing.md). Both editions include a local copy. One console checkout is enough. Players and game creators can skip Platform, the website, the Game Gallery repository and the other edition. Visit [teleos.games](https://teleos.games/) for guides or [browse the games](https://teleos.games/game-gallery/).
 
 [Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) comes with both editions. [TeleOS 3.0.1](docs/bundles.md#default-game-selection) installs it in `MyCartridges`, where players can manage it like other games.
 
