@@ -1,5 +1,13 @@
 # TeleOS Platform changes
 
+## TeleOS 3.0.2 for Mac and the Universal development preview · 30 December 2026
+
+- [Mac build 29](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) and [Universal preview build 98](https://github.com/someone-in-texas/TeleOS-Universal/blob/e75cb0478c695eb25700dbf858decf135e8e0505/README.md) show the shutdown screen when you close the window or quit. From a cover on Home, press **Up**, then **A** for Power, even in full screen. The controller prompt starts on **Cancel** and explains that TeleOS will try to disconnect supported controllers.
+- In Play Stats, press **A** on a date to reach the totals. Use **Left** and **Right** for Day, Month and All Time. Press **Down** to browse games or **B** to return to the date.
+- Four [Game Gallery updates](docs/gallery-saves.md) use a [cartridge-defined save transfer](docs/save-migration.md). Review the source, destination and conflicts before copying progress. Originals stay in place. Later changes can go into Save History without replacing the active save.
+- The [optional game testing guide](docs/agent-game-testing.md) covers short iterations and full playtests. Check where each direction moves the selection and whether a held button can dismiss a new prompt. [Contributor guidance](docs/agent-console-development.md#keep-game-rules-in-cartridges) explains how to keep game rules in cartridges.
+- Universal passed every critical software check on [four virtual desktops](docs/universal-progress.md#preview-status), including all 16 save transfer routes. Physical device checks remain open.
+
 ## TeleOS 3.0.1 for Mac and the Universal development preview · 29 December 2026
 
 - [Mac build 27](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.1) and [Universal preview build 96](https://github.com/someone-in-texas/TeleOS-Universal/tree/d186f664f7f6072b14ad9746290ffa98a8674098) install [Comet Run 5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) in `MyCartridges`. A compatible newer release can ship independently. Both installers keep the same [offline copy](docs/bundles.md#default-game-selection).

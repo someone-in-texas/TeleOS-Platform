@@ -20,7 +20,7 @@ The first two validate and report. Mac 3.0 and the Universal development preview
 
 ## Check the independent starter
 
-For the 3.0.1 review, compare committed candidate files from each authorized project. This comparison is separate from an ordinary build.
+For the 3.0.2 review, compare committed candidate files from each authorized project. This comparison is separate from an ordinary build.
 
 1. In [Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/blob/main/docs/DISTRIBUTION.md), use `python3 -I -B scripts/package.py COMMIT --check` with the full game revision from the installer index. Compare the byte count and SHA-256 with the archive in Mac `Resources/CometRun.tar` and Universal `reference/CometRun.tar`. Compare both hosts’ local starter records with the matching entry.
 2. Check both placements in the official Gallery against the game revision, repository ID, root manifest and notices. Verify the [save checks](../docs/gallery-saves.md) and the complete [installation and removal cycle](../docs/bundles.md#default-game-selection) with disposable data. Exercise offline setup, an incompatible later release, a damaged download and a newer compatible release.

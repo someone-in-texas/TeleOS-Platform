@@ -1,8 +1,10 @@
 # Universal Saves rollout for the TeleOS Game Gallery
 
-## TeleOS 3.0.2 development
+## TeleOS 3.0.2 · 30 December 2026
 
-Splitstone 1.3.1, Soccer Breaker 1.1.1, Lantern Isles 1.4.1 and Sustain 1.3.1 declare their [own source keys and limits](save-migration.md). The same game decoders and schema 1 validators remain in use. Check the first review in a window with Cancel selected. The published Gallery pins below are unchanged. Keep testing those unmodified versions and the bundled game.
+[Game Gallery 1.2.3](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/d4f60d1031bfd92b2383f74b055f55595f4de880) lists [Splitstone 1.3.1](https://github.com/someone-in-texas/Splitstone-for-TeleOS/releases/tag/v1.3.1), [Soccer Breaker 1.1.1](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/tag/v1.1.1), [Lantern Isles 1.4.1](https://github.com/someone-in-texas/Lantern-Isles-For-TeleOS/releases/tag/v1.4.1) and [Sustain 1.3.1](https://github.com/someone-in-texas/Sustain/releases/tag/v1.3.1). Both hosts include the same catalog for offline browsing. To update an installed game, review its new version in Discover.
+
+Each updated cartridge declares its [own source keys and limits](save-migration.md). Open the game in a window with a keyboard or mouse. Check that **Cancel** is selected first and that the review shows the source, destination and conflicts. After a transfer, change an original and confirm the new copy goes into [Save History](save-data.md#older-games-and-rollback). Test the original game versions too. They still use the earlier schema 1 adapters. Comet Run 5.0.0 remains the bundled game.
 
 ## TeleOS 3.0.1 · 29 December 2026
 

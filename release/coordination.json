@@ -2,29 +2,29 @@
   "format": 1,
   "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
   "product": {
-    "version": "3.0.1",
+    "version": "3.0.2",
     "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
     "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"]
   },
   "published": {
     "mac": {
-      "version": "3.0.1", "build": 27,
-      "revision": "5ba90a216e66250a1e0b1d147b4fec1a091b6e25",
-      "tag": "v3.0.1", "published": "2026-12-29T00:49:04Z"
+      "version": "3.0.2", "build": 29,
+      "revision": "707ad38606cab3627bd8bb6759fef442815c1ada",
+      "tag": "v3.0.2", "published": "2026-12-30T02:14:07Z"
     }
   },
   "implementations": {
     "mac": {
-      "version": "3.0.1", "build": 27,
-      "revision": "5ba90a216e66250a1e0b1d147b4fec1a091b6e25",
+      "version": "3.0.2", "build": 29,
+      "revision": "707ad38606cab3627bd8bb6759fef442815c1ada",
       "state": "published",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
       "targets": {"mac": {"support": "official", "evidence": "probe"}}
     },
     "universal": {
-      "version": "3.0.1", "build": 96,
-      "revision": "d186f664f7f6072b14ad9746290ffa98a8674098",
+      "version": "3.0.2", "build": 98,
+      "revision": "e75cb0478c695eb25700dbf858decf135e8e0505",
       "state": "development",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1, "bundle": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
