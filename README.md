@@ -26,6 +26,7 @@ See [what’s changed](CHANGELOG.md) and review the [current compatibility check
 | I want to… | Start here |
 | --- | --- |
 | Change a menu, add an OS feature or fix a controller | The relevant [Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) or [Universal](https://github.com/someone-in-texas/TeleOS-Universal) source and its contributor instructions |
+| Move a listed game to a new repository or folder | [Source Moves specification 1](docs/SOURCE-MOVES.md) |
 | Change how both editions handle a game or save | [Shared contracts](contract/), [Universal Saves](docs/SAVE-SPEC.md) and [Settings](docs/settings.md) |
 | Build a custom selection of games or profiles | [Bundle guide](docs/bundles.md) |
 | Reproduce a compatibility problem | [Dashboard](parity/README.md), [test evidence](docs/parity.md) and [preview status](docs/universal-progress.md#preview-status) |
