@@ -28,7 +28,7 @@ See the [reference validator](../contract/source_moves.py) and [shared examples 
 
 ## Wire contract
 
-The only supported document is UTF-8 XML 1.0 (optional BOM and XML declaration). Maximum 65,536 bytes. Use only the elements and attributes shown, in the child order shown. No namespaces, DTD, CDATA, comments, processing instructions, mixed content or extra fields. Normal XML character references are permitted. Whitespace between elements is insignificant. Root `shop` exactly matches the catalog ID. One to 128 moves, up to eight per game. Only `cartridge` is supported. IDs use the existing game identifier grammar. Never include a commit, branch, permission or action in a move.
+The only supported document is UTF-8 XML 1.0 (optional BOM and XML declaration). Maximum 65,536 bytes. Use only the elements and attributes shown, in the child order shown. No namespaces, DTD, CDATA, comments, processing instructions, mixed content or extra fields. Normal XML character references are permitted. Between elements use only XML whitespace (space, tab, carriage return or line feed). Other invisible characters, including an additional byte order mark, are invalid. Text such as `xmlns=` inside an explanation has no markup authority. Root `shop` exactly matches the catalog ID. One to 128 moves, up to eight per game. Only `cartridge` is supported. IDs use the existing game identifier grammar. Never include a commit, branch, permission or action in a move.
 
 Each endpoint must have all three identity attributes. The optional path distinguishes packages in one repository.
 

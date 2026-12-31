@@ -46,6 +46,13 @@ class Moves(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.decode(joined)
 
+    def test_publisher_text_is_data_and_xml_spacing_is_exact(self):
+        message = XML.replace("Stars moved", "The label xmlns=Stars moved")
+        self.assertEqual(self.decode("\ufeff" + message.replace("<move ", "\n\t<move ")), self.decode())
+        for scalar in "\u00a0\u0085\u200b\ufeff":
+            with self.subTest(scalar=scalar), self.assertRaises(ValueError):
+                self.decode(XML.replace("<from ", scalar + "<from "))
+
     def test_reject_unsafe_xml_and_inconsistent_endpoints(self):
         for name, before, after in SAMPLE["invalid"]:
             with self.subTest(name=name), self.assertRaises(ValueError):
