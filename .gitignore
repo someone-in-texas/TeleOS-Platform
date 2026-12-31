@@ -13,4 +13,4 @@ __pycache__/
 .env.*
 *.pem
 *.key
-/TeleOS-Platform-Foundation-Codex-Prompt.md
+/planning/
