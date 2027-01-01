@@ -4,6 +4,12 @@
 
 The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux ARM64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [x64 translation results](linux-x64.md).
 
+## 3.0.3 build 100
+
+An offline Debian 13.8 ARM64 guest on an Apple M5 ran Universal `4d032580d2e138004d2326fef2a7dc3cc0ad1611` with the X11 virtual display. The complete run passed 1,224 automated tests, 17 disposable Git checks and the packaged console test. It exercised the shared source fixtures, GitHub request limits, player decisions with synthetic controllers, the Developer Log and separate game updates with native channel markers.
+
+Of 141 observations, 140 passed. The virtual display lacked WebGL 2, leaving `WEB-09.shader` blocked. This development result awaits [evidence review](../release/evidence.md). It covers neither real controllers nor hardware graphics.
+
 ## Build 75
 
 [Build 75](../parity/results/linux-arm64-9d1248f.json) at `9d1248f4fd74bfecfac1ef7e471ee44ed2d4095c` passed 993 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 260 starter and 349 official application files matched the cross-builds.

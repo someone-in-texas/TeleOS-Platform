@@ -12,6 +12,37 @@ A separate experiment used Windows x64 Node 24.24.0 with Wine 10 in a disposable
 - A process could exit before its temporary executable could be deleted. Bounded cleanup retries removed all eight temporary directories in a repeat check. Running multiple test files together also exposed a stale local time zone in a calendar heading. Both orders of the affected tests then passed.
 - At `8dafb905f6ed0a66a7e98111bd2b7078f39cd5c9` Windows Node tried 133 test files in groups with `--test-isolation=none`. Of 728 reported tests, 703 passed, 24 failed and one was skipped. One file failed during loading. The result cannot be compared directly with the normal isolated suite. A test misread another filename as a native helper parameter. That regression was reproduced and fixed on Mac. The other failures involved junction creation and cleanup, missing Windows Python, and child processes ending unexpectedly. An ARM64 Wine bootstrap failed before Node could run.
 
+## Source moves in 3.0.3 build 100
+
+Both Windows bundles at `4d032580d2e138004d2326fef2a7dc3cc0ad1611` passed CPU, resource and notice checks. The offline experiments below used Windows Node 24.24.0 under Wine 10 in separate Debian 13.8 ARM64 guests on an Apple M5. They used synthetic libraries and public fixtures.
+
+- **x64** · Rosetta for Linux translated the Windows runtime. All 214 checks passed across nine groups, including the 25 GitHub tests and 12 controller cases. After the guest reported successful completion, it logged filesystem errors on the Rosetta mount during shutdown.
+- **ARM64** · QEMU emulated the CPU and Node used the V8 interpreter. All four request-limit and media reuse regressions passed.
+
+The earlier build at `ce3a8d89f551bd775b233152acc8c2cf2c80666c` passed 188 checks per CPU. They covered 46 source, Gallery and storefront checks, 110 menu and navigation checks and 32 replacement and recovery checks. After the x64 test process succeeded, the guest reported an error on the mount used only by Rosetta.
+
+Earlier checks at `e28979890ee34c5fa8078637151019b86e003fec` used Windows Node 24.24.0 and Wine 10 in separate offline guests.
+
+- **x64** · Rosetta for Linux in a virtualized Debian ARM64 guest translated the Windows runtime. All 34 source, Gallery, controller and installation tests passed.
+- **ARM64** · QEMU emulated the ARM64 processor. Windows Node used the V8 interpreter. The same 34 tests passed across five groups. They included the 1.2.0 record with and without the earlier cache, 11 controller cases and six source installation cases. An earlier attempt to run every group in one command reached the experimental guest timeout.
+
+To repeat the five source suites on Windows, use a disposable Universal development checkout after normal setup. The current controller suite adds a case for hitting the GitHub request limit while reviewing a source.
+
+```powershell
+node --test --test-isolation=none tests/source-moves.test.cjs tests/gallery-source.test.cjs tests/source-approval.test.cjs tests/source-controller.test.cjs tests/source-install.test.cjs
+```
+
+For the expanded run, execute the same five files individually, then run the following groups in the same development checkout.
+
+```powershell
+node --test --test-isolation=none tests/github.test.cjs
+node --test --test-isolation=none tests/storefront.test.cjs
+node --test --test-isolation=none tests/menu.test.cjs tests/settings.test.cjs tests/reader.test.cjs tests/shop-pages.test.cjs tests/catalog-checks.test.cjs
+node --test --test-isolation=none tests/replace-export.test.cjs
+```
+
+These Wine diagnostics cannot verify NTFS activation or rollback, a Windows desktop, Electron’s sandbox or real controllers. Repeat the complete checks on matching native hardware, including stale receipts, lock contention and interrupted installs.
+
 ## Follow-up diagnostics
 
 On the same Wine and Rosetta setup, ten selected checks at `de58b127559146b26a6561073a5d8f118c8f9bf8` passed using the [Python 3.13.12](https://www.python.org/downloads/release/python-31312/) embedded distribution for Windows x64 and a disposable launcher supporting the test suite’s isolated invocation. These covered payload staging for all six targets, adapter, preview and resource checks.

@@ -1,5 +1,13 @@
 # TeleOS Platform changes
 
+## TeleOS 3.0.3 · In development
+
+- [Source Moves 1](docs/SOURCE-MOVES.md) lets a shop explain a repository or folder change. Players decide whether to follow the listing and can review an eligible installed copy separately.
+- [Game Gallery 1.2.8](docs/gallery-saves.md) restores the review path for the original Comet Run listing. Keep your subscription, refresh the Gallery and choose **Review New Source**. Other games stay available.
+- In Discover, press **Up** from the first shelf to reach the top buttons. Use **X** for Wishlist and **Y** for Refresh. The shelf shows the catalog version. Enabled shop checks can run sooner after a TeleOS version upgrade.
+- In **Settings → Help & About**, the [TeleOS Developer Log](docs/settings.md#teleos-developer-log) shows one release at a time, with short notes and optional details.
+- See the [3.0.3 verification and release checklist](release/source-moves.md) for the Mac, Universal and Boot candidates.
+
 ## TeleOS 3.0.2 for Mac and the Universal development preview · 30 December 2026
 
 - [Mac build 29](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) and [Universal preview build 98](https://github.com/someone-in-texas/TeleOS-Universal/blob/e75cb0478c695eb25700dbf858decf135e8e0505/README.md) show the shutdown screen when you close the window or quit. From a cover on Home, press **Up**, then **A** for Power, even in full screen. The controller prompt starts on **Cancel** and explains that TeleOS will try to disconnect supported controllers.

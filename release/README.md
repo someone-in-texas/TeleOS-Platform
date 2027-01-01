@@ -18,9 +18,13 @@ The first two validate and report. Mac 3.0 and the Universal development preview
 - **Targets** distinguishes official Mac, the four primary Universal targets and two development-only macOS targets. A historical native claim requires all [inventory rows](../parity/README.md) backed by matching native results at that exact revision. The separate candidate review accepts same-architecture virtual software results for preview and stable. No virtual result counts as native or physical evidence.
 - **Review** starts pending. Update the reviewed Mac pin deliberately for a changed reference build. Validate both hosts against the same unmodified resources, licenses and identifiers. Check capabilities, supported hardware and documented fallbacks. Resolve regressions and repeat affected tests. Only then record approval. The coordinated check also requires matching product versions, complete common contracts, equal capabilities, reviewed candidate or published builds, and native coverage for Mac and all four primary targets. It cannot verify a reviewer's judgment or the provenance of a newly entered release without human review.
 
+## Check a shop source transition
+
+Follow the [3.0.3 candidate checklist](source-moves.md). The optional `sourceMoves` contract is versioned separately. Shop XML stays at format 1. A release record that predates this feature may omit the companion contract. When the product specifies it, verify the same version and player protections on both hosts.
+
 ## Check the independent starter
 
-For the 3.0.2 review, compare committed candidate files from each authorized project. This comparison is separate from an ordinary build.
+For the 3.0.3 review, compare committed candidate files from each authorized project. This comparison is separate from an ordinary build.
 
 1. In [Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/blob/main/docs/DISTRIBUTION.md), use `python3 -I -B scripts/package.py COMMIT --check` with the full game revision from the installer index. Compare the byte count and SHA-256 with the archive in Mac `Resources/CometRun.tar` and Universal `reference/CometRun.tar`. Compare both hosts’ local starter records with the matching entry.
 2. Check both placements in the official Gallery against the game revision, repository ID, root manifest and notices. Verify the [save checks](../docs/gallery-saves.md) and the complete [installation and removal cycle](../docs/bundles.md#default-game-selection) with disposable data. Exercise offline setup, an incompatible later release, a damaged download and a newer compatible release.

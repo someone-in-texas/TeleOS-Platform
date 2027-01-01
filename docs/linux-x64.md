@@ -4,6 +4,16 @@
 
 The virtual display could play and seek the test MP4. WebGL 2 was unavailable. A physical Linux x64 machine is still needed for graphics, sound, controllers, sleep and display changes. See the [evidence rules](parity.md) and the [ARM64 guest results](linux-arm64.md).
 
+## 3.0.3 build 100
+
+An offline Debian 13.8 ARM64 guest on an Apple M5 ran Universal `4d032580d2e138004d2326fef2a7dc3cc0ad1611` under Rosetta for Linux on a virtual X11 display. The x64 suite passed 1,224 tests. A focused run passed 79 checks of the Gallery, game sources and replacement transactions. The x64 channel helper passed 17 disposable Git checks and 50 replacement checks.
+
+Three runs with another emulated guest active reached the desktop game timeout, once during frame timing and twice during replay. Each run retained the 60-second game limit. These desktop attempts produced no completed reports. The same four-CPU guest ran alone with the original deadline and completed the desktop check. It recorded 67 emulated observations. The MP4 check verified pixels after three seeks. The virtual display lacked WebGL 2, leaving `WEB-09` blocked.
+
+On the previous revision (`ce3a8d89f551bd775b233152acc8c2cf2c80666c`), the official bundle recorded 67 emulated observations. The video check verified MP4 frames at three seek positions. The display lacked WebGL 2, leaving `WEB-09` blocked. On an earlier revision (`e28979890ee34c5fa8078637151019b86e003fec`), concurrent guest workloads reached the game timeout. That desktop check passed in isolation.
+
+Repeat on a native x64 processor. Keep the [Boot](https://github.com/someone-in-texas/TeleOS-Boot) guest checks separate from desktop release evidence.
+
 ## Build 75
 
 [Build 75](../parity/results/linux-x64-9d1248f.json) at `9d1248f4fd74bfecfac1ef7e471ee44ed2d4095c` passed 993 unit tests, 50 installation checks and 16 Git checks. Both desktop reports validated, with 64 and 68 observations. The 260 starter and 349 official application files matched the cross-builds.

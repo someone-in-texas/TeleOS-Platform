@@ -4,6 +4,10 @@
 
 **Development status.** See the [current candidate evidence](../parity/README.md#candidate-evidence) for exact revisions, software coverage and remaining hardware checks. Use [the release rules](../release/evidence.md) for the development preview, stable and exhaustive parity. The following historical reports combine observations across builds. Run `python3 teleos.py parity --id BUILD-01` for the packaging criteria, method and previous test revisions.
 
+## Development review
+
+TeleOS 3.0.3 build 100 adds [game source review](SOURCE-MOVES.md) and a [console release page](settings.md#teleos-developer-log). In Discover, Up reaches the top buttons from the first shelf or listing action row. The footer shows the catalog version and controller shortcuts. A matching daily approval allows one earlier check after upgrading TeleOS. See the [candidate checklist](../release/source-moves.md). Boot uses a separate integration branch. Neither Boot tests nor earlier 3.0.2 observations give the new desktop builds release credit.
+
 ## Preview status
 
 **[Universal 3.0.2 build 98](https://github.com/someone-in-texas/TeleOS-Universal/blob/e75cb0478c695eb25700dbf858decf135e8e0505/README.md#how-to-install) · development preview.** Both editions include [Comet Run](bundles.md#default-game-selection) and the same [Game Gallery 1.2.3 catalog](gallery-saves.md). Four updated games can request a review before copying older saves. Power works in full screen and Play Stats shows which pane has focus.
@@ -23,7 +27,7 @@ All four still need visual comparisons across window sizes, a native menu compar
 
 Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. A separate Apple silicon development run exercised the packaged console and offline game. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/e75cb0478c695eb25700dbf858decf135e8e0505/docs/testing.md) or [the earlier build 96 results](https://github.com/someone-in-texas/TeleOS-Platform/blob/e9a25fa1862e92288ac79e7c20d7889e03098a26/docs/universal-progress.md#preview-status).
 
-[TeleOS 3.0.2 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) is the official Mac release. The [coordination record](../release/coordination.json) identifies build 29 and the matching Universal preview. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
+[TeleOS 3.0.2 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) is the official Mac release. The [coordination record](../release/coordination.json) retains published build 29 separately from the development candidates. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
 
 ## Earlier checkpoints
 

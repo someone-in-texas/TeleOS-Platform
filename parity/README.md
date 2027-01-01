@@ -6,13 +6,13 @@ Each cell uses the [reviewed evidence](../release/review.json) for one revision 
 
 | Target | Tier 1 · critical | Tier 2 · expected | Tier 3 · devices |
 | --- | --- | --- | --- |
-| windows-x64 | 119 passed / 119 | 24 passed, 3 untested / 27 | 27 untested / 27 |
-| windows-arm64 | 119 passed / 119 | 24 passed, 3 untested / 27 | 27 untested / 27 |
-| linux-x64 | 118 passed / 118 | 23 passed, 1 blocked, 3 untested / 27 | 26 untested / 26 |
-| linux-arm64 | 118 passed / 118 | 23 passed, 1 blocked, 3 untested / 27 | 26 untested / 26 |
+| windows-x64 | 119 stale / 119 | 24 stale, 3 untested / 27 | 27 untested / 27 |
+| windows-arm64 | 119 stale / 119 | 24 stale, 3 untested / 27 | 27 untested / 27 |
+| linux-x64 | 118 stale / 118 | 24 stale, 3 untested / 27 | 26 untested / 26 |
+| linux-arm64 | 118 stale / 118 | 24 stale, 3 untested / 27 | 26 untested / 26 |
 | mac | 115 untested / 115 | 27 untested / 27 | 22 untested / 22 |
 
-Mac 707ad38606cab3627bd8bb6759fef442815c1ada · Universal e75cb0478c695eb25700dbf858decf135e8e0505
+Mac 164db4e417bd6844726d174b0c2d4797c9d2703d · Universal 4d032580d2e138004d2326fef2a7dc3cc0ad1611
 
 Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. The Mac row refers to the official app. Universal on macOS is development coverage.
 
@@ -124,18 +124,18 @@ Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. 
 | linux-x64 | 2026-12-29 | virtualized · ubuntu-24.04 | [d186f664f7f6](../release/evidence/275c589f794b0ef8b34ec3261f51f0e2b816edf3ef2427e112e026c36081417e.json) · earlier | 1 / 1 | — |
 | windows-arm64 | 2026-12-29 | virtualized · windows-11-arm | [d186f664f7f6](../release/evidence/f580a672da71d3a73a0916ab2b0e765b1b6ff5e3f0efb857885028e1dd246f6f.json) · earlier | 1 / 1 | — |
 | windows-x64 | 2026-12-29 | virtualized · windows-2025 | [d186f664f7f6](../release/evidence/de30e7f9bb9d03bf214e387d3cd43adac1e70b2cddf67f46767daf4f2fc7898b.json) · earlier | 1 / 1 | — |
-| linux-arm64 | 2026-12-30 | virtualized · ubuntu-22.04-arm | [e75cb0478c69](../release/evidence/eac266f3d600254a37fbe3cbc22dbb6321dca5582bbc1a8d382293f73d5ce311.json) · current | 0 / 3 | — |
-| linux-x64 | 2026-12-30 | virtualized · ubuntu-22.04 | [e75cb0478c69](../release/evidence/3df1e4cc44177a6265d4ff3f4405084991f9145f50d4b7feeaf6b49bd9beb993.json) · current | 0 / 3 | — |
-| windows-arm64 | 2026-12-30 | virtualized · windows-11-arm | [e75cb0478c69](../release/evidence/50df9478b817e2aed47c4f042465a19694b9f148ed8e8836a3014cc34452da92.json) · current | 0 / 3 | — |
-| windows-x64 | 2026-12-30 | virtualized · windows-2025 | [e75cb0478c69](../release/evidence/3521d96643528dff0352cfa866f6eec00a393fca67202afdaba2a8f29cdaa6e2.json) · current | 0 / 3 | — |
-| linux-arm64 | 2026-12-30 | virtualized · ubuntu-22.04-arm | [e75cb0478c69](../release/evidence/6e1c39cc62a8665ab7892d22e251d9702c940eca99b784764f640a94c870023b.json) · current | 140 / 141 | WEB-09.shader blocked |
-| linux-x64 | 2026-12-30 | virtualized · ubuntu-22.04 | [e75cb0478c69](../release/evidence/4dd041820ecd5c29c474283704412218d03b78538da9850be502908eed3b6486.json) · current | 140 / 141 | WEB-09.shader blocked |
-| windows-arm64 | 2026-12-30 | virtualized · windows-11-arm | [e75cb0478c69](../release/evidence/294ead9ee0945a4a2213efc6332b2ebbef4a4a2c19e4d42ece0ecff95e542ca4.json) · current | 142 / 142 | — |
-| windows-x64 | 2026-12-30 | virtualized · windows-2025 | [e75cb0478c69](../release/evidence/b1b7e4ebeca101278c5ca07641c10382d0a3b7762d598ca1087029f68027c039.json) · current | 142 / 142 | — |
-| linux-arm64 | 2026-12-30 | virtualized · ubuntu-24.04-arm | [e75cb0478c69](../release/evidence/bcd365867c4ac86b2623020d4550600229a3d0867db910ab8d3307077d56e318.json) · current | 1 / 1 | — |
-| linux-x64 | 2026-12-30 | virtualized · ubuntu-24.04 | [e75cb0478c69](../release/evidence/d512ce5c777553a6960a14011ed11f227462bbe1cf2da8cdc3c31a7f82acc251.json) · current | 1 / 1 | — |
-| windows-arm64 | 2026-12-30 | virtualized · windows-11-arm | [e75cb0478c69](../release/evidence/2e1b77fc44a8ade9ebf4bf880243f5878ff1d4b133256cf9ff8aeda3866175c2.json) · current | 1 / 1 | — |
-| windows-x64 | 2026-12-30 | virtualized · windows-2025 | [e75cb0478c69](../release/evidence/dd892e5bf41b273ab48892318f7822d0d2a4b5970eef374d2f7678c5111a9bba.json) · current | 1 / 1 | — |
+| linux-arm64 | 2026-12-30 | virtualized · ubuntu-22.04-arm | [e75cb0478c69](../release/evidence/eac266f3d600254a37fbe3cbc22dbb6321dca5582bbc1a8d382293f73d5ce311.json) · earlier | 0 / 3 | — |
+| linux-x64 | 2026-12-30 | virtualized · ubuntu-22.04 | [e75cb0478c69](../release/evidence/3df1e4cc44177a6265d4ff3f4405084991f9145f50d4b7feeaf6b49bd9beb993.json) · earlier | 0 / 3 | — |
+| windows-arm64 | 2026-12-30 | virtualized · windows-11-arm | [e75cb0478c69](../release/evidence/50df9478b817e2aed47c4f042465a19694b9f148ed8e8836a3014cc34452da92.json) · earlier | 0 / 3 | — |
+| windows-x64 | 2026-12-30 | virtualized · windows-2025 | [e75cb0478c69](../release/evidence/3521d96643528dff0352cfa866f6eec00a393fca67202afdaba2a8f29cdaa6e2.json) · earlier | 0 / 3 | — |
+| linux-arm64 | 2026-12-30 | virtualized · ubuntu-22.04-arm | [e75cb0478c69](../release/evidence/6e1c39cc62a8665ab7892d22e251d9702c940eca99b784764f640a94c870023b.json) · earlier | 140 / 141 | WEB-09.shader blocked |
+| linux-x64 | 2026-12-30 | virtualized · ubuntu-22.04 | [e75cb0478c69](../release/evidence/4dd041820ecd5c29c474283704412218d03b78538da9850be502908eed3b6486.json) · earlier | 140 / 141 | WEB-09.shader blocked |
+| windows-arm64 | 2026-12-30 | virtualized · windows-11-arm | [e75cb0478c69](../release/evidence/294ead9ee0945a4a2213efc6332b2ebbef4a4a2c19e4d42ece0ecff95e542ca4.json) · earlier | 142 / 142 | — |
+| windows-x64 | 2026-12-30 | virtualized · windows-2025 | [e75cb0478c69](../release/evidence/b1b7e4ebeca101278c5ca07641c10382d0a3b7762d598ca1087029f68027c039.json) · earlier | 142 / 142 | — |
+| linux-arm64 | 2026-12-30 | virtualized · ubuntu-24.04-arm | [e75cb0478c69](../release/evidence/bcd365867c4ac86b2623020d4550600229a3d0867db910ab8d3307077d56e318.json) · earlier | 1 / 1 | — |
+| linux-x64 | 2026-12-30 | virtualized · ubuntu-24.04 | [e75cb0478c69](../release/evidence/d512ce5c777553a6960a14011ed11f227462bbe1cf2da8cdc3c31a7f82acc251.json) · earlier | 1 / 1 | — |
+| windows-arm64 | 2026-12-30 | virtualized · windows-11-arm | [e75cb0478c69](../release/evidence/2e1b77fc44a8ade9ebf4bf880243f5878ff1d4b133256cf9ff8aeda3866175c2.json) · earlier | 1 / 1 | — |
+| windows-x64 | 2026-12-30 | virtualized · windows-2025 | [e75cb0478c69](../release/evidence/dd892e5bf41b273ab48892318f7822d0d2a4b5970eef374d2f7678c5111a9bba.json) · earlier | 1 / 1 | — |
 
 Open a revision to inspect the full report. Each row represents one attempt. Earlier attempts and unaccepted observations give no credit. Only the current scope counts in the totals above.
 

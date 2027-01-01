@@ -71,6 +71,21 @@ class CoordinationTests(unittest.TestCase):
             with self.assertRaises((Problem, Invalid)):
                 release.assess(record)
 
+    def test_optional_companion_contract_is_separate_from_shop_format(self):
+        shared = self.record["product"]["contracts"]
+        self.assertEqual(shared["shop"], 1)
+        self.assertEqual(shared["sourceMoves"], 1)
+        self.host["contracts"].pop("sourceMoves")
+        self.assertIn("universal common contracts differ", release.assess(self.record)[0])
+        self.host["contracts"]["sourceMoves"] = 2
+        with self.assertRaises(Invalid):
+            release.assess(self.record)
+        # Old records remain valid. The companion never changes format 1.
+        self.host["contracts"].pop("sourceMoves")
+        self.record["implementations"]["mac"]["contracts"].pop("sourceMoves")
+        shared.pop("sourceMoves")
+        self.assertNotIn("universal common contracts differ", release.assess(self.record)[0])
+
     def test_published_host_requires_its_exact_public_revision(self):
         # The working candidate can already be a later build.
         entry = self.record["published"]["mac"]

@@ -2,9 +2,9 @@
   "format": 1,
   "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
   "product": {
-    "version": "3.0.2",
-    "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
-    "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"]
+    "version": "3.0.3",
+    "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "sourceMoves": 1, "saves": 1},
+    "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "shop-source-moves", "updates", "installation", "saves", "save-data"]
   },
   "published": {
     "mac": {
@@ -15,23 +15,23 @@
   },
   "implementations": {
     "mac": {
-      "version": "3.0.2", "build": 29,
-      "revision": "707ad38606cab3627bd8bb6759fef442815c1ada",
-      "state": "published",
-      "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1},
-      "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
+      "version": "3.0.3", "build": 31,
+      "revision": "164db4e417bd6844726d174b0c2d4797c9d2703d",
+      "state": "development",
+      "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "sourceMoves": 1, "saves": 1},
+      "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "shop-source-moves", "updates", "installation", "saves", "save-data"],
       "targets": {"mac": {"support": "official", "evidence": "probe"}}
     },
     "universal": {
-      "version": "3.0.2", "build": 98,
-      "revision": "e75cb0478c695eb25700dbf858decf135e8e0505",
+      "version": "3.0.3", "build": 100,
+      "revision": "4d032580d2e138004d2326fef2a7dc3cc0ad1611",
       "state": "development",
-      "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "saves": 1, "bundle": 1},
-      "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "updates", "installation", "saves", "save-data"],
+      "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "sourceMoves": 1, "saves": 1, "bundle": 1},
+      "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "shop-source-moves", "updates", "installation", "saves", "save-data"],
       "targets": {
-        "windows-x64": {"support": "primary", "evidence": "virtualized"},
-        "windows-arm64": {"support": "primary", "evidence": "virtualized"},
-        "linux-x64": {"support": "primary", "evidence": "virtualized"},
+        "windows-x64": {"support": "primary", "evidence": "payload"},
+        "windows-arm64": {"support": "primary", "evidence": "payload"},
+        "linux-x64": {"support": "primary", "evidence": "emulated"},
         "linux-arm64": {"support": "primary", "evidence": "virtualized"},
         "macos-x64": {"support": "development", "evidence": "payload"},
         "macos-arm64": {"support": "development", "evidence": "probe"}

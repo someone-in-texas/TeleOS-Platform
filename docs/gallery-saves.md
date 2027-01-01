@@ -1,5 +1,19 @@
 # Universal Saves rollout for the TeleOS Game Gallery
 
+## TeleOS 3.0.3 · Source recovery
+
+[Gallery 1.2.8](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/2407e531487d76bbfc8cee7fada546aef78aec62) keeps the game pins, artwork and sound of 1.2.7. It declares a [source move](SOURCE-MOVES.md) for both placements of Comet Run. An older Gallery 1.2.0 lists version 4.0.1 in the Mac repository. The new listing pins version 5.0.0 at the root of the game repository. The change needs one listing decision.
+
+An earlier console may have already refreshed to 1.2.8. When upgrading, keep the same subscription. If the verified destination was already recorded, it can reopen without another decision. A player who still has the original source needs TeleOS 3.0.3 to compare the two locations. The catalog requirements are unchanged from 1.2.7. Mac 2.1 can read both, while Mac 2.0 rejects their presentation fields.
+
+Refresh the original subscription and open **Review New Source** from Discover. Check the verified repositories and game versions. Cancel to keep browsing. An installed game keeps its receipt and update channel until a separate eligible replacement succeeds. A starter or a game you checked out yourself keeps its own channel.
+
+Keep the original pilot and test each game’s [save migration](save-migration.md) separately. A shop can move a listing without proving that two game versions interpret saved data the same way. The [3.0.3 checklist](../release/source-moves.md) includes recovery without a historical catalog cache.
+
+In a local compatibility check, [4.0.1](https://github.com/someone-in-texas/TeleOS-for-Mac/tree/5f253fad8247e1e7976df034aa6bd5f7a7b97493/Cartridges/CometRun) generated six synthetic pilots with 0, 3, 6, 12, 24 and 42 stars. Both editions’ save modules handled adoption, cancellation, an interrupted write and transfer in both directions. [5.0.0](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/91a4250f5a5adeff37ee7ddf550b48f5dfb5940d) resumed each checkpoint with its original scores, parts and ghost data, advanced the flight and reloaded the new save. The original files stayed intact.
+
+The transfer ran with the shared in-memory test store on Apple silicon. A separate pass exercised both SQLite stores with the same six pilots. It checked cancellation on unreadable data, refusal after a change during review, stable save IDs across new writes and a restart. A different installation required a separate decision. Repeat the transfer screens on each target and check each game independently.
+
 ## TeleOS 3.0.2 · 30 December 2026
 
 [Game Gallery 1.2.3](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/d4f60d1031bfd92b2383f74b055f55595f4de880) lists [Splitstone 1.3.1](https://github.com/someone-in-texas/Splitstone-for-TeleOS/releases/tag/v1.3.1), [Soccer Breaker 1.1.1](https://github.com/someone-in-texas/Soccer-Breaker-for-TeleOS/releases/tag/v1.1.1), [Lantern Isles 1.4.1](https://github.com/someone-in-texas/Lantern-Isles-For-TeleOS/releases/tag/v1.4.1) and [Sustain 1.3.1](https://github.com/someone-in-texas/Sustain/releases/tag/v1.3.1). Both hosts include the same catalog for offline browsing. To update an installed game, review its new version in Discover.

@@ -41,6 +41,14 @@ The rail order is Sound, Display, Controllers, Keyboard & Mouse, Accessibility, 
 - Default bindings are Command-H for Home, Shift-Command-H for Hide, Command-K for Controllers, Command-B for Discover, Command-Comma for Settings and Control-Command-F for full screen. Windows and Linux use Ctrl as the primary modifier and F11 for display mode. Preserve Command-Return or Ctrl-Enter, Home, Capture and Shift-Command-S or Ctrl-Shift-S. Keep existing editing conflicts, Delete to clear, Escape to cancel, individual restore and Restore All Defaults.
 - Home leaves Settings on the shelf with a suspended game still suspended. Capture respects existing restrictions. Keep the contextual game log separate from the console's offline log. Do not run an update, approve access or start a download on focus.
 
+## TeleOS Developer Log
+
+In 3.0.3, open **Help & About → TeleOS Developer Log** for a dedicated page. It starts on the current release. Select an older version with the arrows or controller. Use the shoulder buttons to move through several releases, then **Done** or Back to return to the same row.
+
+Show short bullets, a date where known and an optional short explanation. Keep the host’s version and build visible. Universal identifies earlier Mac notes separately. Read the text from the application itself. A cartridge’s own log continues to use the game’s page. Neither page needs a network request, an update check or a permission change.
+
+A verified [Boot session](https://github.com/someone-in-texas/TeleOS-Boot) adds **System → System settings**. Desktop editions retain their own settings and full-screen defaults. Boot runs the same shop and save logic as Universal.
+
 ## Host boundaries
 
 Keep Bluetooth discovery, file selection, clipboard, account and installation controls subject to their existing desktop restrictions. A controller cannot change the current window mode. Preserve the existing windowed-only review paths and the separate controller consent rules for trusted shops. Never infer consent from a highlighted control. A suspended game blocks installation.

@@ -43,7 +43,7 @@
       "type": "object", "additionalProperties": false,
       "properties": {
         "cartridge": {"const": 1}, "bridge": {"const": 1}, "controller": {"const": 1},
-        "shop": {"const": 1}, "bundle": {"const": 1}, "saves": {"const": 1}
+        "shop": {"const": 1}, "sourceMoves": {"const": 1}, "bundle": {"const": 1}, "saves": {"const": 1}
       }
     },
     "publication": {
