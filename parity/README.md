@@ -6,10 +6,10 @@ Each cell uses the [reviewed evidence](../release/review.json) for one revision 
 
 | Target | Tier 1 · critical | Tier 2 · expected | Tier 3 · devices |
 | --- | --- | --- | --- |
-| windows-x64 | 119 stale / 119 | 24 stale, 3 untested / 27 | 27 untested / 27 |
-| windows-arm64 | 119 stale / 119 | 24 stale, 3 untested / 27 | 27 untested / 27 |
-| linux-x64 | 118 stale / 118 | 24 stale, 3 untested / 27 | 26 untested / 26 |
-| linux-arm64 | 118 stale / 118 | 24 stale, 3 untested / 27 | 26 untested / 26 |
+| windows-x64 | 119 passed / 119 | 24 passed, 3 untested / 27 | 27 untested / 27 |
+| windows-arm64 | 119 passed / 119 | 24 passed, 3 untested / 27 | 27 untested / 27 |
+| linux-x64 | 118 passed / 118 | 23 passed, 1 blocked, 3 untested / 27 | 26 untested / 26 |
+| linux-arm64 | 118 passed / 118 | 23 passed, 1 blocked, 3 untested / 27 | 26 untested / 26 |
 | mac | 115 untested / 115 | 27 untested / 27 | 22 untested / 22 |
 
 Mac 164db4e417bd6844726d174b0c2d4797c9d2703d · Universal 4d032580d2e138004d2326fef2a7dc3cc0ad1611
@@ -136,6 +136,18 @@ Run **python3 teleos.py release --preview** or **--stable** for blockers by ID. 
 | linux-x64 | 2026-12-30 | virtualized · ubuntu-24.04 | [e75cb0478c69](../release/evidence/d512ce5c777553a6960a14011ed11f227462bbe1cf2da8cdc3c31a7f82acc251.json) · earlier | 1 / 1 | — |
 | windows-arm64 | 2026-12-30 | virtualized · windows-11-arm | [e75cb0478c69](../release/evidence/2e1b77fc44a8ade9ebf4bf880243f5878ff1d4b133256cf9ff8aeda3866175c2.json) · earlier | 1 / 1 | — |
 | windows-x64 | 2026-12-30 | virtualized · windows-2025 | [e75cb0478c69](../release/evidence/dd892e5bf41b273ab48892318f7822d0d2a4b5970eef374d2f7678c5111a9bba.json) · earlier | 1 / 1 | — |
+| linux-arm64 | 2027-01-01 | virtualized · ubuntu-22.04-arm | [4d032580d2e1](../release/evidence/46d6f8c4055d7817596a3f2a199119e300ab2b9736c6286a975b453ae65c7ee2.json) · current | 0 / 3 | — |
+| linux-x64 | 2027-01-01 | virtualized · ubuntu-22.04 | [4d032580d2e1](../release/evidence/3deb8dde61bd8b8ce1fbda53ae5e6a8efe1f13a831d46979152d18d7378a74ea.json) · current | 0 / 3 | — |
+| windows-arm64 | 2027-01-01 | virtualized · windows-11-arm | [4d032580d2e1](../release/evidence/406ca128137e2c3776cbd7e2a33c5b95da4b8b2a1311e3569e0028083a0a27fd.json) · current | 0 / 3 | — |
+| windows-x64 | 2027-01-01 | virtualized · windows-2025 | [4d032580d2e1](../release/evidence/faeada80d0c842ad2e4e9d7f9b08811326f6887cdb7f5e8a358401bf1f6fecd3.json) · current | 0 / 3 | — |
+| linux-arm64 | 2027-01-01 | virtualized · ubuntu-22.04-arm | [4d032580d2e1](../release/evidence/de4ed3571b8f6673588f9752cc1e69bce2cb41063d1f3b18e1ec3b8e8d5fe4f5.json) · current | 140 / 141 | WEB-09.shader blocked |
+| linux-x64 | 2027-01-01 | virtualized · ubuntu-22.04 | [4d032580d2e1](../release/evidence/161ce999f37e4d61f3beaeb9b58d9564c8dba6731e88241dd08beee08a7e0fdb.json) · current | 140 / 141 | WEB-09.shader blocked |
+| windows-arm64 | 2027-01-01 | virtualized · windows-11-arm | [4d032580d2e1](../release/evidence/a4e368d5e0974e5a2be344c42f21c2005ed12d6b839a6c74e177d6e0fce3d64f.json) · current | 142 / 142 | — |
+| windows-x64 | 2027-01-01 | virtualized · windows-2025 | [4d032580d2e1](../release/evidence/f9f8106be480dedc7b14d47946a891f4f2f868acfdbf7cb6817f89f7b9701b3f.json) · current | 142 / 142 | — |
+| linux-arm64 | 2027-01-01 | virtualized · ubuntu-24.04-arm | [4d032580d2e1](../release/evidence/ad6344da0f04ad00ca3a66b3205938a99f3f27d1c0d121a02fabee8dea145ec0.json) · current | 1 / 1 | — |
+| linux-x64 | 2027-01-01 | virtualized · ubuntu-24.04 | [4d032580d2e1](../release/evidence/511c900b01d99450c97553a37f657e28d40b6816c8ac7d3280f150231186d15e.json) · current | 1 / 1 | — |
+| windows-arm64 | 2027-01-01 | virtualized · windows-11-arm | [4d032580d2e1](../release/evidence/57a55b744fcf8652d21ac674669d4d0b5a5713c026c8ad245c9f927a88977a0f.json) · current | 1 / 1 | — |
+| windows-x64 | 2027-01-01 | virtualized · windows-2025 | [4d032580d2e1](../release/evidence/4005d0b5e8afc4ba21fd2ce791dc54019f8cc450dae4d453544107b52cc7c523.json) · current | 1 / 1 | — |
 
 Open a revision to inspect the full report. Each row represents one attempt. Earlier attempts and unaccepted observations give no credit. Only the current scope counts in the totals above.
 

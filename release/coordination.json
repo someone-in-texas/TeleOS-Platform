@@ -29,9 +29,9 @@
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "sourceMoves": 1, "saves": 1, "bundle": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "shop-source-moves", "updates", "installation", "saves", "save-data"],
       "targets": {
-        "windows-x64": {"support": "primary", "evidence": "payload"},
-        "windows-arm64": {"support": "primary", "evidence": "payload"},
-        "linux-x64": {"support": "primary", "evidence": "emulated"},
+        "windows-x64": {"support": "primary", "evidence": "virtualized"},
+        "windows-arm64": {"support": "primary", "evidence": "virtualized"},
+        "linux-x64": {"support": "primary", "evidence": "virtualized"},
         "linux-arm64": {"support": "primary", "evidence": "virtualized"},
         "macos-x64": {"support": "development", "evidence": "payload"},
         "macos-arm64": {"support": "development", "evidence": "probe"}
