@@ -1,6 +1,6 @@
 # Universal Saves rollout for the TeleOS Game Gallery
 
-## TeleOS 3.0.4 candidate
+## TeleOS 3.0.4 · Desktop starter
 
 [Game Gallery 1.2.12](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/1b7994e8e41a737829f1e857ecdd30cd6f380696) points both Comet Run listings at the same [5.1.0 source](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/bdea7440bc73122929ba80ed659dadbc21ddc281) as the offline starter. The game keeps its ID, six independent pilot slots, schema 1 validator and Home cover.
 

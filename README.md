@@ -19,7 +19,7 @@ Use the [installation guide](INSTALL.md) for first-time setup or the [update and
 
 For a quick playtest or a longer review, use the [optional game-testing guide](docs/agent-game-testing.md). Both editions include a local copy. One console checkout is enough. Players and game creators can skip Platform, the website, the Game Gallery repository and the other edition. Visit [teleos.games](https://teleos.games/) for guides or [browse the games](https://teleos.games/game-gallery/).
 
-[Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) comes with both editions. [TeleOS 3.0.3](docs/bundles.md#default-game-selection) installs it in `MyCartridges`, where players can manage it like other games.
+[Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) comes with both editions. [TeleOS 3.0.4](docs/bundles.md#default-game-selection) includes Game Gallery 1.2.12 and installs Comet Run 5.1.0 or a newer compatible release in `MyCartridges`, where players can manage it like other games.
 
 ## Customizing TeleOS or contributing?
 

@@ -6,11 +6,32 @@
 
 ## Preview status
 
+**[Universal 3.0.4 build 102](https://github.com/someone-in-texas/TeleOS-Universal/blob/85f90f4b7cd8bdd6d6c6372ee5d46ba7f1b792d2/README.md#how-to-install) · development preview · 2 January 2027.** Start with a temporary library on Windows or Linux. [Desktop update checks](settings.md#desktop-update-checks-in-304) can identify a new release without installing it. Earlier previews need a [manual upgrade](../UPDATE.md) to see future notices. The Windows and Linux source preview and the [Boot integration](../release/desktop-updates.md) have separate update paths.
+
+### Preview verification
+
+The [first quick run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53257134145) passed. The [full desktop runs](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53258248956) then stopped on Home. Closing a panel could leave the renderer looking for a missing key. Linux also refused a shared interpreter during a test. The [correction](https://github.com/someone-in-texas/TeleOS-Universal/commit/85f90f4b7cd8bdd6d6c6372ee5d46ba7f1b792d2) guards the hidden panel, tests launch and shutdown, verifies rejection of unsafe permissions and exercises a system interpreter. The production permission checks stayed in place.
+
+The [repeat quick run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53259692771) confirmed basic setup. Only the [full rerun](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53259905088) on the corrected revision contributes to the current [preview review](../release/review.json). Each Windows desktop passed 1,309 tests and each Linux desktop passed 1,310. Each also passed 17 disposable Git tests. The checks included fresh source setup, Comet Run, Signal Bench, the packaged console, simulated controllers and separate and combined helper sessions.
+
+Each recipient imported the [synthetic pilot](save-checks.md) produced on each of the four desktops, including itself. All 16 routes preserved the expected bytes and identity. The Linux transfer jobs ran on Ubuntu 24.04 without launching the console.
+
+| Virtual desktop | Tier 1 | Tier 2 |
+| --- | --- | --- |
+| Windows Server 2025 x64 | 119/119 | 24/27 |
+| Windows 11 ARM64 | 119/119 | 24/27 |
+| Ubuntu 22.04 x64 on X11 | 118/118 | 23/27 |
+| Ubuntu 22.04 ARM64 on X11 | 118/118 | 23/27 |
+
+Both X11 desktops verified the Canvas fallback and video playback. WebGL 2 was unavailable for the shader check. Windows Server does not establish Windows 11 x64 behavior. All four still need comparisons across window sizes, a native menu comparison and a complete keyboard walkthrough. Physical input, assistive technology, audio, display, graphics and power checks remain open. See the [desktop release checks](../release/desktop-updates.md) and [instructions for reporting results](https://github.com/someone-in-texas/TeleOS-Universal/blob/85f90f4b7cd8bdd6d6c6372ee5d46ba7f1b792d2/docs/testing.md).
+
+### 3.0.3 preview
+
 **[Universal 3.0.3 build 100](https://github.com/someone-in-texas/TeleOS-Universal/blob/4d032580d2e138004d2326fef2a7dc3cc0ad1611/README.md#how-to-install) · development preview · 1 January 2027.** Both editions include [Comet Run](bundles.md#default-game-selection) and [Game Gallery 1.2.8](gallery-saves.md). A player with an older subscription can [review a game’s new source](SOURCE-MOVES.md) and keep using the rest of the shop. Changing the update source for an installation takes another decision.
 
 In Discover, press Up on the first shelf or first row of listing actions for shop options. The footer shows the catalog version and controller shortcuts. Enabled checks can run sooner after a TeleOS upgrade. The [TeleOS Developer Log](settings.md#teleos-developer-log) lists changes by release.
 
-### Preview verification
+#### Build 100 verification
 
 The [quick run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53174426703) established setup on four virtual desktops. Only the [full run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53174739051) counts toward the [preview requirements](../release/evidence.md). Each desktop passed 1,224 tests and 17 disposable Git checks. The runs exercised a clean install, the starter, the packaged console, simulated controllers, Discover and interrupted updates. All four imported and verified all four [synthetic pilots](save-checks.md), including their own, covering 16 transfer routes.
 
@@ -25,7 +46,7 @@ All four still need visual comparisons across window sizes, a native menu compar
 
 A signed-out update from build 98 to the [public desktop branch](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53177199682) preserved the test library byte for byte. The Apple silicon development build reopened the original 1.2.0 Gallery history and kept the old game source protected. The separate [Boot integration](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53177549031) uses build 101. See the [release checklist](../release/source-moves.md) for the image and library upgrade checks.
 
-[TeleOS 3.0.3 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.3) is the official Mac release. The [coordination record](../release/coordination.json) records build 31 separately from the Universal source preview. The frozen 2.1 comparison remains unchanged. There are no imported per-check Mac hardware results in this review.
+[TeleOS 3.0.3 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.3) was the official Mac release at that checkpoint. The [3.0.3 release checks](../release/source-moves.md) recorded build 31 separately from the Universal source preview. The frozen 2.1 comparison remains unchanged. There are no imported per-check Mac hardware results in this review.
 
 ### 3.0.2 preview
 

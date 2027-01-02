@@ -1,5 +1,12 @@
 # TeleOS Platform changes
 
+## TeleOS 3.0.4 for Mac and the Universal development preview · 2 January 2027
+
+- [Mac build 32](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.4) and [Universal build 102](https://github.com/someone-in-texas/TeleOS-Universal/releases/tag/v3.0.4) separate [console and package checks](docs/settings.md#desktop-update-checks-in-304). Eligible copies check for TeleOS by default. A new player can enable checks for games and controllers, wait until the next upgrade or decline. Existing choices take precedence. Checks never install updates.
+- The [installation guide](INSTALL.md) and [update guide](UPDATE.md) explain how to identify the right edition and protect an existing library. Universal’s normal Windows and Linux launch prepares its helper for approved sources. Its first tagged development preview includes [manual update instructions](https://teleos.games/update-help/#universal).
+- Fresh desktop installations include [Game Gallery 1.2.12 and Comet Run 5.1.0](docs/bundles.md#default-game-selection). Previously installed games keep their own versions.
+- See the [desktop release checks](release/desktop-updates.md) and [Universal results](docs/universal-progress.md#preview-verification). The [Boot image review](release/boot-images.md) separates testing a new image from delivering a compatible console patch. Boot stays on 3.0.3 build 7.
+
 ## TeleOS 3.0.3 for Mac and the Universal and Boot previews · 1 January 2027
 
 [Mac build 31](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.3) and [Universal preview build 100](https://github.com/someone-in-texas/TeleOS-Universal/blob/4d032580d2e138004d2326fef2a7dc3cc0ad1611/README.md) include these changes. [Boot preview build 7](https://github.com/someone-in-texas/TeleOS-Boot/blob/6b7584932164444a33f97f2d278147dbd331ef29/docs/updates.md#moving-to-boot-303) runs Universal build 101. Build a new image and try the upgrade on a copy of your VM library. Keep the old image and original volume together.

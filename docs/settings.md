@@ -53,7 +53,16 @@ A verified [Boot session](https://github.com/someone-in-texas/TeleOS-Boot) adds 
 
 Keep Bluetooth discovery, file selection, clipboard, account and installation controls subject to their existing desktop restrictions. A controller cannot change the current window mode. Preserve the existing windowed-only review paths and the separate controller consent rules for trusted shops. Never infer consent from a highlighted control. A suspended game blocks installation.
 
-Mac keeps `checkGitHub` and `useGitHubCLI` off by default and retains its library-scoped GitHub records, shop trust, controller permissions, reminders and last shop. Universal retains its per-library `updates` records and approved automatic sources (initially empty), session-only CLI approval, `discover`, `mutedShops`, Gallery membership and source-specific permissions. The Universal preview has no console self-updater. Preserve the optional Mac edition notice and choice.
+### Desktop update checks in 3.0.4
+
+On both desktops, **Settings → Updates → Review updates** separates the console from games and controllers. Respect previous choices, including an explicit opt-out. Checking never installs software.
+
+- **TeleOS checks** start on for eligible new installations and upgrades with no earlier choice. [Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/blob/main/docs/UPDATES.md) checks its linked official branch. [Universal](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/console-updates.md) verifies the latest published GitHub release on a clean official Windows or Linux checkout. Its Home notice and **System → TeleOS updates** lead to release notes and [manual update instructions](../UPDATE.md).
+- **Game and controller checks** start off. **Yes** enables checks for approved sources. **Not now** defers the question until a later upgrade. **No** leaves checks off and stops invitations. The setting remains available. Preserve separate approvals for controllers, shop sources and installations.
+- **Mac** reads a previous combined `checkGitHub` choice as the fallback for each new switch. Keep shop checks separate and `useGitHubCLI` off by default. Preserve library-scoped records, shop trust, controller permissions, reminders and the last shop.
+- **Universal** preserves per-library `updates` records, approved sources, session-only CLI approval, `discover`, `mutedShops`, Gallery membership and the Mac edition choice. The normal desktop launcher prepares its [channel helper](https://github.com/someone-in-texas/TeleOS-Universal/blob/main/docs/updates.md#normal-desktop-setup). Boot keeps its own helper and [image policy](../release/boot-images.md).
+
+Compare clean setup, explicit old choices, all three invitation responses, a later upgrade, a manual check with automatic checks off, an untrusted copy and offline recovery. A notice must leave gameplay and open reviews undisturbed.
 
 ## Review procedure
 

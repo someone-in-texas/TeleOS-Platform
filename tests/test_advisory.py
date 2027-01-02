@@ -92,12 +92,31 @@ class SiteTests(unittest.TestCase):
         self.assertNotEqual(newer["Universal Direct release link"][-1], "current")
         self.assertNotEqual(newer["Universal version"][-1], "current")
 
+    def test_published_preview_keeps_its_label_and_checks_the_exact_build(self):
+        self.released["universal"] = {"version": "3.0.4", "build": 102, "tag": "v3.0.4",
+                                      "channel": "source-preview"}
+        url = site.UNIVERSAL
+        line = f"[TeleOS Universal 3.0.4, build 102 · development preview]({url}/releases/tag/v3.0.4)"
+        def check(text):
+            docs = {"content/open-source.md": text + f" [History]({url}/releases)"}
+            return {row[0]: row for row in site.analyze(docs, self.released)}
+        good = check(line)
+        self.assertEqual(good["Universal visibility"][1], "published source preview")
+        for key in ("preview label", "preview build", "version", "Direct release link", "Release history"):
+            self.assertEqual(good["Universal " + key][-1], "current")
+        self.assertEqual(good["Windows"][1], "preview guidance")
+        for stale in (line.replace("102", "103"), line.replace("v3.0.4", "v3.0.40"),
+                      line.replace("development preview", "stable") + "\nUnrelated development preview"):
+            self.assertNotEqual(check(stale)["Universal preview build"][-1], "current")
+        self.assertNotEqual(check(line.replace("development preview", "stable"))["Universal preview label"][-1],
+                            "current")
+
     def test_offline_source_preview_keeps_missing_links_advisory(self):
         with patch.object(site, "online", side_effect=AssertionError), patch.object(site, "committed", return_value={}), \
                 redirect_stdout(StringIO()) as out:
             site.inspect("local", None, "universal")
         self.assertIn("mac · published stable", out.getvalue())
-        self.assertIn("universal · public source preview", out.getvalue())
+        self.assertIn("universal · published source preview", out.getvalue())
         self.assertIn("platform · private", out.getvalue())
         self.assertIn("No observations", out.getvalue())
 

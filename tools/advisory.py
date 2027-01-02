@@ -23,9 +23,8 @@ PROMPT = (f"Clone {MAC} into a new folder on this Mac. Read docs/agent-install-i
           "there and follow it with me to install and verify TeleOS.")
 VERSION = r"([0-9]{1,9}[.][0-9]{1,9}[.][0-9]{1,9})"
 GUIDE = r"([0-9]{1,9}[.][0-9]{1,9}(?:[.][0-9]{1,9})?)(?![.][0-9]|[\w-])"
-SHARED = ("Read https://teleos.games/agents.md and help me install and verify TeleOS on this computer. "
-          "Check for an existing copy first. Use TeleOS for Mac on macOS or TeleOS Universal on Windows or Linux. "
-          "Follow the chosen project’s docs/agent-install-instructions.md and preserve my games and saves.")
+SHARED = (f"Use https://teleos.games/agents.md or {PLATFORM}/blob/main/INSTALL.md to install and verify TeleOS "
+          "on this computer. Check for an existing copy first and ask before changing it. Preserve my games and saves.")
 
 
 def committed(config=None):
@@ -87,7 +86,8 @@ def states(released, public_sources=()):
         status[key] = "public source" if key == "platform" else "public source preview"
     for key in ("mac", "universal"):
         if key in released:
-            status[key] = "published stable"
+            status[key] = ("published source preview" if released[key].get("channel") == "source-preview"
+                           else "published stable")
     return status
 
 
@@ -241,13 +241,14 @@ def analyze(docs, released, live=False, public_sources=()):
                 r"(?i)only (?:the |one )?(?:selected |chosen )?console|choose one console|do not need|optional", notes)),
                 "explain which checkout players and game authors need")
             continue
-        if state == "public source preview":
+        if state in ("public source preview", "published source preview"):
             # Scope the preview label to the named edition on the same line.
             title = "TeleOS for Mac" if key == "mac" else "TeleOS Universal"
             wording = any(title in line and re.search(r"\b(?:source|development) preview\b", line, re.I)
                           for line in (install + "\n" + notes).splitlines())
             present(label + " preview label", "preview identified", wording,
                     "label the development preview and explain its limits")
+        if state == "public source preview":
             present(label + " release claims", "no advertised release",
                     url + "/releases/" not in visible,
                     "remove installer and release links until a stable tag is published")
@@ -261,6 +262,10 @@ def analyze(docs, released, live=False, public_sources=()):
             if tag:
                 compare(prefix + "Direct release link", tag, tag if tag in tags else next(iter(tags), None),
                         "review a direct link to the current tag and preserve historical links")
+            if state == "published source preview":
+                display = f"{title} {entry['version']}, build {entry['build']} · development preview"
+                present(label + " preview build", display, f"[{display}]({url}/releases/tag/{tag})" in notes,
+                        "link the labeled source preview to its own version, build and tag")
         if key == "mac":
             present("Mac platform coverage", "Mac guidance", "macOS" in metadata and "Mac" in metadata,
                     "review official Mac support and routing")
@@ -275,9 +280,9 @@ def analyze(docs, released, live=False, public_sources=()):
                         "refer to the exact published Universal version")
     for os_name in ("Windows", "Linux"):
         found = os_name in metadata
-        if "universal" in released:
+        if status["universal"] == "published stable":
             present(os_name, "published guidance", found, "review the released Universal guide and architectures")
-        elif status["universal"] == "public source preview":
+        elif status["universal"] in ("public source preview", "published source preview"):
             present(os_name, "preview guidance", found, "show the preview for this OS")
         else:
             checks.append((os_name, "private", "mentioned" if found else "absent",

@@ -23,17 +23,35 @@ class CoordinationTests(unittest.TestCase):
         self.record = read_json(release.DEFAULT)
         self.host = self.record["implementations"]["universal"]
 
-    def test_real_development_record_and_strict_mode(self):
+    def test_desktop_publications_and_strict_mode(self):
         gaps, coverage = release.assess(self.record)
         self.assertIn("windows-arm64 needs reviewed native results", gaps)
         self.assertIn("linux-arm64 needs reviewed native results", gaps)
-        self.assertNotIn("universal", self.record["published"])
+        self.assertEqual(set(self.record["published"]), {"mac", "universal"})
+        self.assertEqual(self.record["published"]["universal"]["channel"], "source-preview")
         self.assertEqual(set(coverage), set(parity.TARGETS))
         output = StringIO()
         with redirect_stdout(output):
             release.report()
-        self.assertIn("universal has no recorded release", output.getvalue())
+        for name, published in self.record["published"].items():
+            line = f"{name} published {published['tag']} build {published['build']} {published['revision']}"
+            self.assertIn(line, output.getvalue())
         self.assertEqual(open_items(output), gaps)
+
+    def test_development_before_the_first_public_tag(self):
+        self.record["published"].pop("universal")
+        self.host.update(state="development")
+        with TemporaryDirectory(dir=scratch()) as folder:
+            path = Path(folder) / "development.json"
+            path.write_text(json.dumps(self.record), encoding="utf-8")
+            output = StringIO()
+            with redirect_stdout(output):
+                release.report(path)
+            self.assertIn("universal has no recorded release", output.getvalue())
+            self.assertIn("universal is in development", open_items(output))
+        self.host.update(state="published")
+        with self.assertRaisesRegex(Problem, "matching published record"):
+            release.assess(self.record)
 
     def test_coordinated_report_lists_each_blocker_once(self):
         from tools import readiness
@@ -58,7 +76,8 @@ class CoordinationTests(unittest.TestCase):
             lambda r: r["product"]["capabilities"].append("home"),
             lambda r: r["published"]["mac"].update(tag="v9.0.0"),
             lambda r: r["published"]["mac"].update(published="2026-13-32T00:00:00Z"),
-            lambda r: r["implementations"]["universal"].update(state="published"),
+            lambda r: r["published"]["universal"].update(revision="f" * 40),
+            lambda r: r["published"]["universal"].update(channel="beta"),
             lambda r: r["implementations"]["universal"].update(build=0),
             lambda r: r["implementations"]["universal"].update(revision="0" * 40),
             lambda r: r["implementations"]["universal"]["targets"].pop("windows-arm64"),

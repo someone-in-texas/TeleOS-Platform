@@ -105,7 +105,8 @@ def report(path=DEFAULT, coordinated=False, *, mode=None, review=None):
     for name, host in record["implementations"].items():
         released = record["published"].get(name)
         if released:
-            print(name, "published", released["tag"], "build", released["build"], released["revision"])
+            print(name, "published", released["tag"], "build", released["build"], released["revision"],
+                  released.get("channel", "stable"))
         else:
             print(name, "has no recorded release")
         if host["state"] != "published":

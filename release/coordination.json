@@ -2,30 +2,35 @@
   "format": 1,
   "baseline": "fc3e814f16f52e65c06a2c87944fab8f150630aa",
   "product": {
-    "version": "3.0.3",
+    "version": "3.0.4",
     "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "sourceMoves": 1, "saves": 1},
     "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "shop-source-moves", "updates", "installation", "saves", "save-data"]
   },
   "published": {
     "mac": {
-      "version": "3.0.3", "build": 31,
-      "revision": "164db4e417bd6844726d174b0c2d4797c9d2703d",
-      "tag": "v3.0.3", "published": "2027-01-01T17:33:27Z"
+      "version": "3.0.4", "build": 32,
+      "revision": "b59013731ae9603acad98aab5c324087b9bab62a",
+      "tag": "v3.0.4", "published": "2027-01-02T06:31:02Z"
+    },
+    "universal": {
+      "version": "3.0.4", "build": 102,
+      "revision": "85f90f4b7cd8bdd6d6c6372ee5d46ba7f1b792d2",
+      "tag": "v3.0.4", "channel": "source-preview", "published": "2027-01-02T06:47:39Z"
     }
   },
   "implementations": {
     "mac": {
-      "version": "3.0.3", "build": 31,
-      "revision": "164db4e417bd6844726d174b0c2d4797c9d2703d",
+      "version": "3.0.4", "build": 32,
+      "revision": "b59013731ae9603acad98aab5c324087b9bab62a",
       "state": "published",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "sourceMoves": 1, "saves": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "shop-source-moves", "updates", "installation", "saves", "save-data"],
       "targets": {"mac": {"support": "official", "evidence": "probe"}}
     },
     "universal": {
-      "version": "3.0.3", "build": 100,
-      "revision": "4d032580d2e138004d2326fef2a7dc3cc0ad1611",
-      "state": "development",
+      "version": "3.0.4", "build": 102,
+      "revision": "85f90f4b7cd8bdd6d6c6372ee5d46ba7f1b792d2",
+      "state": "published",
       "contracts": {"cartridge": 1, "bridge": 1, "controller": 1, "shop": 1, "sourceMoves": 1, "saves": 1, "bundle": 1},
       "capabilities": ["home", "settings", "display", "four-seats", "web-games", "developer-logs", "play-stats", "screenshots", "discover", "shop-source-moves", "updates", "installation", "saves", "save-data"],
       "targets": {
