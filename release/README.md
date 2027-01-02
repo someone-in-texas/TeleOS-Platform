@@ -22,12 +22,16 @@ The first two validate and report. Mac 3.0 and the Universal development preview
 
 Follow the [3.0.3 release checklist](source-moves.md). The optional `sourceMoves` contract is versioned separately. Shop XML stays at format 1. A release record that predates this feature may omit the companion contract. When the product specifies it, verify the same version and player protections on both hosts.
 
+## Review Boot image changes
+
+For each supported Boot base and variant, use [Does Boot need a new ISO?](boot-images.md) to separate the test plan from the player delivery decision. The optional [offline comparison](boot-images.md#compare-committed-changes-offline) explains which changes call for wider testing.
+
 ## Check the independent starter
 
 For the 3.0.3 review, compare the exact [reviewed revisions](source-moves.md#reviewed-revisions) from each authorized project. This comparison is separate from an ordinary build.
 
 1. In [Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/blob/main/docs/DISTRIBUTION.md), use `python3 -I -B scripts/package.py COMMIT --check` with the full game revision from the installer index. Compare the byte count and SHA-256 with the archive in Mac `Resources/CometRun.tar` and Universal `reference/CometRun.tar`. Compare both hosts’ local starter records with the matching entry.
-2. Check both placements in the official Gallery against the game revision, repository ID, root manifest and notices. Verify the [save checks](../docs/gallery-saves.md) and the complete [installation and removal cycle](../docs/bundles.md#default-game-selection) with disposable data. Exercise offline setup, an incompatible later release, a damaged download and a newer compatible release.
+2. Check both placements in the official Gallery against the game revision, repository ID, root manifest and notices. For the [3.0.4 selection](../docs/bundles.md#default-game-selection), compare Gallery 1.2.12 with Comet Run 5.1.0 and reopen an existing 5.0.0 installation. Verify the [save checks](../docs/gallery-saves.md) and the complete [installation and removal cycle](../docs/bundles.md#default-game-selection) with disposable data. Exercise offline setup, an incompatible later release, a damaged download and a newer compatible release.
 3. Before distribution, verify the approved public release asset and source, then the installer index and Gallery listing from a signed-out session. Confirm the two public installation paths and the release media separately. A local package comparison cannot establish public availability.
 
 ## Before public distribution

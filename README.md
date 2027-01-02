@@ -15,6 +15,8 @@ Choose the edition for the computer you’ll play on. Each one includes a guide 
 
 **TeleOS for Mac** is the recommended Mac edition. **Universal** is a development preview for x64 and ARM64 PCs.
 
+Use the [installation guide](INSTALL.md) for first-time setup or the [update and recovery guide](UPDATE.md) to preserve an existing library.
+
 For a quick playtest or a longer review, use the [optional game-testing guide](docs/agent-game-testing.md). Both editions include a local copy. One console checkout is enough. Players and game creators can skip Platform, the website, the Game Gallery repository and the other edition. Visit [teleos.games](https://teleos.games/) for guides or [browse the games](https://teleos.games/game-gallery/).
 
 [Comet Run](https://github.com/someone-in-texas/Comet-Run-for-TeleOS) comes with both editions. [TeleOS 3.0.3](docs/bundles.md#default-game-selection) installs it in `MyCartridges`, where players can manage it like other games.
@@ -30,6 +32,7 @@ See [what’s changed](CHANGELOG.md) and review the [current compatibility check
 | Change how both editions handle a game or save | [Shared contracts](contract/), [Universal Saves](docs/SAVE-SPEC.md) and [Settings](docs/settings.md) |
 | Build a custom selection of games or profiles | [Bundle guide](docs/bundles.md) |
 | Reproduce a compatibility problem | [Dashboard](parity/README.md), [test evidence](docs/parity.md) and [preview status](docs/universal-progress.md#preview-status) |
+| Decide whether a Boot change needs a new ISO | [Boot review and offline comparison](release/boot-images.md) |
 | Improve the website or player guides | [TeleOS Website](https://github.com/someone-in-texas/TeleOS-Website) and the [site comparison guide](docs/website.md) |
 
 ## Working on TeleOS core

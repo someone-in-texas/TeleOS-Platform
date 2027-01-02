@@ -1,5 +1,13 @@
 # Universal Saves rollout for the TeleOS Game Gallery
 
+## TeleOS 3.0.4 candidate
+
+[Game Gallery 1.2.12](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/1b7994e8e41a737829f1e857ecdd30cd6f380696) points both Comet Run listings at the same [5.1.0 source](https://github.com/someone-in-texas/Comet-Run-for-TeleOS/tree/bdea7440bc73122929ba80ed659dadbc21ddc281) as the offline starter. The game keeps its ID, six independent pilot slots, schema 1 validator and Home cover.
+
+On Mac and Universal, reopen a disposable 5.0.0 installation with a saved checkpoint before testing a separate game update. Check that the original save source still matches and that an edited runtime requires review. Repeat with a fresh offline 5.1.0 install, then transfer a pilot between hosts. Check both versions before moving any player data.
+
+Keep the subscription and any pending repository decision when the bundled Gallery changes. Test older 1.2.8 subscriptions with the move pending and accepted, both with and without cached artwork. Refresh to 1.2.12 and check both shelves. A pending review must keep the original source and earlier proposed pin until the player decides.
+
 ## TeleOS 3.0.3 · Source recovery
 
 [Gallery 1.2.8](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/2407e531487d76bbfc8cee7fada546aef78aec62) keeps the game pins, artwork and sound of 1.2.7. It declares a [source move](SOURCE-MOVES.md) for both placements of Comet Run. An older Gallery 1.2.0 lists version 4.0.1 in the Mac repository. The new listing pins version 5.0.0 at the root of the game repository. The change needs one listing decision.

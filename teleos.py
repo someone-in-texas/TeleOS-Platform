@@ -6,7 +6,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from contract import bundle
-from tools import baseline, bundles, compat, parity, release, workspace
+from tools import baseline, boot_review, bundles, compat, parity, release, workspace
 from tools.core import Problem
 
 
@@ -37,6 +37,7 @@ def main():
     modes.add_argument("--coordinated", action="store_true", help="require approved native parity evidence")
     modes.add_argument("--preview", action="store_true", help="assess a labeled source preview")
     modes.add_argument("--stable", action="store_true", help="assess the stable product candidates")
+    boot_review.options(commands.add_parser("boot-review", help="compare committed Boot and Universal inputs offline"))
     site = commands.add_parser("site", help="advisory comparison with published releases")
     site.add_argument("--live", action="store_true", help="also read public teleos.games Markdown over HTTPS")
     site.add_argument("--config", help="optional workspace file for the local comparison")
@@ -58,6 +59,8 @@ def main():
         except Exception:
             print("Site advice unavailable. Check separately.")
         return 0
+    if args.command == "boot-review":
+        boot_review.report(args)
     if args.command == "release":
         mode = "preview" if args.preview else "stable" if args.stable else None
         release.report(args.file, args.coordinated, mode=mode, review=args.review)

@@ -45,6 +45,8 @@ Run `python3 contract/readiness/v1/retest.py BASE_SHA HEAD_SHA --release` from t
 
 Preserve earlier physical reports. For unchanged hardware behavior record the original digest in `carry` with the target, ID and a reason describing the reviewed source and dependency comparison. Keep the date and revision in the original. This is historical context only. Repeat the check when affected or uncertain. A carried observation can never become a new native pass.
 
+For Boot, also apply the [image decision checklist and examples](boot-images.md) to each supported base and variant. Record test scope and player delivery separately.
+
 ## Volunteer observations
 
 Validate a small [Compatibility Check report](../contract/readiness/v1/compatibility.example.json) with `python3 teleos.py results FILE`. The [allowlist](../contract/readiness/v1/compatibility.json) separates measured outcomes, personal confirmations, skipped steps and failures. Treat the file as an untrusted lead. Ask for the exact tested public revision and reproduction separately. Confirm scope, actual execution mode and runtime independently. If the environment is uncertain or the behavior was skipped, leave the claim open.
