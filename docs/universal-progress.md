@@ -4,15 +4,34 @@
 
 **Development status.** See the [current candidate evidence](../parity/README.md#candidate-evidence) for exact revisions, software coverage and remaining hardware checks. Use [the release rules](../release/evidence.md) for the development preview, stable and exhaustive parity. The following historical reports combine observations across builds. Run `python3 teleos.py parity --id BUILD-01` for the packaging criteria, method and previous test revisions.
 
-## Development review
-
-TeleOS 3.0.3 build 100 adds [game source review](SOURCE-MOVES.md) and a [console release page](settings.md#teleos-developer-log). In Discover, Up reaches the top buttons from the first shelf or listing action row. The footer shows the catalog version and controller shortcuts. A matching daily approval allows one earlier check after upgrading TeleOS. See the [candidate checklist](../release/source-moves.md). Boot uses a separate integration branch. Neither Boot tests nor earlier 3.0.2 observations give the new desktop builds release credit.
-
 ## Preview status
+
+**[Universal 3.0.3 build 100](https://github.com/someone-in-texas/TeleOS-Universal/blob/4d032580d2e138004d2326fef2a7dc3cc0ad1611/README.md#how-to-install) · development preview · 1 January 2027.** Both editions include [Comet Run](bundles.md#default-game-selection) and [Game Gallery 1.2.8](gallery-saves.md). A player with an older subscription can [review a game’s new source](SOURCE-MOVES.md) and keep using the rest of the shop. Changing the update source for an installation takes another decision.
+
+In Discover, press Up on the first shelf or first row of listing actions for shop options. The footer shows the catalog version and controller shortcuts. Enabled checks can run sooner after a TeleOS upgrade. The [TeleOS Developer Log](settings.md#teleos-developer-log) lists changes by release.
+
+### Preview verification
+
+The [quick run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53174426703) established setup on four virtual desktops. Only the [full run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53174739051) counts toward the [preview requirements](../release/evidence.md). Each desktop passed 1,224 tests and 17 disposable Git checks. The runs exercised a clean install, the starter, the packaged console, simulated controllers, Discover and interrupted updates. All four imported and verified all four [synthetic pilots](save-checks.md), including their own, covering 16 transfer routes.
+
+| Virtual desktop | Tier 1 | Tier 2 |
+| --- | --- | --- |
+| Windows Server 2025 x64 | 119/119 | 24/27 |
+| Windows 11 ARM64 | 119/119 | 24/27 |
+| Ubuntu 22.04 x64 on X11 | 118/118 | 23/27 |
+| Ubuntu 22.04 ARM64 on X11 | 118/118 | 23/27 |
+
+All four still need visual comparisons across window sizes, a native menu comparison and a complete keyboard walkthrough. The Linux virtual displays verified the Canvas fallback and video playback but lacked WebGL 2 for the shader check. The Linux transfer jobs used Ubuntu 24.04 without launching the desktop. Windows Server cannot establish Windows 11 x64 behavior. Physical controllers, assistive technology, display hardware, audio and power transitions need separate testing. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/4d032580d2e138004d2326fef2a7dc3cc0ad1611/docs/testing.md).
+
+A signed-out update from build 98 to the [public desktop branch](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53177199682) preserved the test library byte for byte. The Apple silicon development build reopened the original 1.2.0 Gallery history and kept the old game source protected. The separate [Boot integration](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/53177549031) uses build 101. See the [release checklist](../release/source-moves.md) for the image and library upgrade checks.
+
+[TeleOS 3.0.3 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.3) is the official Mac release. The [coordination record](../release/coordination.json) records build 31 separately from the Universal source preview. The frozen 2.1 comparison remains unchanged. There are no imported per-check Mac hardware results in this review.
+
+### 3.0.2 preview
 
 **[Universal 3.0.2 build 98](https://github.com/someone-in-texas/TeleOS-Universal/blob/e75cb0478c695eb25700dbf858decf135e8e0505/README.md#how-to-install) · development preview.** Both editions include [Comet Run](bundles.md#default-game-selection) and the same [Game Gallery 1.2.3 catalog](gallery-saves.md). Four updated games can request a review before copying older saves. Power works in full screen and Play Stats shows which pane has focus.
 
-### Preview verification
+#### Build 98 verification
 
 The [full verification run](https://github.com/someone-in-texas/TeleOS-Universal/actions/runs/52660695788) exercised the documented setup, Comet Run, Discover, [Settings](settings.md), [saves](save-checks.md) and recovery from interrupted updates. Each virtual desktop exported a synthetic pilot and verified all four exports, covering all 16 transfer routes.
 
@@ -27,7 +46,7 @@ All four still need visual comparisons across window sizes, a native menu compar
 
 Real controllers, displays, power transitions, accessibility tools and audio still need hands-on testing. A separate Apple silicon development run exercised the packaged console and offline game. See [how to report a result](https://github.com/someone-in-texas/TeleOS-Universal/blob/e75cb0478c695eb25700dbf858decf135e8e0505/docs/testing.md) or [the earlier build 96 results](https://github.com/someone-in-texas/TeleOS-Platform/blob/e9a25fa1862e92288ac79e7c20d7889e03098a26/docs/universal-progress.md#preview-status).
 
-[TeleOS 3.0.2 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) is the official Mac release. The [coordination record](../release/coordination.json) retains published build 29 separately from the development candidates. The frozen 2.1 comparison and the newer [Settings](settings.md) and [save checks](save-checks.md) remain separate. The Mac tests have no imported per-check native reports in this review.
+[TeleOS 3.0.2 for Mac](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.2) was the Mac reference for this preview. See the [original build 29 record](https://github.com/someone-in-texas/TeleOS-Platform/blob/8776063e87ff0fcbd94a803cc00dd4789ba4591c/release/coordination.json).
 
 ## Earlier checkpoints
 

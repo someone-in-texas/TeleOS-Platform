@@ -1,21 +1,31 @@
-# TeleOS 3.0.3 candidate checklist
+# TeleOS 3.0.3 release checklist
 
-Review the [development revisions](coordination.json) and [current evidence](../parity/README.md). A local build supplies no publication authority. Keep the earlier released apps, the frozen comparison and the original player data available throughout.
+Review the [coordination record](coordination.json) and [current evidence](../parity/README.md). A local build supplies no publication authority. Keep the earlier released apps, the frozen comparison and the original player data available throughout.
 
-## Candidate set
+## Reviewed revisions
 
-| Project | Proposed version | Check before release |
+| Project | Published release or source preview | Verification |
 | --- | --- | --- |
-| Platform | [Source Moves 1](../docs/SOURCE-MOVES.md) | Keep shop, cartridge, bridge, controller and save formats at 1. Verify the exact vendored contract and fixtures. |
+| [Platform dependency](https://github.com/someone-in-texas/TeleOS-Platform/tree/1c663f2a335e3f0aed1c592af3b774434bf5cc57) | [Source Moves 1](../docs/SOURCE-MOVES.md) | Keep shop, cartridge, bridge, controller and save formats at 1. Verify the exact vendored contract and fixtures. |
 | [Game Gallery](https://github.com/someone-in-texas/TeleOS-Game-Gallery) | [1.2.8](https://github.com/someone-in-texas/TeleOS-Game-Gallery/tree/2407e531487d76bbfc8cee7fada546aef78aec62) · published | Compare the release with 1.2.7. Keep all five pins, both Comet Run placements, artwork, music and credits. |
-| [Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) | 3.0.3 build 31 | Verify the app, receipts, old catalog recovery, native window and controller decisions. |
-| [Universal](https://github.com/someone-in-texas/TeleOS-Universal) | 3.0.3 preview build 100 | Verify the four Windows and Linux targets independently. Keep Mac development results separate. |
-| [Boot integration](https://github.com/someone-in-texas/TeleOS-Universal/tree/boot-integration) | Universal build 101 | Compare protected package, save and library files with build 100. Test the trusted preview and source decisions separately. |
-| [Boot](https://github.com/someone-in-texas/TeleOS-Boot) | 3.0.3 preview build 7 | Build a fresh image. The previous image's signed console updater cannot replace its library reader. No desktop or hardware credit follows from an emulated boot. |
+| [Mac](https://github.com/someone-in-texas/TeleOS-for-Mac) | [3.0.3 build 31](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.3) | Verify the app, receipts, old catalog recovery, native window and controller decisions. |
+| [Universal](https://github.com/someone-in-texas/TeleOS-Universal) | [3.0.3 preview build 100](https://github.com/someone-in-texas/TeleOS-Universal/tree/4d032580d2e138004d2326fef2a7dc3cc0ad1611) | Verify the four Windows and Linux targets independently. Keep Mac development results separate. |
+| [Boot integration](https://github.com/someone-in-texas/TeleOS-Universal/tree/boot-integration) | [Universal build 101](https://github.com/someone-in-texas/TeleOS-Universal/tree/10168e0cd5c4bab5d3dd35c00b33253e38246f34) | Compare protected package, save and library files with build 100. Test the trusted preview and source decisions separately. |
+| [Boot](https://github.com/someone-in-texas/TeleOS-Boot) | [3.0.3 preview build 7](https://github.com/someone-in-texas/TeleOS-Boot/tree/6b7584932164444a33f97f2d278147dbd331ef29) | Build a fresh image. The previous image's signed console updater cannot replace its library reader. No desktop or hardware credit follows from an emulated boot. |
 
 Test the reverse upgrade order too. Refresh a 1.2.3 subscription to 1.2.8 with a 3.0.2 reader. Upgrade the console and try opening that same revision with and without the old media cache. The saved destination and all five pins must match. No extra source decision should appear. A different manifest, pin or owner must fail verification.
 
 The shared [fixtures](../contract/fixtures/source-moves.json) identify real historical manifests and pins. The game is an example for the tests. Any eligible GitHub shop can use the same contract.
+
+## Verification results
+
+- **Mac.** A signed-out install and an upgrade from 3.0.2 both reached build 31. The recovery test restored the previous app and checked the checkout, shortcut, starter game and a separate game in a disposable library.
+- **Universal.** The [four desktop reports](../docs/universal-progress.md#preview-status) cover Windows and Linux on x64 and ARM64. The manual update from build 98 to 100 left the test library byte for byte intact. The new reader reopened the saved 1.2.0 subscription.
+- **Boot.** Builds from ordinary and owner-only checkouts produced identical images. The keyboard, device and virtual controller packages passed under x86-64 emulation and in a Linux ARM64 VM with translated x86-64 applications. Earlier runs had intermittent music and save checkpoint failures. We repeated those checks on the same packages and repeated the full build with unchanged deadlines.
+
+The [Boot source check](https://github.com/someone-in-texas/TeleOS-Boot/actions/runs/53230331209) verified the final revision. Reassembling the ISO from the public checkout with the same verified package and Debian base reproduced the image byte for byte. The USB boot and 34 separate guest trials passed. The tests covered the build 6 library copy, recovery from interrupted writes, an offline console update with a test key, return to the ISO version and a separate game update decision. All 89 protected disk checks passed without a save warning.
+
+The [optional hosted image build](https://github.com/someone-in-texas/TeleOS-Boot/actions/runs/53178067096) stopped before checkout because KVM was unavailable. Local image tests used QEMU on Apple silicon. Physical device testing, a downloadable ISO and a production console update service remain outside this source preview.
 
 ## Player checks
 

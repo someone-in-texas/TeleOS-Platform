@@ -1,12 +1,14 @@
 # TeleOS Platform changes
 
-## TeleOS 3.0.3 · In development
+## TeleOS 3.0.3 for Mac and the Universal and Boot previews · 1 January 2027
+
+[Mac build 31](https://github.com/someone-in-texas/TeleOS-for-Mac/releases/tag/v3.0.3) and [Universal preview build 100](https://github.com/someone-in-texas/TeleOS-Universal/blob/4d032580d2e138004d2326fef2a7dc3cc0ad1611/README.md) include these changes. [Boot preview build 7](https://github.com/someone-in-texas/TeleOS-Boot/blob/6b7584932164444a33f97f2d278147dbd331ef29/docs/updates.md#moving-to-boot-303) runs Universal build 101. Build a new image and try the upgrade on a copy of your VM library. Keep the old image and original volume together.
 
 - [Source Moves 1](docs/SOURCE-MOVES.md) lets a shop explain a repository or folder change. Players decide whether to follow the listing and can review an eligible installed copy separately.
 - [Game Gallery 1.2.8](docs/gallery-saves.md) restores the review path for the original Comet Run listing. Keep your subscription, refresh the Gallery and choose **Review New Source**. Other games stay available.
 - In Discover, press **Up** from the first shelf to reach the top buttons. Use **X** for Wishlist and **Y** for Refresh. The shelf shows the catalog version. Enabled shop checks can run sooner after a TeleOS version upgrade.
 - In **Settings → Help & About**, the [TeleOS Developer Log](docs/settings.md#teleos-developer-log) shows one release at a time, with short notes and optional details.
-- See the [3.0.3 verification and release checklist](release/source-moves.md) for the Mac, Universal and Boot candidates.
+- See the [3.0.3 release checks](release/source-moves.md) and [desktop results](docs/universal-progress.md#preview-status) for coverage and limits.
 
 ## TeleOS 3.0.2 for Mac and the Universal development preview · 30 December 2026
 
